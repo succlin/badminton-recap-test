@@ -2357,6 +2357,9 @@
     }
   }
 
+  /* ==========================================================================
+     📸 双模战报海报渲染引擎 (全景总战报 vs 个人高光海报 · 语法绝对闭环)
+     ========================================================================== */
   let currentPosterMode = 'full'; // 'full' | 'solo'
   let currentSoloPlayer = '';
 
@@ -2420,7 +2423,7 @@
     }
   }
 
-  /* 🌟 电影级个人高光海报 Canvas 渲染引擎 (1080×1920 朋友圈利器) */
+  /* 🌟 电影级个人高光海报 Canvas 渲染引擎 */
   async function generateSoloPosterDataUrl(data, playerName) {
     const { ranked } = calculateStats(data);
     const pStat = (ranked || []).find(p => p.name === playerName);
@@ -2431,7 +2434,6 @@
     canvas.width = width; canvas.height = height;
     const ctx = canvas.getContext('2d');
 
-    // 翡翠曜石极光深邃底
     const bgGrad = ctx.createRadialGradient(width / 2, height * 0.2, 50, width / 2, height * 0.5, width * 0.95);
     bgGrad.addColorStop(0, '#065f46');
     bgGrad.addColorStop(0.6, '#042f2e');
@@ -2439,7 +2441,6 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // 呼吸光环
     ctx.save();
     ctx.translate(width / 2, height * 0.38);
     const glowGrad = ctx.createRadialGradient(0, 0, 40, 0, 0, 420);
@@ -2450,7 +2451,6 @@
     ctx.beginPath(); ctx.arc(0, 0, 420, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
-    // 品牌与期数
     const rawEd = (data.tournamentEdition || '1').trim();
     const edNum = rawEd.replace(/\D/g, '') || '1';
     ctx.save();
@@ -2460,7 +2460,6 @@
     ctx.fillText(`【球个乐羽毛球】第 ${edNum} 期 · 完赛荣誉`, width / 2, 160);
     ctx.restore();
 
-    // 核心主角姓名大字
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -2475,7 +2474,6 @@
     ctx.fillText(playerName, width / 2, 380);
     ctx.restore();
 
-    // 本期荣誉称号胶囊
     const statusTitle = pStat.statusLabel || (pStat.rank === 1 ? '🏆 登顶荣耀' : '⚡ 战力在线');
     ctx.save();
     ctx.textAlign = 'center';
@@ -2484,7 +2482,6 @@
     ctx.fillText(`✨ ${statusTitle} · NO.${pStat.rank}`, width / 2, 490);
     ctx.restore();
 
-    // 核心三大战绩圆台 (大字号视觉冲击)
     const statsY = 720;
     const colXs = [230, 540, 850];
     const winRate = pStat.played > 0 ? Math.round((pStat.wins / pStat.played) * 100) + '%' : '0%';
@@ -2517,10 +2514,8 @@
       ctx.restore();
     });
 
-    // 底部 3D 曜金勋章
     drawGoldMedalSeal(ctx, width / 2, 1140, 110, `第 ${edNum} 期`, `${new Date().toLocaleDateString()}`);
 
-    // 底置二维码与指引
     const qrSize = 180;
     const qrX = (width - qrSize) / 2;
     const qrY = 1460;
