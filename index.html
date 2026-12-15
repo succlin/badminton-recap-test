@@ -1013,6 +1013,139 @@
     .m-bronze { color: #b45309; }
     .m-dash { color: #cbd5e1; font-weight: 400; font-size: 11px; }
     .m-none { color: #cbd5e1; font-weight: 400; }
+  /* =================== 👤 球友专属档案卡片抽屉 (Player Bio Sheet) =================== */
+  .bio-card-drawer {
+    background: #ffffff;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.18);
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.26s cubic-bezier(0.33, 1, 0.68, 1);
+    padding: 10px 16px env(safe-area-inset-bottom, 20px);
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+    overflow-y: auto;
+  }
+  .drawer-overlay.active .bio-card-drawer {
+    transform: translateY(0);
+  }
+
+  .bio-header-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4px 12px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .bio-pname {
+    font-size: 18px;
+    font-weight: 900;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bio-seasons-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #065f46;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  /* 核心四核数据阶梯 */
+  .bio-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 9px 4px;
+    margin: 12px 0;
+  }
+  .bio-stat-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .bio-stat-val {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .bio-stat-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  /* 默契搭档与宿敌交锋卡片 */
+  .bio-section-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .bio-sec-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .bio-rel-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #f1f5f9;
+  }
+  .bio-rel-row:last-child {
+    border-bottom: none;
+  }
+  .bio-rel-name {
+    font-weight: 700;
+    color: #1e293b;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .bio-rel-data {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    font-weight: 700;
+    color: #047857;
+  }
+  .bio-close-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 0;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* 可点击下划提示 */
+  .fame-player-name.clickable {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: #cbd5e1;
+    text-underline-offset: 3px;
+  }
   </style>
 </head>
 <body>
@@ -1118,6 +1251,19 @@
       <button type="button" class="picker-btn cancel" onclick="closeSeasonDrawer()">取消</button>
       <button type="button" class="picker-btn confirm" onclick="confirmSeasonWheelSelection()">确定</button>
     </div>
+  </div>
+</div>
+
+<!-- 👤 球友专属档案抽屉 (Player Bio Sheet) -->
+<div class="drawer-overlay" id="playerBioOverlay" onclick="closePlayerBio(event)">
+  <div class="bio-card-drawer" id="playerBioDrawer" onclick="event.stopPropagation()">
+    <div class="drawer-handle-bar">
+      <div class="drawer-handle"></div>
+    </div>
+    <div id="playerBioContent">
+      <!-- 动态注入个人履历与化学反应数据 -->
+    </div>
+    <button type="button" class="bio-close-btn" onclick="closePlayerBio()">关闭</button>
   </div>
 </div>
 
@@ -2536,6 +2682,158 @@
     renderHallOfFamePanel();
   }
 
+  /* ==========================================================================
+     👤 球友专属档案与默契搭档扫描引擎 (Player Bio & Chemistry Engine)
+     ========================================================================== */
+  function openPlayerBio(targetName) {
+    if (!targetName || !availableSeasons || availableSeasons.length === 0) return;
+
+    let totalWins = 0, totalLosses = 0, totalDiff = 0, totalPlayed = 0;
+    let goldCount = 0, silverCount = 0, bronzeCount = 0, seasonsActive = 0;
+    const partnerMap = {}; // { partnerName: { wins, losses, diff } }
+    const opponentMap = {}; // { oppName: { wins, losses, diff } }
+
+    availableSeasons.forEach(sItem => {
+      const sData = sItem?.data;
+      if (!sData) return;
+      const { ranked, completedMatches } = calculateStats(sData);
+      if (completedMatches === 0) return;
+
+      const pRankIndex = ranked.findIndex(p => p.name === targetName);
+      if (pRankIndex !== -1) {
+        seasonsActive++;
+        if (pRankIndex === 0) goldCount++;
+        else if (pRankIndex === 1) silverCount++;
+        else if (pRankIndex === 2) bronzeCount++;
+      }
+
+      // 深度遍历全场比赛，分析双打搭档胜率与对手交手
+      const schedule = sData.schedule || [];
+      schedule.forEach(roundItem => {
+        [roundItem.m1, roundItem.m2].forEach(m => {
+          if (!m) return;
+          const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
+          if (isNaN(n1) || isNaN(n2) || (n1 === 0 && n2 === 0)) return;
+
+          const t1 = extractPlayers(m.t1);
+          const t2 = extractPlayers(m.t2);
+          const inT1 = t1.includes(targetName);
+          const inT2 = t2.includes(targetName);
+          if (!inT1 && !inT2) return;
+
+          totalPlayed++;
+          const isWin = (inT1 && n1 > n2) || (inT2 && n2 > n1);
+          if (isWin) totalWins++; else totalLosses++;
+          const matchDiff = inT1 ? (n1 - n2) : (n2 - n1);
+          totalDiff += matchDiff;
+
+          // 记录搭档
+          const partnerList = inT1 ? t1.filter(p => p !== targetName) : t2.filter(p => p !== targetName);
+          partnerList.forEach(pt => {
+            if (!partnerMap[pt]) partnerMap[pt] = { wins: 0, losses: 0, diff: 0, games: 0 };
+            partnerMap[pt].games++;
+            if (isWin) partnerMap[pt].wins++; else partnerMap[pt].losses++;
+            partnerMap[pt].diff += matchDiff;
+          });
+
+          // 记录对手
+          const oppList = inT1 ? t2 : t1;
+          oppList.forEach(op => {
+            if (!opponentMap[op]) opponentMap[op] = { wins: 0, losses: 0, diff: 0, games: 0 };
+            opponentMap[op].games++;
+            if (isWin) opponentMap[op].wins++; else opponentMap[op].losses++;
+            opponentMap[op].diff += matchDiff;
+          });
+        });
+      });
+    });
+
+    if (totalPlayed === 0) {
+      alert(`球友【${targetName}】暂无完赛历史记录`);
+      return;
+    }
+
+    const winRate = ((totalWins / totalPlayed) * 100).toFixed(1) + '%';
+    const diffText = totalDiff > 0 ? `+${totalDiff}` : `${totalDiff}`;
+
+    // 提炼最佳拍档 (合体次数>=2 且胜率最高)
+    const topPartners = Object.entries(partnerMap).map(([pName, st]) => ({
+      name: pName,
+      ...st,
+      rate: Math.round((st.wins / st.games) * 100)
+    })).sort((a, b) => b.rate !== a.rate ? b.rate - a.rate : b.games - a.games).slice(0, 3);
+
+    // 提炼焦点对手 (对决次数最多)
+    const topOpponents = Object.entries(opponentMap).map(([pName, st]) => ({
+      name: pName,
+      ...st
+    })).sort((a, b) => b.games - a.games).slice(0, 3);
+
+    const partnerRows = topPartners.length > 0 ? topPartners.map(p => `
+      <div class="bio-rel-row">
+        <span class="bio-rel-name">🤝 ${escapeHtml(p.name)}</span>
+        <span class="bio-rel-data">${p.wins}胜${p.losses}负 · 胜率 ${p.rate}%</span>
+      </div>
+    `).join('') : '<div style="color:#94a3b8; font-size:11px; padding:4px 0;">暂无固定搭档记录</div>';
+
+    const oppRows = topOpponents.length > 0 ? topOpponents.map(p => `
+      <div class="bio-rel-row">
+        <span class="bio-rel-name">⚔️ ${escapeHtml(p.name)}</span>
+        <span class="bio-rel-data">交锋 ${p.games} 次 (${p.wins}胜${p.losses}负)</span>
+      </div>
+    `).join('') : '<div style="color:#94a3b8; font-size:11px; padding:4px 0;">暂无交锋记录</div>';
+
+    const contentEl = document.getElementById('playerBioContent');
+    if (contentEl) {
+      contentEl.innerHTML = `
+        <div class="bio-header-banner">
+          <span class="bio-pname">🏸 ${escapeHtml(targetName)}</span>
+          <span class="bio-seasons-badge">出勤 ${seasonsActive} 期</span>
+        </div>
+
+        <div class="bio-stat-grid">
+          <div class="bio-stat-col">
+            <span class="bio-stat-val" style="color:#047857;">${winRate}</span>
+            <span class="bio-stat-lbl">历史胜率</span>
+          </div>
+          <div class="bio-stat-col">
+            <span class="bio-stat-val">${totalWins}/${totalLosses}</span>
+            <span class="bio-stat-lbl">胜 / 负</span>
+          </div>
+          <div class="bio-stat-col">
+            <span class="bio-stat-val" style="color:${totalDiff >= 0 ? '#047857' : '#dc2626'};">${diffText}</span>
+            <span class="bio-stat-lbl">总净胜</span>
+          </div>
+          <div class="bio-stat-col">
+            <span class="bio-stat-val" style="color:#d97706;">🥇${goldCount} 🥈${silverCount}</span>
+            <span class="bio-stat-lbl">金 / 银</span>
+          </div>
+        </div>
+
+        <div class="bio-section-box">
+          <div class="bio-sec-title"><span>🔥 默契搭档 (Chemistry)</span><span style="font-size:10.5px; color:#64748b; font-weight:normal;">合体最高胜率</span></div>
+          ${partnerRows}
+        </div>
+
+        <div class="bio-section-box">
+          <div class="bio-sec-title"><span>⚡ 宿敌对决 (Rivalry)</span><span style="font-size:10.5px; color:#64748b; font-weight:normal;">隔网相遇最多</span></div>
+          ${oppRows}
+        </div>
+      `;
+    }
+
+    const overlay = document.getElementById('playerBioOverlay');
+    if (overlay) overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePlayerBio(e) {
+    if (e && e.target && e.target.id !== 'playerBioOverlay') return;
+    const overlay = document.getElementById('playerBioOverlay');
+    if (overlay) overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
   function renderHallOfFamePanel() {
     try {
       const thead = document.getElementById('fameTableHeader');
@@ -2620,7 +2918,7 @@
           return `
             <tr class="${isTop3 ? 'playoff-zone' : ''}">
               <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name clickable" onclick="openPlayerBio('${escapeAttr(p.name)}')">${escapeHtml(p.name)}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat">${p.wins}/${p.losses}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'};">${diffStr}</span></td>
