@@ -2521,189 +2521,189 @@
   }
 
   /* ==========================================================================
-     🏛️ 维度四：NBA 联赛级名人堂天梯榜渲染引擎 (图示像素级复刻)
+     🏛️ 历史总战绩榜三重视角引擎 (全局独立函数 · 语法零错误)
      ========================================================================== */
-  function renderHallOfFamePanel() {
-    let currentFameView = 'medal'; // 'medal' | 'efficiency' | 'attendance'
+  let currentFameView = 'medal'; // 'medal' | 'efficiency' | 'attendance'
 
   function switchFameView(viewKey) {
     currentFameView = viewKey;
-    ['medal', 'efficiency', 'attendance'].forEach(k => {
-      const btn = document.getElementById(k === 'medal' ? 'fameSegMedal' : (k === 'efficiency' ? 'fameSegEff' : 'fameSegAttend'));
-      if (btn) btn.classList.toggle('active', k === viewKey);
-    });
+    const bMedal = document.getElementById('fameSegMedal');
+    const bEff = document.getElementById('fameSegEff');
+    const bAttend = document.getElementById('fameSegAttend');
+    if (bMedal) bMedal.classList.toggle('active', viewKey === 'medal');
+    if (bEff) bEff.classList.toggle('active', viewKey === 'efficiency');
+    if (bAttend) bAttend.classList.toggle('active', viewKey === 'attendance');
     renderHallOfFamePanel();
   }
 
   function renderHallOfFamePanel() {
-    const thead = document.getElementById('fameTableHeader');
-    const tbody = document.getElementById('fameNbaTableBody');
-    if (!tbody || !thead) return;
+    try {
+      const thead = document.getElementById('fameTableHeader');
+      const tbody = document.getElementById('fameNbaTableBody');
+      if (!tbody || !thead) return;
 
-    if (!availableSeasons || availableSeasons.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:32px 0; color:#94a3b8;">暂无历史归档数据</td></tr>';
-      return;
-    }
+      if (!availableSeasons || availableSeasons.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:32px 0; color:#94a3b8;">暂无历史归档数据</td></tr>';
+        return;
+      }
 
-    // 内存毫秒级聚合全周期数据
-    const fameMap = {};
-    availableSeasons.forEach(sItem => {
-      const sData = sItem.data;
-      if (!sData) return;
-      const { ranked, completedMatches } = calculateStats(sData);
-      if (completedMatches === 0) return;
+      const fameMap = {};
+      availableSeasons.forEach(sItem => {
+        const sData = sItem?.data;
+        if (!sData) return;
+        const { ranked, completedMatches } = calculateStats(sData);
+        if (completedMatches === 0) return;
 
-      ranked.forEach((p, idx) => {
-        if (!fameMap[p.name]) {
-          fameMap[p.name] = { name: p.name, gold: 0, silver: 0, bronze: 0, wins: 0, losses: 0, pointsFor: 0, diff: 0, seasonsPlayed: 0 };
-        }
-        const f = fameMap[p.name];
-        f.seasonsPlayed++;
-        f.wins += p.wins;
-        f.losses += p.losses;
-        f.pointsFor += (p.pointsFor || 0);
-        f.diff += p.diff;
-        if (idx === 0) f.gold++;
-        else if (idx === 1) f.silver++;
-        else if (idx === 2) f.bronze++;
-      });
-    });
-
-    const rawList = Object.values(fameMap);
-    if (rawList.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:32px 0; color:#94a3b8;">暂无完赛历史记录</td></tr>';
-      return;
-    }
-
-    // 根据三种核心视角执行专属排序与结构渲染
-    let sortedList = [];
-    if (currentFameView === 'medal') {
-      // 🏅 荣誉榜：奥运排序 (金 ➔ 银 ➔ 铜 ➔ 胜率 ➔ 胜场 ➔ 净胜)
-      sortedList = rawList.sort((a, b) => {
-        if (b.gold !== a.gold) return b.gold - a.gold;
-        if (b.silver !== a.silver) return b.silver - a.silver;
-        if (b.bronze !== a.bronze) return b.bronze - a.bronze;
-        const rateB = (b.wins + b.losses) > 0 ? (b.wins / (b.wins + b.losses)) : 0;
-        const rateA = (a.wins + a.losses) > 0 ? (a.wins / (a.wins + a.losses)) : 0;
-        if (rateB !== rateA) return rateB - rateA;
-        if (b.wins !== a.wins) return b.wins - a.wins;
-        return b.diff - a.diff;
+        ranked.forEach((p, idx) => {
+          if (!fameMap[p.name]) {
+            fameMap[p.name] = { name: p.name, gold: 0, silver: 0, bronze: 0, wins: 0, losses: 0, pointsFor: 0, diff: 0, seasonsPlayed: 0 };
+          }
+          const f = fameMap[p.name];
+          f.seasonsPlayed++;
+          f.wins += p.wins;
+          f.losses += p.losses;
+          f.pointsFor += (p.pointsFor || 0);
+          f.diff += p.diff;
+          if (idx === 0) f.gold++;
+          else if (idx === 1) f.silver++;
+          else if (idx === 2) f.bronze++;
+        });
       });
 
-      thead.innerHTML = `
-        <tr>
-          <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
-          <th style="width: 20%; text-align: left; padding: 8px 2px;">球友</th>
-          <th style="width: 17%; text-align: center; padding: 8px 1px;">胜/负</th>
-          <th style="width: 17%; text-align: center; padding: 8px 1px;">胜率</th>
-          <th style="width: 16%; text-align: center; padding: 8px 1px;">净胜</th>
-          <th style="width: 20%; text-align: right; padding: 8px 4px 8px 1px;">冠/亚/季</th>
-        </tr>
-      `;
+      const rawList = Object.values(fameMap);
+      if (rawList.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:32px 0; color:#94a3b8;">暂无完赛历史记录</td></tr>';
+        return;
+      }
 
-      tbody.innerHTML = sortedList.map((p, idx) => {
-        const total = p.wins + p.losses;
-        const winRate = total > 0 ? ((p.wins / total) * 100).toFixed(1) + '%' : '0.0%';
-        const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
-        const isTop3 = (idx < 3);
-        const rankText = String(idx + 1).padStart(2, '0');
+      let sortedList = [];
+      if (currentFameView === 'medal') {
+        sortedList = rawList.sort((a, b) => {
+          if (b.gold !== a.gold) return b.gold - a.gold;
+          if (b.silver !== a.silver) return b.silver - a.silver;
+          if (b.bronze !== a.bronze) return b.bronze - a.bronze;
+          const rateB = (b.wins + b.losses) > 0 ? (b.wins / (b.wins + b.losses)) : 0;
+          const rateA = (a.wins + a.losses) > 0 ? (a.wins / (a.wins + a.losses)) : 0;
+          if (rateB !== rateA) return rateB - rateA;
+          if (b.wins !== a.wins) return b.wins - a.wins;
+          return b.diff - a.diff;
+        });
 
-        let medalHtml = '';
-        if (p.gold === 0 && p.silver === 0 && p.bronze === 0) {
-          medalHtml = '<span class="m-none">—</span>';
-        } else {
-          const gSlot = p.gold > 0 ? `<span class="medal-slot m-gold">🥇${p.gold}</span>` : '<span class="medal-slot m-dash">—</span>';
-          const sSlot = p.silver > 0 ? `<span class="medal-slot m-silver">🥈${p.silver}</span>` : '<span class="medal-slot m-dash">—</span>';
-          const bSlot = p.bronze > 0 ? `<span class="medal-slot m-bronze">🥉${p.bronze}</span>` : '<span class="medal-slot m-dash">—</span>';
-          medalHtml = `${gSlot}${sSlot}${bSlot}`;
-        }
-
-        return `
-          <tr class="${isTop3 ? 'playoff-zone' : ''}">
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-            <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat">${p.wins}/${p.losses}</span></td>
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'};">${diffStr}</span></td>
-            <td style="text-align:right; padding:8px 4px 8px 1px;"><div class="fame-medals-wrap">${medalHtml}</div></td>
+        thead.innerHTML = `
+          <tr>
+            <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
+            <th style="width: 20%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 17%; text-align: center; padding: 8px 1px;">胜/负</th>
+            <th style="width: 17%; text-align: center; padding: 8px 1px;">胜率</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">净胜</th>
+            <th style="width: 20%; text-align: right; padding: 8px 4px 8px 1px;">冠/亚/季</th>
           </tr>
         `;
-      }).join('');
 
-    } else if (currentFameView === 'efficiency') {
-      // 📈 战力榜：效率优先 (胜率 ➔ 总净胜 ➔ 总得分)
-      sortedList = rawList.sort((a, b) => {
-        const rateB = (b.wins + b.losses) > 0 ? (b.wins / (b.wins + b.losses)) : 0;
-        const rateA = (a.wins + a.losses) > 0 ? (a.wins / (a.wins + a.losses)) : 0;
-        if (rateB !== rateA) return rateB - rateA;
-        if (b.diff !== a.diff) return b.diff - a.diff;
-        return b.pointsFor - a.pointsFor;
-      });
+        tbody.innerHTML = sortedList.map((p, idx) => {
+          const total = p.wins + p.losses;
+          const winRate = total > 0 ? ((p.wins / total) * 100).toFixed(1) + '%' : '0.0%';
+          const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
+          const isTop3 = (idx < 3);
+          const rankText = String(idx + 1).padStart(2, '0');
 
-      thead.innerHTML = `
-        <tr>
-          <th style="width: 11%; text-align: center; padding: 8px 1px;">排名</th>
-          <th style="width: 21%; text-align: left; padding: 8px 2px;">球友</th>
-          <th style="width: 17%; text-align: center; padding: 8px 1px;">总场次</th>
-          <th style="width: 17%; text-align: center; padding: 8px 1px;">胜率</th>
-          <th style="width: 17%; text-align: center; padding: 8px 1px;">场均得分</th>
-          <th style="width: 17%; text-align: right; padding: 8px 4px 8px 1px;">净胜分</th>
-        </tr>
-      `;
+          let medalHtml = '';
+          if (p.gold === 0 && p.silver === 0 && p.bronze === 0) {
+            medalHtml = '<span class="m-none">—</span>';
+          } else {
+            const gSlot = p.gold > 0 ? `<span class="medal-slot m-gold">🥇${p.gold}</span>` : '<span class="medal-slot m-dash">—</span>';
+            const sSlot = p.silver > 0 ? `<span class="medal-slot m-silver">🥈${p.silver}</span>` : '<span class="medal-slot m-dash">—</span>';
+            const bSlot = p.bronze > 0 ? `<span class="medal-slot m-bronze">🥉${p.bronze}</span>` : '<span class="medal-slot m-dash">—</span>';
+            medalHtml = `${gSlot}${sSlot}${bSlot}`;
+          }
 
-      tbody.innerHTML = sortedList.map((p, idx) => {
-        const total = p.wins + p.losses;
-        const winRate = total > 0 ? ((p.wins / total) * 100).toFixed(1) + '%' : '0.0%';
-        const avgScore = total > 0 ? (p.pointsFor / total).toFixed(1) : '0.0';
-        const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
-        const isTop3 = (idx < 3);
-        const rankText = String(idx + 1).padStart(2, '0');
+          return `
+            <tr class="${isTop3 ? 'playoff-zone' : ''}">
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
+              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat">${p.wins}/${p.losses}</span></td>
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'};">${diffStr}</span></td>
+              <td style="text-align:right; padding:8px 4px 8px 1px;"><div class="fame-medals-wrap">${medalHtml}</div></td>
+            </tr>
+          `;
+        }).join('');
 
-        return `
-          <tr class="${isTop3 ? 'playoff-zone' : ''}">
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-            <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${total}场</span></td>
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#0284c7; font-weight:700;">${avgScore}</span></td>
-            <td style="text-align:right; padding:8px 4px 8px 1px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:800;">${diffStr}</span></td>
+      } else if (currentFameView === 'efficiency') {
+        sortedList = rawList.sort((a, b) => {
+          const rateB = (b.wins + b.losses) > 0 ? (b.wins / (b.wins + b.losses)) : 0;
+          const rateA = (a.wins + a.losses) > 0 ? (a.wins / (a.wins + a.losses)) : 0;
+          if (rateB !== rateA) return rateB - rateA;
+          if (b.diff !== a.diff) return b.diff - a.diff;
+          return b.pointsFor - a.pointsFor;
+        });
+
+        thead.innerHTML = `
+          <tr>
+            <th style="width: 11%; text-align: center; padding: 8px 1px;">排名</th>
+            <th style="width: 21%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 17%; text-align: center; padding: 8px 1px;">总场次</th>
+            <th style="width: 17%; text-align: center; padding: 8px 1px;">胜率</th>
+            <th style="width: 17%; text-align: center; padding: 8px 1px;">场均得分</th>
+            <th style="width: 17%; text-align: right; padding: 8px 4px 8px 1px;">净胜分</th>
           </tr>
         `;
-      }).join('');
 
-    } else if (currentFameView === 'attendance') {
-      // ⚡ 出勤榜：社群基石 (总胜场 ➔ 总出赛 ➔ 参赛期数)
-      sortedList = rawList.sort((a, b) => {
-        if (b.wins !== a.wins) return b.wins - a.wins;
-        const totalB = b.wins + b.losses, totalA = a.wins + a.losses;
-        if (totalB !== totalA) return totalB - totalA;
-        return b.seasonsPlayed - a.seasonsPlayed;
-      });
+        tbody.innerHTML = sortedList.map((p, idx) => {
+          const total = p.wins + p.losses;
+          const winRate = total > 0 ? ((p.wins / total) * 100).toFixed(1) + '%' : '0.0%';
+          const avgScore = total > 0 ? (p.pointsFor / total).toFixed(1) : '0.0';
+          const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
+          const isTop3 = (idx < 3);
+          const rankText = String(idx + 1).padStart(2, '0');
 
-      thead.innerHTML = `
-        <tr>
-          <th style="width: 11%; text-align: center; padding: 8px 1px;">排名</th>
-          <th style="width: 22%; text-align: left; padding: 8px 2px;">球友</th>
-          <th style="width: 20%; text-align: center; padding: 8px 1px;">参赛期数</th>
-          <th style="width: 22%; text-align: center; padding: 8px 1px;">胜/负</th>
-          <th style="width: 25%; text-align: right; padding: 8px 4px 8px 1px;">累计胜场</th>
-        </tr>
-      `;
+          return `
+            <tr class="${isTop3 ? 'playoff-zone' : ''}">
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
+              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${total}场</span></td>
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#0284c7; font-weight:700;">${avgScore}</span></td>
+              <td style="text-align:right; padding:8px 4px 8px 1px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:800;">${diffStr}</span></td>
+            </tr>
+          `;
+        }).join('');
 
-      tbody.innerHTML = sortedList.map((p, idx) => {
-        const isTop3 = (idx < 3);
-        const rankText = String(idx + 1).padStart(2, '0');
+      } else if (currentFameView === 'attendance') {
+        sortedList = rawList.sort((a, b) => {
+          if (b.wins !== a.wins) return b.wins - a.wins;
+          const totalB = b.wins + b.losses, totalA = a.wins + a.losses;
+          if (totalB !== totalA) return totalB - totalA;
+          return b.seasonsPlayed - a.seasonsPlayed;
+        });
 
-        return `
-          <tr class="${isTop3 ? 'playoff-zone' : ''}">
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-            <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#b45309; font-weight:700;">${p.seasonsPlayed}期</span></td>
-            <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${p.wins}/${p.losses}</span></td>
-            <td style="text-align:right; padding:8px 4px 8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:900; font-size:13px;">⚡ ${p.wins}胜</span></td>
+        thead.innerHTML = `
+          <tr>
+            <th style="width: 11%; text-align: center; padding: 8px 1px;">排名</th>
+            <th style="width: 22%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 20%; text-align: center; padding: 8px 1px;">参赛期数</th>
+            <th style="width: 22%; text-align: center; padding: 8px 1px;">胜/负</th>
+            <th style="width: 25%; text-align: right; padding: 8px 4px 8px 1px;">累计胜场</th>
           </tr>
         `;
-      }).join('');
+
+        tbody.innerHTML = sortedList.map((p, idx) => {
+          const isTop3 = (idx < 3);
+          const rankText = String(idx + 1).padStart(2, '0');
+
+          return `
+            <tr class="${isTop3 ? 'playoff-zone' : ''}">
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
+              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#b45309; font-weight:700;">${p.seasonsPlayed}期</span></td>
+              <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${p.wins}/${p.losses}</span></td>
+              <td style="text-align:right; padding:8px 4px 8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:900; font-size:13px;">⚡ ${p.wins}胜</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+    } catch (e) {
+      console.error('[球个乐] 渲染榜单异常自愈:', e);
     }
   }
   
