@@ -1198,6 +1198,41 @@
       justify-content: flex-end;
       gap: 8px;
     }
+	/* 📸 行业顶级：右侧微晶灵动悬浮球 (翡翠极光渐变 + 浮空呼吸阴影) */
+    .fame-floating-orb {
+      position: fixed;
+      right: 18px;
+      bottom: calc(64px + env(safe-area-inset-bottom, 12px));
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.45), 0 0 10px rgba(245, 158, 11, 0.25);
+      display: none; /* 默认隐藏，仅在总榜激活时显示 */
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+      z-index: 950;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .fame-floating-orb.active {
+      display: flex;
+      animation: orbPopIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .fame-floating-orb:active {
+      transform: scale(0.9);
+    }
+    @keyframes orbPopIn {
+      from { transform: scale(0.4); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .orb-icon { font-size: 18px; line-height: 1; display: block; }
+    .orb-label { font-size: 8.5px; font-weight: 800; color: #fef08a; line-height: 1; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -1251,10 +1286,7 @@
   <div class="recap-tab-panel" id="tabPanelFame">
     <div class="fame-nba-wrap">
       <div class="fame-nba-header">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">🏆 历史总战绩榜</span>
-          <button type="button" class="btn-share-fame" onclick="generateFamePoster()">📸 分享长图</button>
-        </div>
+        <span style="font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">🏆 历史总战绩榜</span>
         <!-- 右侧 iOS 微晶三重视角分段胶囊 -->
         <div class="fame-seg-control">
           <button type="button" class="fame-seg-btn active" id="fameSegMedal" onclick="switchFameView('medal')">🏅 荣誉榜</button>
@@ -1485,6 +1517,18 @@
     if (panelPoster) panelPoster.classList.toggle('active', isPoster);
     if (panelSchedule) panelSchedule.classList.toggle('active', isSchedule);
     if (panelFame) panelFame.classList.toggle('active', isFame);
+
+    // 📸 联动控制总榜右侧悬浮球显隐
+    let orb = document.getElementById('fameFloatingOrb');
+    if (!orb) {
+      orb = document.createElement('div');
+      orb.id = 'fameFloatingOrb';
+      orb.className = 'fame-floating-orb';
+      orb.innerHTML = `<span class="orb-icon">📸</span><span class="orb-label">长图</span>`;
+      orb.onclick = () => generateFamePoster();
+      document.body.appendChild(orb);
+    }
+    orb.classList.toggle('active', isFame);
 
     if (isFame) {
       renderHallOfFamePanel();
