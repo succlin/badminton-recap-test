@@ -720,6 +720,51 @@
       z-index: 2;
     }
 
+    /* ⚽ 转播级双人头像组与对齐胶囊 */
+    .fixture-team-block {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+
+    .fixture-team-left .fixture-team-block {
+      flex-direction: row-reverse; /* 左队：文字靠内，头像靠外 */
+    }
+
+    .fixture-team-right .fixture-team-block {
+      flex-direction: row; /* 右队：文字靠内，头像靠外 */
+    }
+
+    .fixture-doubles-avatars {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .fixture-sub-avatar {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      background: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      user-select: none;
+      margin-left: -5px; /* 双人头像微重叠设计，更具整体感 */
+    }
+    .fixture-sub-avatar:first-child {
+      margin-left: 0;
+      z-index: 1;
+    }
+
     /* 仅对下方全场大流水执行未选淡化 */
     body.has-filter #scheduleCardsContainer .match-item { opacity: 0.18; transition: all 0.2s; }
     body.has-filter #scheduleCardsContainer .match-item.is-highlighted {
@@ -995,12 +1040,9 @@
       font-weight: 800;
     }
 
-    /* 🛡️ 行业顶级：容器级右侧安全防撞堤 (建立 14px 绝对呼吸空隙，杜绝任何贴边) */
     .fame-nba-table-scroll {
       width: 100%;
       overflow-x: hidden;
-      padding: 0 14px 4px 6px;
-      box-sizing: border-box;
     }
 
     .fame-nba-table {
@@ -1132,35 +1174,25 @@
     .m-none { color: #cbd5e1; font-weight: 400; }
   .m-none { color: #cbd5e1; font-weight: 400; }
 
-    /* 🏅 行业顶级：表头【冠/亚/季】等宽微晶三槽 (与下方奖牌 100% 垂直像素级对齐) */
-    .fame-th-medals-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 2px;
-      min-width: 72px;
-      user-select: none;
-    }
-    .th-medal-slot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 23px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-    }
-
-    /* 🛡️ 右侧安全呼吸内边距 (彻底告别贴边压迫感) */
-    .fame-nba-table th:last-child,
-    .fame-nba-table td:last-child {
-      padding-right: 12px !important;
-    }
-
     /* 📸 行业顶级：总榜专属高定微晶灵动悬浮球 (FAB) */
     .fame-fab-btn {
       position: fixed;
+      right: 18px;
+      bottom: calc(72px + env(safe-area-inset-bottom, 16px));
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #059669 0%, #042f2e 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.7);
+      box-shadow: 0 4px 18px rgba(2, 44, 34, 0.45), 0 0 10px rgba(52, 211, 153, 0.35);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 980;
+      opacity: 0;
       pointer-events: none;
       transform: scale(0.6) translateY(20px);
       transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1558,11 +1590,9 @@
     if (panelSchedule) panelSchedule.classList.toggle('active', isSchedule);
     if (panelFame) panelFame.classList.toggle('active', isFame);
 
-    // 📸 物理级可靠控显：仅在总榜 Tab 激活时强制 display: flex，其余 Tab 彻底隐藏
+    // 📸 灵动控制微晶悬浮球：仅在总榜 Tab 激活浮现
     const fabBtn = document.getElementById('fameFabBtn');
-    if (fabBtn) {
-      fabBtn.style.display = isFame ? 'flex' : 'none';
-    }
+    if (fabBtn) fabBtn.classList.toggle('active', isFame);
 
     if (isFame) {
       renderHallOfFamePanel();
@@ -1917,6 +1947,25 @@
     applyFilterHighlight();
   }
 
+  // ⚽ 生成双打选手的双头像组合 HTML
+  function renderDoublesAvatarsHtml(players) {
+    if (!players || players.length === 0) return '';
+    return `
+      <span class="fixture-doubles-avatars">
+        ${players.map(p => {
+          const sName = String(p || '').trim();
+          return `
+            <img class="fixture-sub-avatar" 
+                 src="avatars/${encodeURIComponent(sName)}.jpg" 
+                 alt="${escapeAttr(sName)}" 
+                 data-stage="jpg"
+                 onerror="handleAvatarError(this, '${escapeAttr(sName)}', 99)">
+          `;
+        }).join('')}
+      </span>
+    `;
+  }
+
   function renderScheduleCards() {
     const container = document.getElementById('scheduleCardsContainer');
     const descEl = document.getElementById('scheduleCourtDesc');
@@ -1932,17 +1981,23 @@
       return;
     }
 
-    // 格式化队伍名称 (胜方垂直正上方加冕 Halo 极光王冠，文字绝对不偏移)
-    const formatTeamNames = (teamStr, isWin) => {
+    // 格式化转播级队伍：包含极光王冠、双人头像组与双打姓名
+    const formatBroadcastTeam = (teamStr, isWin) => {
       const players = extractPlayers(teamStr);
       const haloCrown = isWin ? `<span class="team-halo-crown" title="胜方">👑</span>` : '';
-      if (players.length <= 1) {
-        return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${haloCrown}${escapeHtml(teamStr)}</span>`;
-      }
-      return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${haloCrown}${players.map(p => escapeHtml(p)).join('<span class="fixture-sep-dot">·</span>')}</span>`;
+      const avatarsHtml = renderDoublesAvatarsHtml(players);
+      const namesHtml = `<span class="fixture-team-names ${isWin ? 'win' : ''}">${players.map(p => escapeHtml(p)).join('<span class="fixture-sep-dot">·</span>')}</span>`;
+
+      return `
+        <div class="fixture-team-block">
+          ${haloCrown}
+          ${avatarsHtml}
+          ${namesHtml}
+        </div>
+      `;
     };
 
-    // 单场转播流生成器 (同步让分最高封顶熔断模型)
+    // 单场转播流水生成器
     const renderResultMatch = (match, cNum, roundNum) => {
       if (!match) return '';
       const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
@@ -1953,7 +2008,7 @@
       const t2Players = extractPlayers(match.t2);
       const matchPlayers = [...t1Players, ...t2Players].join('||');
 
-      // 实时动态计算两队让分专属负荷差 (严格融入最高封顶上限保护)
+      // 实时动态计算两队让分上限
       const rules = currentSeasonData?.rulesConfig || {};
       const maxCap = Number(rules.handicapMaxCap) || 16;
       const hMap = {};
@@ -2000,7 +2055,6 @@
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
       const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
 
-      // 右端状态微晶胶囊 (1:1 像素级复刻主控端结构)
       const statusHtml = hasScore ? `
         <div class="mobile-score-box">
           <span class="mobile-score-val ${t1Win ? 'win' : ''}">${n1}</span>
@@ -2012,29 +2066,24 @@
 
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
-          <!-- 左侧轴：轮次与场地 -->
           <div class="fixture-time-axis">
             <span class="fixture-round-num">第${roundNum}轮</span>
             ${isSingle ? '' : `<span class="fixture-court-sub">${cNum}号场</span>`}
           </div>
 
-          <!-- 主队 (胜方正上方悬浮皇冠，向右对齐) -->
           <div class="fixture-team-left">
-            ${formatTeamNames(match.t1, t1Win)}
+            ${formatBroadcastTeam(match.t1, t1Win)}
           </div>
 
-          <!-- 中央交锋轴 (微小 VS + 让分标签) -->
           <div class="fixture-center-axis">
             <span class="fixture-vs-tag">VS</span>
             ${handicapBadgeHtml}
           </div>
 
-          <!-- 客队 (胜方正上方悬浮皇冠，向左对齐) -->
           <div class="fixture-team-right">
-            ${formatTeamNames(match.t2, t2Win)}
+            ${formatBroadcastTeam(match.t2, t2Win)}
           </div>
 
-          <!-- 右端状态/比分 -->
           <div class="fixture-status-side">
             ${statusHtml}
           </div>
@@ -2042,7 +2091,6 @@
       `;
     };
 
-    // 彻底粉碎外层 Excel 嵌套卡片，平铺为图 2 现代专业体育转播流水
     let flatRowsHtml = '';
     schedule.forEach(item => {
       flatRowsHtml += renderResultMatch(item.m1, 1, item.round);
@@ -2055,9 +2103,6 @@
     applyFilterHighlight();
   }
 
-  /* ==========================================================================
-     🔍 球星追踪引擎：置顶生成专属出战时刻表 (彻底忽略候场)
-     ========================================================================== */
   function applyFilterHighlight() {
     const isAll = (activeFilterPlayers.size === 0);
     const spotlightContainer = document.getElementById('spotlightScheduleContainer');
@@ -2076,7 +2121,6 @@
     document.body.classList.add('has-filter');
     const selectedArr = Array.from(activeFilterPlayers);
 
-    // 1. 下方全场流水保持高亮对比
     allMatches.forEach(matchDiv => {
       const pStr = matchDiv.getAttribute('data-match-players') || '';
       const matchPlayersArr = pStr.split('||');
@@ -2085,7 +2129,6 @@
       else matchDiv.classList.remove('is-highlighted');
     });
 
-    // 2. 顶置专属出战舱：严格忽略候场，只提取该球星所有出战场次
     if (!spotlightContainer) return;
 
     const schedule = currentSeasonData?.schedule || [];
@@ -2117,23 +2160,24 @@
       return;
     }
 
-    const formatTeamHtml = (teamStr, isWin) => {
-      const players = extractPlayers(teamStr);
-      if (players.length <= 1) {
-        return `<span class="team-t ${isWin ? 'win' : ''}"><span class="team-player-name">${escapeHtml(teamStr)}</span></span>`;
-      }
-      return `<span class="team-t ${isWin ? 'win' : ''}">${players.map(p => `<span class="team-player-name">${escapeHtml(p)}</span>`).join('<span class="team-sep-dot">·</span>')}</span>`;
-    };
-
-    // 专属舱搭档排版：自动高亮被筛选选手的名字 (翡翠金标)
-    const formatSpotlightTeamHtml = (teamStr, isWin) => {
+    // 专属出战舱高亮被筛选选手姓名
+    const formatSpotlightBroadcastTeam = (teamStr, isWin) => {
       const players = extractPlayers(teamStr);
       const haloCrown = isWin ? `<span class="team-halo-crown" title="胜方">👑</span>` : '';
-      return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${haloCrown}${players.map(p => {
+      const avatarsHtml = renderDoublesAvatarsHtml(players);
+      const namesHtml = `<span class="fixture-team-names ${isWin ? 'win' : ''}">${players.map(p => {
         const isSelf = selectedArr.includes(p);
         const nameStyle = isSelf ? 'color:#047857; font-weight:800;' : 'color:#1e293b; font-weight:600;';
         return `<span style="${nameStyle}">${escapeHtml(p)}</span>`;
       }).join('<span class="fixture-sep-dot">·</span>')}</span>`;
+
+      return `
+        <div class="fixture-team-block">
+          ${haloCrown}
+          ${avatarsHtml}
+          ${namesHtml}
+        </div>
+      `;
     };
 
     const spotlightRowsHtml = matchedList.map(({ round, cNum, match }) => {
@@ -2144,7 +2188,6 @@
       const t1Players = extractPlayers(match.t1);
       const t2Players = extractPlayers(match.t2);
 
-      // 计算筛选对决的实时差分负荷 (严格融入最高封顶上限保护)
       const rules = currentSeasonData?.rulesConfig || {};
       const maxCap = Number(rules.handicapMaxCap) || 16;
       const hMap = {};
@@ -2191,7 +2234,6 @@
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
       const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
 
-      // 右端专属出战舱微晶胶囊 (1:1 像素级复刻主控端结构)
       const statusHtml = hasScore ? `
         <div class="mobile-score-box">
           <span class="mobile-score-val ${t1Win ? 'win' : ''}">${n1}</span>
@@ -2203,29 +2245,24 @@
 
       return `
         <div class="match-item court-${cNum}" style="margin-bottom:0;">
-          <!-- 1:1 对标图 1 标准左侧轮次轴 -->
           <div class="fixture-time-axis">
             <span class="fixture-round-num">第${round}轮</span>
             ${isSingle ? '' : `<span class="fixture-court-sub">${cNum}号场</span>`}
           </div>
 
-          <!-- 主队 (胜方正上方悬浮皇冠，向右对齐 · 高亮选中选手) -->
           <div class="fixture-team-left">
-            ${formatSpotlightTeamHtml(match.t1, t1Win)}
+            ${formatSpotlightBroadcastTeam(match.t1, t1Win)}
           </div>
 
-          <!-- 中央交锋轴 (微小 VS + 让分标签) -->
           <div class="fixture-center-axis">
             <span class="fixture-vs-tag">VS</span>
             ${handicapBadgeHtml}
           </div>
 
-          <!-- 客队 (胜方正上方悬浮皇冠，向左对齐 · 高亮选中选手) -->
           <div class="fixture-team-right">
-            ${formatSpotlightTeamHtml(match.t2, t2Win)}
+            ${formatSpotlightBroadcastTeam(match.t2, t2Win)}
           </div>
 
-          <!-- 右端状态/比分 -->
           <div class="fixture-status-side">
             ${statusHtml}
           </div>
@@ -2233,7 +2270,6 @@
       `;
     }).join('');
 
-    // 🎯 维度三：计算单人选中时的个人本期战绩条
     let ribbonHtml = '';
     if (selectedArr.length === 1) {
       const pName = selectedArr[0];
@@ -3311,18 +3347,12 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 9%; text-align: center; padding: 8px 1px;">排名</th>
-            <th style="width: 26%; text-align: left; padding: 8px 2px;">球友</th>
-            <th style="width: 13%; text-align: center; padding: 8px 1px;">胜/负</th>
-            <th style="width: 14%; text-align: center; padding: 8px 1px;">胜率</th>
-            <th style="width: 14%; text-align: center; padding: 8px 1px;">净胜</th>
-            <th style="width: 24%; text-align: right; padding: 8px 2px 8px 1px;">
-              <div class="fame-th-medals-wrap">
-                <span class="th-medal-slot">冠</span>
-                <span class="th-medal-slot">亚</span>
-                <span class="th-medal-slot">季</span>
-              </div>
-            </th>
+            <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
+            <th style="width: 25%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 15%; text-align: center; padding: 8px 1px;">胜/负</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">胜率</th>
+            <th style="width: 15%; text-align: center; padding: 8px 1px;">净胜</th>
+            <th style="width: 19%; text-align: right; padding: 8px 4px 8px 1px;">冠/亚/季</th>
           </tr>
         `;
 
@@ -3335,7 +3365,7 @@
 
           let medalHtml = '';
           if (p.gold === 0 && p.silver === 0 && p.bronze === 0) {
-            medalHtml = '<span class="m-none" style="min-width:72px; display:inline-block; text-align:center;">—</span>';
+            medalHtml = '<span class="m-none">—</span>';
           } else {
             const gSlot = p.gold > 0 ? `<span class="medal-slot m-gold">🥇${p.gold}</span>` : '<span class="medal-slot m-dash">—</span>';
             const sSlot = p.silver > 0 ? `<span class="medal-slot m-silver">🥈${p.silver}</span>` : '<span class="medal-slot m-dash">—</span>';
@@ -3355,7 +3385,7 @@
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat">${p.wins}/${p.losses}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'};">${diffStr}</span></td>
-              <td style="text-align:right; padding:8px 12px 8px 1px;"><div class="fame-medals-wrap">${medalHtml}</div></td>
+              <td style="text-align:right; padding:8px 4px 8px 1px;"><div class="fame-medals-wrap">${medalHtml}</div></td>
             </tr>
           `;
         }).join('');
