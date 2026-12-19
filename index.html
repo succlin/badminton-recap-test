@@ -2876,7 +2876,7 @@
       let sortedList = [];
       let viewTitle = '🏅 荣誉榜 · 奥运金牌序列';
       if (currentFameView === 'medal') {
-        viewTitle = '🏅 荣誉榜 · 奥运金牌序列';
+        viewTitle = '🏅 荣誉榜 (按奖牌数排序)';
         sortedList = rawList.sort((a, b) => {
           if (b.gold !== a.gold) return b.gold - a.gold;
           if (b.silver !== a.silver) return b.silver - a.silver;
@@ -2888,7 +2888,7 @@
           return b.diff - a.diff;
         });
       } else if (currentFameView === 'efficiency') {
-        viewTitle = '📈 战力榜 · 胜率积分排行';
+        viewTitle = '📈 战力榜 (按胜率与净胜分排序)';
         sortedList = rawList.sort((a, b) => {
           const rB = (b.wins + b.losses) > 0 ? (b.wins / (b.wins + b.losses)) : 0;
           const rA = (a.wins + a.losses) > 0 ? (a.wins / (a.wins + a.losses)) : 0;
@@ -2897,7 +2897,7 @@
           return b.pointsFor - a.pointsFor;
         });
       } else if (currentFameView === 'attendance') {
-        viewTitle = '⚡ 出勤榜 · 劳模胜场累加';
+        viewTitle = '⚡ 出勤榜 (按参赛期数与胜场排序)';
         sortedList = rawList.sort((a, b) => {
           if (b.wins !== a.wins) return b.wins - a.wins;
           const totalB = b.wins + b.losses, totalA = a.wins + a.losses;
@@ -2940,7 +2940,7 @@
       const rowHeight = 86;
       const rowGap = 12;
       const bannerTopPad = 36;
-      const bannerH = 260; // 完整复刻页面的高能横幅
+      const bannerH = 260;
       const subHeaderH = 100;
       const tableHeadH = 50;
       const footerH = 200;
@@ -2966,7 +2966,6 @@
       const bannerY = bannerTopPad;
 
       ctx.save();
-      // 横幅主体深绿径向底托
       const hGrad = ctx.createRadialGradient(width / 2, bannerY + 40, 10, width / 2, bannerY + 120, bannerW / 2);
       hGrad.addColorStop(0, '#065f46');
       hGrad.addColorStop(0.65, '#042f2e');
@@ -3024,15 +3023,15 @@
       ctx.stroke();
       ctx.restore();
 
-      // 3. 榜单视角次级指示头
+      // 3. 榜单标题与统计期数 (彻底去黑话，大方得体)
       const subY = bannerY + bannerH + 46;
       ctx.save();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = '800 24px ' + fontStack; ctx.fillStyle = '#ffffff';
-      ctx.fillText(`🏆 历史总战绩榜 · ${viewTitle}`, width / 2, subY);
+      ctx.fillText(`🏆 历史总战绩 · ${viewTitle}`, width / 2, subY);
 
       ctx.font = '500 14px ' + fontStack; ctx.fillStyle = 'rgba(203, 213, 225, 0.7)';
-      ctx.fillText(`已收录全域 ${availableSeasons.length} 期赛事 · 统计截止至最新期`, width / 2, subY + 34);
+      ctx.fillText(`历届共 ${availableSeasons.length} 期比赛汇总 · 实时统计更新`, width / 2, subY + 34);
       ctx.restore();
 
       // 4. 彻底解耦的绝对等宽物理栅格轴线 (留足 140px 以上缓冲区)
