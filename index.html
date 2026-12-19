@@ -432,32 +432,6 @@
       border-bottom: 1px dashed #bbf7d0;
     }
 
-    /* 双人化学反应模式指示徽章 */
-    .duo-mode-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-    }
-    .duo-mode-badge.rival {
-      background: #fef2f2;
-      color: #991b1b;
-      border-color: #fecaca;
-    }
-
-    .duo-sub-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #334155;
-      margin: 8px 0 4px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
     .spotlight-title {
       font-size: 13.5px;
       font-weight: 800;
@@ -595,13 +569,43 @@
       font-weight: 700;
     }
 
+    .fixture-team-names {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+      letter-spacing: -0.1px;
+    }
+
+    /* 👑 选手正上方“极光王冠”加冕 (垂直绝对居中，物理占位为0，绝不挤压对齐) */
+    .team-halo-crown {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      line-height: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(245, 158, 11, 0.45));
+      animation: crownHaloIn 0.22s ease-out;
+      z-index: 2;
+    }
+
+    @keyframes crownHaloIn {
+      from { transform: translate(-50%, 4px) scale(0.6); opacity: 0; }
+      to { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+
     .fixture-sep-dot {
       color: #cbd5e1;
       margin: 0 1.5px;
       font-size: 8px;
     }
 
-    /* 中央交锋轴：相对定位锚点，保持紧凑让位给姓名 */
+    /* 中央交锋轴：微晶冷月银灰斜体 */
     .fixture-center-axis {
       flex-shrink: 0;
       width: 26px;
@@ -614,11 +618,15 @@
     }
 
     .fixture-vs-tag {
-      font-size: 10.5px;
-      font-style: italic;
-      font-weight: 800;
-      color: #94a3b8;
-      line-height: 1;
+      font-size: 10.5px !important;
+      font-style: italic !important;
+      font-weight: 800 !important;
+      color: #94a3b8 !important;
+      line-height: 1 !important;
+      letter-spacing: -0.5px;
+      user-select: none;
+      display: inline-block;
+      transform: scale(0.95);
     }
 
     /* 精致微晶净让分标签：绝对定位横向舒展，绝不竖排换行 */
@@ -638,57 +646,78 @@
       z-index: 2;
     }
 
-    /* 历史交锋 H2H 微晶标：克制极简赛事深度数据 */
-    .fixture-h2h-tag {
-      position: absolute;
-      bottom: -11px;
-      left: 50%;
-      transform: translateX(-50%) scale(0.78);
-      font-size: 9px;
-      font-weight: 700;
-      color: #0284c7;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      padding: 0px 3px;
-      border-radius: 3px;
-      white-space: nowrap;
-      z-index: 1;
-    }
-
-    /* 右端比分与状态轴：紧凑自适应，绝不外溢 */
+    /* 🎯 垂直基准锁：右端一体化微晶比分槽 (100% 像素级复刻主控端) */
     .fixture-status-side {
       flex-shrink: 0;
-      display: inline-flex;
+      width: 72px;
+      display: flex;
       align-items: center;
       justify-content: flex-end;
-      min-width: 50px;
+      position: relative;
       user-select: none;
-      margin-left: 2px;
+      margin-left: 4px;
     }
 
     .fixture-unstarted-label {
       font-size: 11.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: #94a3b8;
       letter-spacing: 0.5px;
+      padding-right: 6px;
     }
 
-    .fixture-score-wrap {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      font-size: 12.5px;
-      font-weight: 800;
+    .mobile-score-box {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      white-space: nowrap;
+      justify-content: center;
+      gap: 2px;
+      background: #f8fafc;
+      padding: 2px 4px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      width: 66px;
+      box-sizing: border-box;
+      height: 24px;
     }
-    .sc-val.win { color: #047857; font-weight: 800; }
-    .sc-val { color: #64748b; font-weight: 600; }
-    .sc-div { color: #cbd5e1; margin: 0 1px; font-weight: 700; }
 
-    .trophy-mini-icon {
-      font-size: 11px;
-      margin: 0 2px;
+    .mobile-score-val {
+      width: 25px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
       line-height: 1;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    }
+    .mobile-score-val.win {
+      color: #047857 !important;
+      font-weight: 900 !important;
+    }
+    .mobile-score-colon {
+      font-weight: 900;
+      color: #94a3b8;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    /* 🎯 险胜/鏖战微晶外挂角标 (脱离排版流，绝对定位在胶囊框右上侧，零挤压骨架) */
+    .clutch-tag {
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #ea580c;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 0 3px;
+      border-radius: 4px;
+      white-space: nowrap;
+      line-height: 1.2;
+      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.12);
+      pointer-events: none;
+      z-index: 2;
     }
 
     /* 仅对下方全场大流水执行未选淡化 */
@@ -1014,6 +1043,49 @@
       color: #94a3b8;
     }
 
+    /* 👤 行业顶级：球友微晶圆形头像与姓名组合槽 */
+    .fame-player-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+      vertical-align: middle;
+    }
+
+    .fame-player-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* 前三甲专属光环微边框 */
+    .avatar-halo-1 {
+      border: 1.5px solid #f59e0b !important;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
+    }
+    .avatar-halo-2 {
+      border: 1.5px solid #94a3b8 !important;
+      box-shadow: 0 0 6px rgba(148, 163, 184, 0.3);
+    }
+    .avatar-halo-3 {
+      border: 1.5px solid #d97706 !important;
+      box-shadow: 0 0 6px rgba(217, 119, 6, 0.3);
+    }
+
     /* L3 级自然人文球友姓名：13px 600 彻底剔除傻大黑粗 */
     .fame-player-name {
       font-weight: 600;
@@ -1023,7 +1095,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      display: block;
+      display: inline-block;
     }
 
     /* L4/L5 级竞技等宽数据 */
@@ -1056,205 +1128,6 @@
     .m-bronze { color: #b45309; }
     .m-dash { color: #cbd5e1; font-weight: 400; font-size: 11px; }
     .m-none { color: #cbd5e1; font-weight: 400; }
-  /* =================== 👤 球友专属档案卡片抽屉 (Player Bio Sheet) =================== */
-  .bio-card-drawer {
-    background: #ffffff;
-    border-radius: 20px 20px 0 0;
-    box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.18);
-    max-height: 82vh;
-    display: flex;
-    flex-direction: column;
-    transform: translateY(100%);
-    transition: transform 0.26s cubic-bezier(0.33, 1, 0.68, 1);
-    padding: 10px 16px env(safe-area-inset-bottom, 20px);
-    border-top: 1px solid rgba(226, 232, 240, 0.9);
-    overflow-y: auto;
-  }
-  .drawer-overlay.active .bio-card-drawer {
-    transform: translateY(0);
-  }
-
-  .bio-header-banner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 4px 12px;
-    border-bottom: 1px solid #f1f5f9;
-  }
-  .bio-pname {
-    font-size: 18px;
-    font-weight: 900;
-    color: #0f172a;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .bio-seasons-badge {
-    font-size: 11px;
-    font-weight: 700;
-    color: #065f46;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    padding: 2px 7px;
-    border-radius: 99px;
-  }
-
-  /* 核心四核数据阶梯 */
-  .bio-stat-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 9px 4px;
-    margin: 12px 0;
-  }
-  .bio-stat-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-  }
-  .bio-stat-val {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-    font-size: 14px;
-    font-weight: 800;
-    color: #0f172a;
-  }
-  .bio-stat-lbl {
-    font-size: 10px;
-    font-weight: 600;
-    color: #64748b;
-  }
-
-  /* 默契搭档与宿敌交锋卡片 */
-  .bio-section-box {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-  }
-  .bio-sec-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #334155;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px;
-  }
-  .bio-rel-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    padding: 5px 0;
-    border-bottom: 1px dashed #f1f5f9;
-  }
-  .bio-rel-row:last-child {
-    border-bottom: none;
-  }
-  .bio-rel-name {
-    font-weight: 700;
-    color: #1e293b;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .bio-rel-data {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-    font-weight: 700;
-    color: #047857;
-  }
-  .bio-close-btn {
-    width: 100%;
-    margin-top: 6px;
-    padding: 10px 0;
-    background: #f1f5f9;
-    color: #334155;
-    font-size: 13px;
-    font-weight: 700;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-
-  /* 可点击下划提示 */
-  .fame-player-name.clickable {
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-style: dotted;
-    text-decoration-color: #cbd5e1;
-    text-underline-offset: 3px;
-  }
-  /* =================== 🌟 海报双模切换器与个人海报工具栏 =================== */
-  .poster-mode-switcher {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 10px;
-  }
-  .poster-seg-control {
-    display: inline-flex;
-    background: #f1f5f9;
-    border-radius: 8px;
-    padding: 2.5px;
-    gap: 2px;
-    user-select: none;
-    border: 1px solid #e2e8f0;
-  }
-  .poster-seg-btn {
-    border: none;
-    background: transparent;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #64748b;
-    padding: 5px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.16s ease;
-    -webkit-tap-highlight-color: transparent;
-    line-height: 1;
-  }
-  .poster-seg-btn.active {
-    background: #ffffff;
-    color: #065f46;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
-    font-weight: 800;
-  }
-
-  .solo-player-selector {
-    display: flex;
-    overflow-x: auto;
-    gap: 6px;
-    padding: 2px 0 10px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .solo-player-selector::-webkit-scrollbar {
-    display: none;
-  }
-  .solo-chip {
-    flex-shrink: 0;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: #ffffff;
-    color: #475569;
-    border: 1px solid #cbd5e1;
-    cursor: pointer;
-    user-select: none;
-    white-space: nowrap;
-  }
-  .solo-chip.active {
-    background: #065f46;
-    color: #ffffff;
-    border-color: #065f46;
-    font-weight: 700;
-    box-shadow: 0 2px 6px rgba(6, 95, 70, 0.2);
-  }
   </style>
 </head>
 <body>
@@ -1283,17 +1156,6 @@
   <!-- 面板 ①：海报专区 (纯粹展陈 · 顶格直出) -->
   <div class="recap-tab-panel" id="tabPanelPoster">
     <div class="poster-card">
-      <!-- 🌟 双模海报切换滑块 -->
-      <div class="poster-mode-switcher">
-        <div class="poster-seg-control">
-          <button type="button" class="poster-seg-btn active" id="btnPosterFull" onclick="switchPosterMode('full')">📸 全景总战报</button>
-          <button type="button" class="poster-seg-btn" id="btnPosterSolo" onclick="switchPosterMode('solo')">🌟 个人高光喜报</button>
-        </div>
-      </div>
-
-      <!-- 个人模式下的球友选择滑轨 -->
-      <div class="solo-player-selector" id="soloPlayerSelector" style="display: none;"></div>
-
       <div class="poster-img-wrap">
         <img id="posterImgTag" class="poster-img" alt="羽毛球赛事战报海报" src="">
       </div>
@@ -1371,19 +1233,6 @@
       <button type="button" class="picker-btn cancel" onclick="closeSeasonDrawer()">取消</button>
       <button type="button" class="picker-btn confirm" onclick="confirmSeasonWheelSelection()">确定</button>
     </div>
-  </div>
-</div>
-
-<!-- 👤 球友专属档案抽屉 (Player Bio Sheet) -->
-<div class="drawer-overlay" id="playerBioOverlay" onclick="closePlayerBio(event)">
-  <div class="bio-card-drawer" id="playerBioDrawer" onclick="event.stopPropagation()">
-    <div class="drawer-handle-bar">
-      <div class="drawer-handle"></div>
-    </div>
-    <div id="playerBioContent">
-      <!-- 动态注入个人履历与化学反应数据 -->
-    </div>
-    <button type="button" class="bio-close-btn" onclick="closePlayerBio()">关闭</button>
   </div>
 </div>
 
@@ -1692,23 +1541,22 @@
       const seedNames = Object.keys(hMap);
       const isMultiTier = seedNames.length > 0;
 
-      // 生成特选种子阶梯播报文案
+      // 生成特选种子阶梯播报文案与封顶保护
+      const maxCap = Number(rules.handicapMaxCap) || 16;
       let handicapMarqueeText = '';
       if (isMultiTier) {
         const descList = seedNames.map(name => `${name}(让${hMap[name]}分)`);
-        handicapMarqueeText = descList.join(' · ') + ' · 双种子合体让分叠加 · 隔网相遇按分差抵消';
+        handicapMarqueeText = descList.join(' · ') + ` · 单场最高让 ${maxCap} 分封顶 · 隔网按分差给分`;
       } else {
-        handicapMarqueeText = '特邀种子 (单人让分 · 隔网抵消)';
+        handicapMarqueeText = `特选让分 (最高 ${maxCap} 分封顶 · 隔网差额给分)`;
       }
 
-      const gMen = rules.genderMenVsWomen ?? 0;
-      const gMix = rules.genderMixVsWomen ?? 0;
       const rCount = rules.rewardCount ?? 3;
       const pCount = rules.penaltyCount ?? 3;
       const rText = rules.rewardText || '获赠次日美味奶茶！';
       const pText = rules.penaltyText || '全额承包优胜者的次日奶茶！';
 
-      // 绝对尊重主看板配置：荣誉顺延名单以 vipNames 为准，绝不擅自越权捆绑其他让分选手
+      // 绝对尊重主看板配置：荣誉顺延名单以 vipNames 为准
       const vipRawStr = String(currentSeasonData?.vipNames || rules.vipNames || '').trim();
       const deferHtml = vipRawStr ? `
         <div class="marquee-item">
@@ -1725,24 +1573,19 @@
         </div>
         <span class="marquee-bar-divider">|</span>
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-2">👑 阶梯让分</span>
+          <span class="marquee-rank-text marquee-rank-2">👑 让分标准</span>
           <span class="marquee-player-name">${escapeHtml(handicapMarqueeText)}</span>
         </div>
         <span class="marquee-bar-divider">|</span>
         ${deferHtml}
         <div class="marquee-item">
           <span class="marquee-rank-text marquee-rank-3">🏆 优胜奖励</span>
-          <span class="marquee-player-name">总积分前 ${rCount} 名 ${escapeHtml(rText)}</span>
+          <span class="marquee-player-name">积分前 ${rCount} 名 ${escapeHtml(rText)}</span>
         </div>
         <span class="marquee-bar-divider">|</span>
         <div class="marquee-item">
-          <span class="marquee-rank-text" style="color:#fca5a5;">💸 赞助预警</span>
-          <span class="marquee-player-name">总积分倒数 ${pCount} 名 ${escapeHtml(pText)}</span>
-        </div>
-        <span class="marquee-bar-divider">|</span>
-        <div class="marquee-item">
-          <span class="marquee-stats-text">🚻 基础让分</span>
-          <span class="marquee-player-name">男双让女双 ${gMen}分 · 混双让女双 ${gMix}分</span>
+          <span class="marquee-rank-text" style="color:#fca5a5;">💸 买单说明</span>
+          <span class="marquee-player-name">积分末尾 ${pCount} 名 ${escapeHtml(pText)}</span>
         </div>
         <span class="marquee-bar-divider">|</span>
       `;
@@ -1938,17 +1781,17 @@
       return;
     }
 
-    // 格式化纯净点阵姓名 (如 "鹏鹏 · 芳舒")
+    // 格式化队伍名称 (胜方垂直正上方加冕 Halo 极光王冠，文字绝对不偏移)
     const formatTeamNames = (teamStr, isWin) => {
       const players = extractPlayers(teamStr);
+      const haloCrown = isWin ? `<span class="team-halo-crown" title="胜方">👑</span>` : '';
       if (players.length <= 1) {
-        return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${escapeHtml(teamStr)}</span>`;
+        return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${haloCrown}${escapeHtml(teamStr)}</span>`;
       }
-      return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${players.map(p => escapeHtml(p)).join('<span class="fixture-sep-dot">·</span>')}</span>`;
+      return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${haloCrown}${players.map(p => escapeHtml(p)).join('<span class="fixture-sep-dot">·</span>')}</span>`;
     };
 
-    // 渲染体育转播级对阵行 (左右两军对垒 + 中央场地/VS + 右端状态/比分)
-    // 渲染单场转播流 (图 2 像素级复刻：左侧轮次轴 + 主队 + VS/让分 + 客队 + 状态)
+    // 单场转播流生成器 (同步让分最高封顶熔断模型)
     const renderResultMatch = (match, cNum, roundNum) => {
       if (!match) return '';
       const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
@@ -1959,8 +1802,9 @@
       const t2Players = extractPlayers(match.t2);
       const matchPlayers = [...t1Players, ...t2Players].join('||');
 
-      // 实时动态计算两队让分专属负荷差
+      // 实时动态计算两队让分专属负荷差 (严格融入最高封顶上限保护)
       const rules = currentSeasonData?.rulesConfig || {};
+      const maxCap = Number(rules.handicapMaxCap) || 16;
       const hMap = {};
       if (typeof rules.handicapPlayers === 'object' && rules.handicapPlayers !== null) {
         Object.entries(rules.handicapPlayers).forEach(([k, v]) => {
@@ -1984,91 +1828,59 @@
         }
       }
 
-      let load1 = 0, load2 = 0;
-      t1Players.forEach(p => { if (hMap[p]) load1 += hMap[p]; });
-      t2Players.forEach(p => { if (hMap[p]) load2 += hMap[p]; });
+      let rawLoad1 = 0, rawLoad2 = 0;
+      t1Players.forEach(p => { if (hMap[p]) rawLoad1 += hMap[p]; });
+      t2Players.forEach(p => { if (hMap[p]) rawLoad2 += hMap[p]; });
+
+      const load1 = Math.min(rawLoad1, maxCap);
+      const load2 = Math.min(rawLoad2, maxCap);
 
       let handicapBadgeHtml = '';
       if (load1 !== load2 && !hasScore) {
-        const diff = Math.abs(load1 - load2);
+        let diff = Math.abs(load1 - load2);
+        const isCapped = (rawLoad1 > maxCap || rawLoad2 > maxCap || diff >= maxCap);
+        if (diff > maxCap) diff = maxCap;
+        const capNotice = isCapped ? '(封顶)' : '';
         handicapBadgeHtml = load1 > load2 
-          ? `<span class="fixture-handicap-tag">左让${diff}分</span>` 
-          : `<span class="fixture-handicap-tag">右让${diff}分</span>`;
-      }
-
-      // 跨期扫描两军历史直接交手战绩 (H2H 算法引擎)
-      let h2hBadgeHtml = '';
-      if (!hasScore && availableSeasons && availableSeasons.length > 0) {
-        let t1WinsHistory = 0, t2WinsHistory = 0;
-        availableSeasons.forEach(sItem => {
-          (sItem?.data?.schedule || []).forEach(rd => {
-            [rd.m1, rd.m2].forEach(oldM => {
-              if (!oldM) return;
-              const os1 = parseInt(oldM.s1, 10), os2 = parseInt(oldM.s2, 10);
-              if (isNaN(os1) || isNaN(os2) || (os1 === 0 && os2 === 0)) return;
-
-              const ot1 = extractPlayers(oldM.t1);
-              const ot2 = extractPlayers(oldM.t2);
-
-              // 判断两队主要核心是否曾隔网相遇
-              const p1InOt1 = t1Players.some(p => ot1.includes(p));
-              const p2InOt2 = t2Players.some(p => ot2.includes(p));
-              const p1InOt2 = t1Players.some(p => ot2.includes(p));
-              const p2InOt1 = t2Players.some(p => ot1.includes(p));
-
-              if (p1InOt1 && p2InOt2) {
-                if (os1 > os2) t1WinsHistory++; else if (os2 > os1) t2WinsHistory++;
-              } else if (p1InOt2 && p2InOt1) {
-                if (os2 > os1) t1WinsHistory++; else if (os1 > os2) t2WinsHistory++;
-              }
-            });
-          });
-        });
-
-        const totalH2H = t1WinsHistory + t2WinsHistory;
-        if (totalH2H >= 1) {
-          h2hBadgeHtml = `<span class="fixture-h2h-tag" title="全周期直接碰面战绩">交手${t1WinsHistory}:${t2WinsHistory}</span>`;
-        }
+          ? `<span class="fixture-handicap-tag">左让${diff}分${capNotice}</span>` 
+          : `<span class="fixture-handicap-tag">右让${diff}分${capNotice}</span>`;
       }
 
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
       const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
 
-      // 右端状态挂靠：赛前显示图 2“未赛”，赛后显示比分
+      // 右端状态微晶胶囊 (1:1 像素级复刻主控端结构)
       const statusHtml = hasScore ? `
-        <div class="fixture-score-wrap">
-          <span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span>
-          <span class="sc-div">:</span>
-          <span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>
+        <div class="mobile-score-box">
+          <span class="mobile-score-val ${t1Win ? 'win' : ''}">${n1}</span>
+          <span class="mobile-score-colon">:</span>
+          <span class="mobile-score-val ${t2Win ? 'win' : ''}">${n2}</span>
           ${clutchBadge}
         </div>
       ` : `<span class="fixture-unstarted-label">未赛</span>`;
 
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
-          <!-- 左侧轴：图 2 像素级复刻轮次与场地 -->
+          <!-- 左侧轴：轮次与场地 -->
           <div class="fixture-time-axis">
             <span class="fixture-round-num">第${roundNum}轮</span>
             ${isSingle ? '' : `<span class="fixture-court-sub">${cNum}号场</span>`}
           </div>
 
-          <!-- 主队 (向右对齐) -->
+          <!-- 主队 (胜方正上方悬浮皇冠，向右对齐) -->
           <div class="fixture-team-left">
-            ${t1Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
             ${formatTeamNames(match.t1, t1Win)}
           </div>
 
-          <!-- 中央交锋轴 (微小 VS + 赛前让分) -->
+          <!-- 中央交锋轴 (微小 VS + 让分标签) -->
           <div class="fixture-center-axis">
             <span class="fixture-vs-tag">VS</span>
             ${handicapBadgeHtml}
-          ${h2hBadgeHtml}
           </div>
 
-          <!-- 客队 (向左对齐) -->
+          <!-- 客队 (胜方正上方悬浮皇冠，向左对齐) -->
           <div class="fixture-team-right">
             ${formatTeamNames(match.t2, t2Win)}
-            ${t2Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
           </div>
 
           <!-- 右端状态/比分 -->
@@ -2112,9 +1924,8 @@
 
     document.body.classList.add('has-filter');
     const selectedArr = Array.from(activeFilterPlayers);
-    const isDuo = (selectedArr.length === 2);
 
-    // 1. 下方全场流水保持高亮对比 (双人时：只要两人同场即高亮)
+    // 1. 下方全场流水保持高亮对比
     allMatches.forEach(matchDiv => {
       const pStr = matchDiv.getAttribute('data-match-players') || '';
       const matchPlayersArr = pStr.split('||');
@@ -2123,31 +1934,20 @@
       else matchDiv.classList.remove('is-highlighted');
     });
 
+    // 2. 顶置专属出战舱：严格忽略候场，只提取该球星所有出战场次
     if (!spotlightContainer) return;
 
     const schedule = currentSeasonData?.schedule || [];
     const isSingle = (currentSeasonData?.courtCount === 1);
     const matchedList = [];
-    const duoTeammateList = []; // 双人并肩
-    const duoRivalList = [];    // 双人隔网
 
     schedule.forEach(roundItem => {
       [ { m: roundItem.m1, cNum: 1 }, { m: roundItem.m2, cNum: 2 } ].forEach(({ m, cNum }) => {
         if (!m || (isSingle && cNum === 2)) return;
-        const t1 = extractPlayers(m.t1);
-        const t2 = extractPlayers(m.t2);
-        const allM = [...t1, ...t2];
-        const isHit = selectedArr.every(p => allM.includes(p));
+        const matchPlayers = [...extractPlayers(m.t1), ...extractPlayers(m.t2)];
+        const isHit = selectedArr.every(p => matchPlayers.includes(p));
         if (isHit) {
-          const itemObj = { round: roundItem.round, cNum, match: m };
-          matchedList.push(itemObj);
-
-          if (isDuo) {
-            const p1 = selectedArr[0], p2 = selectedArr[1];
-            const isSameTeam = (t1.includes(p1) && t1.includes(p2)) || (t2.includes(p1) && t2.includes(p2));
-            if (isSameTeam) duoTeammateList.push(itemObj);
-            else duoRivalList.push(itemObj);
-          }
+          matchedList.push({ round: roundItem.round, cNum, match: m });
         }
       });
     });
@@ -2177,7 +1977,8 @@
     // 专属舱搭档排版：自动高亮被筛选选手的名字 (翡翠金标)
     const formatSpotlightTeamHtml = (teamStr, isWin) => {
       const players = extractPlayers(teamStr);
-      return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${players.map(p => {
+      const haloCrown = isWin ? `<span class="team-halo-crown" title="胜方">👑</span>` : '';
+      return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${haloCrown}${players.map(p => {
         const isSelf = selectedArr.includes(p);
         const nameStyle = isSelf ? 'color:#047857; font-weight:800;' : 'color:#1e293b; font-weight:600;';
         return `<span style="${nameStyle}">${escapeHtml(p)}</span>`;
@@ -2192,8 +1993,9 @@
       const t1Players = extractPlayers(match.t1);
       const t2Players = extractPlayers(match.t2);
 
-      // 计算筛选对决的实时差分负荷
+      // 计算筛选对决的实时差分负荷 (严格融入最高封顶上限保护)
       const rules = currentSeasonData?.rulesConfig || {};
+      const maxCap = Number(rules.handicapMaxCap) || 16;
       const hMap = {};
       if (typeof rules.handicapPlayers === 'object' && rules.handicapPlayers !== null) {
         Object.entries(rules.handicapPlayers).forEach(([k, v]) => {
@@ -2217,54 +2019,59 @@
         }
       }
 
-      let load1 = 0, load2 = 0;
-      t1Players.forEach(p => { if (hMap[p]) load1 += hMap[p]; });
-      t2Players.forEach(p => { if (hMap[p]) load2 += hMap[p]; });
+      let rawLoad1 = 0, rawLoad2 = 0;
+      t1Players.forEach(p => { if (hMap[p]) rawLoad1 += hMap[p]; });
+      t2Players.forEach(p => { if (hMap[p]) rawLoad2 += hMap[p]; });
+
+      const load1 = Math.min(rawLoad1, maxCap);
+      const load2 = Math.min(rawLoad2, maxCap);
 
       let handicapBadgeHtml = '';
       if (load1 !== load2 && !hasScore) {
-        const diff = Math.abs(load1 - load2);
+        let diff = Math.abs(load1 - load2);
+        const isCapped = (rawLoad1 > maxCap || rawLoad2 > maxCap || diff >= maxCap);
+        if (diff > maxCap) diff = maxCap;
+        const capNotice = isCapped ? '(封顶)' : '';
         handicapBadgeHtml = load1 > load2 
-          ? `<span class="fixture-handicap-tag">左让${diff}分</span>` 
-          : `<span class="fixture-handicap-tag">右让${diff}分</span>`;
+          ? `<span class="fixture-handicap-tag">左让${diff}分${capNotice}</span>` 
+          : `<span class="fixture-handicap-tag">右让${diff}分${capNotice}</span>`;
       }
 
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
       const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
 
+      // 右端专属出战舱微晶胶囊 (1:1 像素级复刻主控端结构)
       const statusHtml = hasScore ? `
-        <div class="fixture-score-wrap">
-          <span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span>
-          <span class="sc-div">:</span>
-          <span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>
+        <div class="mobile-score-box">
+          <span class="mobile-score-val ${t1Win ? 'win' : ''}">${n1}</span>
+          <span class="mobile-score-colon">:</span>
+          <span class="mobile-score-val ${t2Win ? 'win' : ''}">${n2}</span>
           ${clutchBadge}
         </div>
       ` : `<span class="fixture-unstarted-label">未赛</span>`;
 
       return `
         <div class="match-item court-${cNum}" style="margin-bottom:0;">
-          <!-- 1:1 对标图 1 标准左侧轮次轴，严禁塞进中央轴 -->
+          <!-- 1:1 对标图 1 标准左侧轮次轴 -->
           <div class="fixture-time-axis">
             <span class="fixture-round-num">第${round}轮</span>
             ${isSingle ? '' : `<span class="fixture-court-sub">${cNum}号场</span>`}
           </div>
 
-          <!-- 主队 (向右对齐 · 高亮选中选手) -->
+          <!-- 主队 (胜方正上方悬浮皇冠，向右对齐 · 高亮选中选手) -->
           <div class="fixture-team-left">
-            ${t1Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
             ${formatSpotlightTeamHtml(match.t1, t1Win)}
           </div>
 
-          <!-- 中央交锋轴 (仅容纳 VS 与未赛让分，彻底根治竖排挤压) -->
+          <!-- 中央交锋轴 (微小 VS + 让分标签) -->
           <div class="fixture-center-axis">
             <span class="fixture-vs-tag">VS</span>
             ${handicapBadgeHtml}
           </div>
 
-          <!-- 客队 (向左对齐 · 高亮选中选手) -->
+          <!-- 客队 (胜方正上方悬浮皇冠，向左对齐 · 高亮选中选手) -->
           <div class="fixture-team-right">
             ${formatSpotlightTeamHtml(match.t2, t2Win)}
-            ${t2Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
           </div>
 
           <!-- 右端状态/比分 -->
@@ -2277,11 +2084,6 @@
 
     // 🎯 维度三：计算单人选中时的个人本期战绩条
     let ribbonHtml = '';
-    if (selectedArr.length === 1) {
-      // 🎯 维度三：单人战绩条 vs 双人化学反应战绩条
-    let ribbonHtml = '';
-    let headerBadgeHtml = `<span class="spotlight-count">共 ${matchedList.length} 场</span>`;
-
     if (selectedArr.length === 1) {
       const pName = selectedArr[0];
       const { ranked } = calculateStats(currentSeasonData);
@@ -2300,40 +2102,13 @@
           </div>
         `;
       }
-    } else if (isDuo) {
-      // 双人化学反应统计 (并肩合体战绩)
-      let duoWins = 0, duoLosses = 0, duoDiff = 0;
-      duoTeammateList.forEach(({ match }) => {
-        const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
-        if (n1 > 0 || n2 > 0) {
-          const t1 = extractPlayers(match.t1);
-          const p1 = selectedArr[0];
-          const isT1 = t1.includes(p1);
-          const win = (isT1 && n1 > n2) || (!isT1 && n2 > n1);
-          if (win) duoWins++; else duoLosses++;
-          duoDiff += isT1 ? (n1 - n2) : (n2 - n1);
-        }
-      });
-      const duoTotal = duoWins + duoLosses;
-      const duoRate = duoTotal > 0 ? Math.round((duoWins / duoTotal) * 100) + '%' : '—';
-      const duoDiffStr = duoDiff > 0 ? `+${duoDiff}` : `${duoDiff}`;
-
-      headerBadgeHtml = `<span class="duo-mode-badge">⚡ 化学反应速查</span>`;
-      ribbonHtml = `
-        <div class="spotlight-stats-ribbon">
-          <div class="s-stat-item"><span class="s-stat-num" style="color:#047857;">${duoTeammateList.length}场</span><span class="s-stat-lbl">并肩搭档</span></div>
-          <div class="s-stat-item"><span class="s-stat-num">${duoTotal > 0 ? `${duoWins}胜${duoLosses}负` : '待开打'}</span><span class="s-stat-lbl">合体战绩</span></div>
-          <div class="s-stat-item"><span class="s-stat-num">${duoRate}</span><span class="s-stat-lbl">合体胜率</span></div>
-          <div class="s-stat-item"><span class="s-stat-num" style="color:#dc2626;">${duoRivalList.length}场</span><span class="s-stat-lbl">隔网交锋</span></div>
-        </div>
-      `;
     }
 
     spotlightContainer.innerHTML = `
       <div class="spotlight-box">
         <div class="spotlight-header">
-          <span class="spotlight-title">🏸 ${escapeHtml(selectedArr.join(' & '))} · ${isDuo ? '交锋与并肩' : '比赛场次'}</span>
-          ${headerBadgeHtml}
+          <span class="spotlight-title">🏸 ${escapeHtml(selectedArr.join('、'))} · 比赛场次</span>
+          <span class="spotlight-count">共 ${matchedList.length} 场</span>
         </div>
         ${ribbonHtml}
         ${spotlightRowsHtml}
@@ -2355,186 +2130,6 @@
     } catch (e) {
       console.warn('[球个乐] 战报海报渲染降级:', e);
     }
-  }
-
-  /* ==========================================================================
-     📸 双模战报海报渲染引擎 (全景总战报 vs 个人高光海报 · 语法绝对闭环)
-     ========================================================================== */
-  let currentPosterMode = 'full'; // 'full' | 'solo'
-  let currentSoloPlayer = '';
-
-  function switchPosterMode(modeKey) {
-    currentPosterMode = modeKey;
-    const btnFull = document.getElementById('btnPosterFull');
-    const btnSolo = document.getElementById('btnPosterSolo');
-    const soloSelector = document.getElementById('soloPlayerSelector');
-
-    if (btnFull) btnFull.classList.toggle('active', modeKey === 'full');
-    if (btnSolo) btnSolo.classList.toggle('active', modeKey === 'solo');
-
-    if (modeKey === 'solo') {
-      if (soloSelector) {
-        renderSoloPlayerSelector();
-        soloSelector.style.display = 'flex';
-      }
-    } else {
-      if (soloSelector) soloSelector.style.display = 'none';
-    }
-    renderPosterImage();
-  }
-
-  function renderSoloPlayerSelector() {
-    const container = document.getElementById('soloPlayerSelector');
-    if (!container || !currentSeasonData) return;
-
-    const { ranked } = calculateStats(currentSeasonData);
-    if (!ranked || ranked.length === 0) return;
-
-    if (!currentSoloPlayer || !ranked.some(p => p.name === currentSoloPlayer)) {
-      currentSoloPlayer = ranked[0].name;
-    }
-
-    container.innerHTML = ranked.map(p => {
-      const isActive = (p.name === currentSoloPlayer);
-      return `<span class="solo-chip ${isActive ? 'active' : ''}" onclick="selectSoloPosterPlayer('${escapeAttr(p.name)}')">${escapeHtml(p.name)}</span>`;
-    }).join('');
-  }
-
-  function selectSoloPosterPlayer(pName) {
-    currentSoloPlayer = pName;
-    renderSoloPlayerSelector();
-    renderPosterImage();
-  }
-
-  async function renderPosterImage() {
-    const posterImgTag = document.getElementById('posterImgTag');
-    if (!posterImgTag || !currentSeasonData) return;
-
-    try {
-      let dataUrl = '';
-      if (currentPosterMode === 'solo' && currentSoloPlayer) {
-        dataUrl = await generateSoloPosterDataUrl(currentSeasonData, currentSoloPlayer);
-      } else {
-        dataUrl = await generateBattlePosterDataUrl(currentSeasonData);
-      }
-      if (dataUrl) posterImgTag.src = dataUrl;
-    } catch (e) {
-      console.warn('[球个乐] 战报海报渲染降级:', e);
-    }
-  }
-
-  /* 🌟 电影级个人高光海报 Canvas 渲染引擎 */
-  async function generateSoloPosterDataUrl(data, playerName) {
-    const { ranked } = calculateStats(data);
-    const pStat = (ranked || []).find(p => p.name === playerName);
-    if (!pStat) return '';
-
-    const width = 1080, height = 1920;
-    const canvas = document.createElement('canvas');
-    canvas.width = width; canvas.height = height;
-    const ctx = canvas.getContext('2d');
-
-    const bgGrad = ctx.createRadialGradient(width / 2, height * 0.2, 50, width / 2, height * 0.5, width * 0.95);
-    bgGrad.addColorStop(0, '#065f46');
-    bgGrad.addColorStop(0.6, '#042f2e');
-    bgGrad.addColorStop(1, '#021812');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.save();
-    ctx.translate(width / 2, height * 0.38);
-    const glowGrad = ctx.createRadialGradient(0, 0, 40, 0, 0, 420);
-    glowGrad.addColorStop(0, 'rgba(52, 211, 153, 0.22)');
-    glowGrad.addColorStop(0.6, 'rgba(16, 185, 129, 0.05)');
-    glowGrad.addColorStop(1, 'rgba(4, 47, 46, 0)');
-    ctx.fillStyle = glowGrad;
-    ctx.beginPath(); ctx.arc(0, 0, 420, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-
-    const rawEd = (data.tournamentEdition || '1').trim();
-    const edNum = rawEd.replace(/\D/g, '') || '1';
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-    ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText(`【球个乐羽毛球】第 ${edNum} 期 · 完赛荣誉`, width / 2, 160);
-    ctx.restore();
-
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const nameGrad = ctx.createLinearGradient(0, 320, 0, 430);
-    nameGrad.addColorStop(0, '#ffffff');
-    nameGrad.addColorStop(1, '#fef08a');
-    ctx.fillStyle = nameGrad;
-    ctx.font = '900 84px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 6;
-    ctx.fillText(playerName, width / 2, 380);
-    ctx.restore();
-
-    const statusTitle = pStat.statusLabel || (pStat.rank === 1 ? '🏆 登顶荣耀' : '⚡ 战力在线');
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#fde047';
-    ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText(`✨ ${statusTitle} · NO.${pStat.rank}`, width / 2, 490);
-    ctx.restore();
-
-    const statsY = 720;
-    const colXs = [230, 540, 850];
-    const winRate = pStat.played > 0 ? Math.round((pStat.wins / pStat.played) * 100) + '%' : '0%';
-    const diffStr = pStat.diff > 0 ? `+${pStat.diff}` : `${pStat.diff}`;
-
-    const items = [
-      { num: `${pStat.wins}胜${pStat.losses}负`, lbl: '本期战绩' },
-      { num: winRate, lbl: '胜率' },
-      { num: diffStr, lbl: '净胜分' }
-    ];
-
-    items.forEach((it, i) => {
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.beginPath();
-      if (typeof ctx.roundRect === 'function') ctx.roundRect(colXs[i] - 130, statsY - 80, 260, 160, 20);
-      else ctx.rect(colXs[i] - 130, statsY - 80, 260, 160);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
-      ctx.lineWidth = 1.5; ctx.stroke();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 42px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
-      ctx.fillText(it.num, colXs[i], statsY - 10);
-
-      ctx.fillStyle = 'rgba(203, 213, 225, 0.8)';
-      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(it.lbl, colXs[i], statsY + 45);
-      ctx.restore();
-    });
-
-    drawGoldMedalSeal(ctx, width / 2, 1140, 110, `第 ${edNum} 期`, `${new Date().toLocaleDateString()}`);
-
-    const qrSize = 180;
-    const qrX = (width - qrSize) / 2;
-    const qrY = 1460;
-    const fallbackQr = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='white'/><path d='M10 10h30v30h-30z M60 10h30v30h-30z M10 60h30v30h-30z' fill='black'/></svg>";
-
-    try {
-      const qImg = new Image();
-      await new Promise((res, rej) => { qImg.onload = res; qImg.onerror = rej; qImg.src = data.customPosterQr || fallbackQr; });
-      ctx.drawImage(qImg, qrX, qrY, qrSize, qrSize);
-    } catch (e) {}
-
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-    ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText('扫码查看完整赛程流水 · 思之所向 行之必达', width / 2, 1700);
-    ctx.restore();
-
-    return canvas.toDataURL('image/png');
   }
 
   async function generateBattlePosterDataUrl(data) {
@@ -3062,156 +2657,33 @@
     renderHallOfFamePanel();
   }
 
-  /* ==========================================================================
-     👤 球友专属档案与默契搭档扫描引擎 (Player Bio & Chemistry Engine)
-     ========================================================================== */
-  function openPlayerBio(targetName) {
-    if (!targetName || !availableSeasons || availableSeasons.length === 0) return;
+  // 🛡️ 智能头像装配器：优先读取 avatars/姓名.png，失败则秒级无缝降级为高定微晶首字圆徽
+  function renderPlayerAvatarTag(name, rankIdx) {
+    const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
+    const safeName = String(name || '').trim();
+    const lastChar = safeName.slice(-1) || '🏸';
 
-    let totalWins = 0, totalLosses = 0, totalDiff = 0, totalPlayed = 0;
-    let goldCount = 0, silverCount = 0, bronzeCount = 0, seasonsActive = 0;
-    const partnerMap = {}; // { partnerName: { wins, losses, diff } }
-    const opponentMap = {}; // { oppName: { wins, losses, diff } }
+    // 预设高定渐变色轮盘 (保证无图片时依然尊贵)
+    const palettes = [
+      'linear-gradient(135deg, #059669, #064e3b)', // 墨玉翠绿
+      'linear-gradient(135deg, #0284c7, #0369a1)', // 宝石深蓝
+      'linear-gradient(135deg, #d97706, #92400e)', // 琥珀曜金
+      'linear-gradient(135deg, #7c3aed, #5b21b6)', // 极光雅紫
+      'linear-gradient(135deg, #e11d48, #9f1239)'  // 珊瑚绯红
+    ];
+    let hash = 0;
+    for (let i = 0; i < safeName.length; i++) hash = safeName.charCodeAt(i) + ((hash << 5) - hash);
+    const bgGrad = palettes[Math.abs(hash) % palettes.length];
 
-    availableSeasons.forEach(sItem => {
-      const sData = sItem?.data;
-      if (!sData) return;
-      const { ranked, completedMatches } = calculateStats(sData);
-      if (completedMatches === 0) return;
+    // 当图片缺失或加载失败时，自愈替换为微晶字徽
+    const fallbackJs = `this.outerHTML='<span class="fame-player-avatar ${haloCls}" style="background:${bgGrad}">${escapeHtml(lastChar)}</span>'`;
 
-      const pRankIndex = ranked.findIndex(p => p.name === targetName);
-      if (pRankIndex !== -1) {
-        seasonsActive++;
-        if (pRankIndex === 0) goldCount++;
-        else if (pRankIndex === 1) silverCount++;
-        else if (pRankIndex === 2) bronzeCount++;
-      }
-
-      // 深度遍历全场比赛，分析双打搭档胜率与对手交手
-      const schedule = sData.schedule || [];
-      schedule.forEach(roundItem => {
-        [roundItem.m1, roundItem.m2].forEach(m => {
-          if (!m) return;
-          const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
-          if (isNaN(n1) || isNaN(n2) || (n1 === 0 && n2 === 0)) return;
-
-          const t1 = extractPlayers(m.t1);
-          const t2 = extractPlayers(m.t2);
-          const inT1 = t1.includes(targetName);
-          const inT2 = t2.includes(targetName);
-          if (!inT1 && !inT2) return;
-
-          totalPlayed++;
-          const isWin = (inT1 && n1 > n2) || (inT2 && n2 > n1);
-          if (isWin) totalWins++; else totalLosses++;
-          const matchDiff = inT1 ? (n1 - n2) : (n2 - n1);
-          totalDiff += matchDiff;
-
-          // 记录搭档
-          const partnerList = inT1 ? t1.filter(p => p !== targetName) : t2.filter(p => p !== targetName);
-          partnerList.forEach(pt => {
-            if (!partnerMap[pt]) partnerMap[pt] = { wins: 0, losses: 0, diff: 0, games: 0 };
-            partnerMap[pt].games++;
-            if (isWin) partnerMap[pt].wins++; else partnerMap[pt].losses++;
-            partnerMap[pt].diff += matchDiff;
-          });
-
-          // 记录对手
-          const oppList = inT1 ? t2 : t1;
-          oppList.forEach(op => {
-            if (!opponentMap[op]) opponentMap[op] = { wins: 0, losses: 0, diff: 0, games: 0 };
-            opponentMap[op].games++;
-            if (isWin) opponentMap[op].wins++; else opponentMap[op].losses++;
-            opponentMap[op].diff += matchDiff;
-          });
-        });
-      });
-    });
-
-    if (totalPlayed === 0) {
-      alert(`球友【${targetName}】暂无完赛历史记录`);
-      return;
-    }
-
-    const winRate = ((totalWins / totalPlayed) * 100).toFixed(1) + '%';
-    const diffText = totalDiff > 0 ? `+${totalDiff}` : `${totalDiff}`;
-
-    // 提炼最佳拍档 (合体次数>=2 且胜率最高)
-    const topPartners = Object.entries(partnerMap).map(([pName, st]) => ({
-      name: pName,
-      ...st,
-      rate: Math.round((st.wins / st.games) * 100)
-    })).sort((a, b) => b.rate !== a.rate ? b.rate - a.rate : b.games - a.games).slice(0, 3);
-
-    // 提炼焦点对手 (对决次数最多)
-    const topOpponents = Object.entries(opponentMap).map(([pName, st]) => ({
-      name: pName,
-      ...st
-    })).sort((a, b) => b.games - a.games).slice(0, 3);
-
-    const partnerRows = topPartners.length > 0 ? topPartners.map(p => `
-      <div class="bio-rel-row">
-        <span class="bio-rel-name">🤝 ${escapeHtml(p.name)}</span>
-        <span class="bio-rel-data">${p.wins}胜${p.losses}负 · 胜率 ${p.rate}%</span>
-      </div>
-    `).join('') : '<div style="color:#94a3b8; font-size:11px; padding:4px 0;">暂无固定搭档记录</div>';
-
-    const oppRows = topOpponents.length > 0 ? topOpponents.map(p => `
-      <div class="bio-rel-row">
-        <span class="bio-rel-name">⚔️ ${escapeHtml(p.name)}</span>
-        <span class="bio-rel-data">交锋 ${p.games} 次 (${p.wins}胜${p.losses}负)</span>
-      </div>
-    `).join('') : '<div style="color:#94a3b8; font-size:11px; padding:4px 0;">暂无交锋记录</div>';
-
-    const contentEl = document.getElementById('playerBioContent');
-    if (contentEl) {
-      contentEl.innerHTML = `
-        <div class="bio-header-banner">
-          <span class="bio-pname">🏸 ${escapeHtml(targetName)}</span>
-          <span class="bio-seasons-badge">出勤 ${seasonsActive} 期</span>
-        </div>
-
-        <div class="bio-stat-grid">
-          <div class="bio-stat-col">
-            <span class="bio-stat-val" style="color:#047857;">${winRate}</span>
-            <span class="bio-stat-lbl">历史胜率</span>
-          </div>
-          <div class="bio-stat-col">
-            <span class="bio-stat-val">${totalWins}/${totalLosses}</span>
-            <span class="bio-stat-lbl">胜 / 负</span>
-          </div>
-          <div class="bio-stat-col">
-            <span class="bio-stat-val" style="color:${totalDiff >= 0 ? '#047857' : '#dc2626'};">${diffText}</span>
-            <span class="bio-stat-lbl">总净胜</span>
-          </div>
-          <div class="bio-stat-col">
-            <span class="bio-stat-val" style="color:#d97706;">🥇${goldCount} 🥈${silverCount}</span>
-            <span class="bio-stat-lbl">金 / 银</span>
-          </div>
-        </div>
-
-        <div class="bio-section-box">
-          <div class="bio-sec-title"><span>🔥 默契搭档 (Chemistry)</span><span style="font-size:10.5px; color:#64748b; font-weight:normal;">合体最高胜率</span></div>
-          ${partnerRows}
-        </div>
-
-        <div class="bio-section-box">
-          <div class="bio-sec-title"><span>⚡ 宿敌对决 (Rivalry)</span><span style="font-size:10.5px; color:#64748b; font-weight:normal;">隔网相遇最多</span></div>
-          ${oppRows}
-        </div>
-      `;
-    }
-
-    const overlay = document.getElementById('playerBioOverlay');
-    if (overlay) overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closePlayerBio(e) {
-    if (e && e.target && e.target.id !== 'playerBioOverlay') return;
-    const overlay = document.getElementById('playerBioOverlay');
-    if (overlay) overlay.classList.remove('active');
-    document.body.style.overflow = '';
+    return `
+      <img class="fame-player-avatar ${haloCls}" 
+           src="avatars/${encodeURIComponent(safeName)}.png" 
+           alt="${escapeAttr(safeName)}" 
+           onerror="${fallbackJs}">
+    `;
   }
 
   function renderHallOfFamePanel() {
@@ -3270,11 +2742,11 @@
         thead.innerHTML = `
           <tr>
             <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
-            <th style="width: 20%; text-align: left; padding: 8px 2px;">球友</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">胜/负</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">胜率</th>
-            <th style="width: 16%; text-align: center; padding: 8px 1px;">净胜</th>
-            <th style="width: 20%; text-align: right; padding: 8px 4px 8px 1px;">冠/亚/季</th>
+            <th style="width: 25%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 15%; text-align: center; padding: 8px 1px;">胜/负</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">胜率</th>
+            <th style="width: 15%; text-align: center; padding: 8px 1px;">净胜</th>
+            <th style="width: 19%; text-align: right; padding: 8px 4px 8px 1px;">冠/亚/季</th>
           </tr>
         `;
 
@@ -3298,7 +2770,12 @@
           return `
             <tr class="${isTop3 ? 'playoff-zone' : ''}">
               <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name clickable" onclick="openPlayerBio('${escapeAttr(p.name)}')">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:left; padding:8px 2px;">
+                <div class="fame-player-cell">
+                  ${renderPlayerAvatarTag(p.name, idx)}
+                  <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                </div>
+              </td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat">${p.wins}/${p.losses}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'};">${diffStr}</span></td>
@@ -3318,12 +2795,12 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 11%; text-align: center; padding: 8px 1px;">排名</th>
-            <th style="width: 21%; text-align: left; padding: 8px 2px;">球友</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">总场次</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">胜率</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">场均得分</th>
-            <th style="width: 17%; text-align: right; padding: 8px 4px 8px 1px;">净胜分</th>
+            <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
+            <th style="width: 26%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">总场次</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">胜率</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">场均得分</th>
+            <th style="width: 16%; text-align: right; padding: 8px 4px 8px 1px;">净胜分</th>
           </tr>
         `;
 
@@ -3338,7 +2815,12 @@
           return `
             <tr class="${isTop3 ? 'playoff-zone' : ''}">
               <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:left; padding:8px 2px;">
+                <div class="fame-player-cell">
+                  ${renderPlayerAvatarTag(p.name, idx)}
+                  <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                </div>
+              </td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${total}场</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#0284c7; font-weight:700;">${avgScore}</span></td>
@@ -3357,11 +2839,11 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 11%; text-align: center; padding: 8px 1px;">排名</th>
-            <th style="width: 22%; text-align: left; padding: 8px 2px;">球友</th>
-            <th style="width: 20%; text-align: center; padding: 8px 1px;">参赛期数</th>
-            <th style="width: 22%; text-align: center; padding: 8px 1px;">胜/负</th>
-            <th style="width: 25%; text-align: right; padding: 8px 4px 8px 1px;">累计胜场</th>
+            <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
+            <th style="width: 27%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 19%; text-align: center; padding: 8px 1px;">参赛期数</th>
+            <th style="width: 20%; text-align: center; padding: 8px 1px;">胜/负</th>
+            <th style="width: 24%; text-align: right; padding: 8px 4px 8px 1px;">累计胜场</th>
           </tr>
         `;
 
@@ -3372,7 +2854,12 @@
           return `
             <tr class="${isTop3 ? 'playoff-zone' : ''}">
               <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:left; padding:8px 2px;">
+                <div class="fame-player-cell">
+                  ${renderPlayerAvatarTag(p.name, idx)}
+                  <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                </div>
+              </td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#b45309; font-weight:700;">${p.seasonsPlayed}期</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${p.wins}/${p.losses}</span></td>
               <td style="text-align:right; padding:8px 4px 8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:900; font-size:13px;">⚡ ${p.wins}胜</span></td>
