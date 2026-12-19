@@ -1127,6 +1127,111 @@
     .m-bronze { color: #b45309; }
     .m-dash { color: #cbd5e1; font-weight: 400; font-size: 11px; }
     .m-none { color: #cbd5e1; font-weight: 400; }
+  .m-none { color: #cbd5e1; font-weight: 400; }
+
+    /* 📸 行业顶级：总榜专属高定微晶灵动悬浮球 (FAB) */
+    .fame-fab-btn {
+      position: fixed;
+      right: 18px;
+      bottom: calc(72px + env(safe-area-inset-bottom, 16px));
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #059669 0%, #042f2e 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.7);
+      box-shadow: 0 4px 18px rgba(2, 44, 34, 0.45), 0 0 10px rgba(52, 211, 153, 0.35);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 980;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.6) translateY(20px);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .fame-fab-btn.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+
+    .fame-fab-btn:active {
+      transform: scale(0.92);
+      filter: brightness(1.1);
+    }
+
+    .fame-fab-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .fame-fab-sub {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: -0.2px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    /* 交付图片预览通用弹窗 (Modal) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      border-radius: 18px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: tabFadeIn 0.24s ease-out;
+    }
+    .modal-header {
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 { font-size: 15px; font-weight: 800; }
+    .modal-close {
+      background: rgba(255,255,255,0.2); border: none; color: #fff; width: 28px; height: 28px;
+      border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .modal-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .modal-footer {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-fab-modal {
+      padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1207,6 +1312,34 @@
       <span class="footer-slogan" id="footerSlogan">思之所向·行之必达</span>
       <span class="footer-divider-dot">|</span>
       <span class="footer-copy" id="footerCopy">© 2026 SODA—达！</span>
+    </div>
+  </div>
+</div>
+
+<!-- 📸 总榜专属高定微晶灵动圆形悬浮球 -->
+<button type="button" class="fame-fab-btn" id="fameFabBtn" onclick="exportFameLongPoster()" title="生成并导出总榜战绩长图">
+  <span class="fame-fab-icon">📸</span>
+  <span class="fame-fab-sub">长图</span>
+</button>
+
+<!-- 交付长图专属预览浮层 -->
+<div class="modal-overlay" id="fameImageModal" onclick="if(event.target === this) closeFameModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="fameImageTitle">🏆 历史总战绩长图已就绪</h3>
+      <button class="modal-close" onclick="closeFameModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:#ecfdf5; color:#065f46; font-size:12px; font-weight:700; padding:8px 12px; border-radius:8px; border:1px solid #a7f3d0;">
+        📱 长按下方长图即可“保存到手机”或直接发送至微信朋友圈！
+      </div>
+      <div style="max-height:60vh; overflow-y:auto; background:#042f2e; padding:8px; border-radius:10px; text-align:center;">
+        <img id="fameImageTag" src="" style="max-width:100%; height:auto; border-radius:6px; display:block; margin:0 auto;" alt="总榜长图">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-fab-modal" style="background:#e2e8f0; color:#334155;" onclick="closeFameModal()">关闭</button>
+      <button type="button" class="btn-fab-modal" style="background:#059669; color:#fff;" onclick="triggerFameDownload()">⬇️ 直接下载</button>
     </div>
   </div>
 </div>
@@ -1411,6 +1544,10 @@
     if (panelPoster) panelPoster.classList.toggle('active', isPoster);
     if (panelSchedule) panelSchedule.classList.toggle('active', isSchedule);
     if (panelFame) panelFame.classList.toggle('active', isFame);
+
+    // 📸 灵动控制微晶悬浮球：仅在总榜 Tab 激活浮现
+    const fabBtn = document.getElementById('fameFabBtn');
+    if (fabBtn) fabBtn.classList.toggle('active', isFame);
 
     if (isFame) {
       renderHallOfFamePanel();
@@ -2686,18 +2823,271 @@
     alert('📋 群播报文案已复制到剪贴板！可直接粘贴至微信群！');
   }
 
-  function downloadPosterImage() {
-    const img = document.getElementById('posterImgTag');
-    if (!img || !img.src) {
-      alert('海报正在生成中，请稍候点击！');
-      return;
-    }
+  /* ==========================================================================
+     📸 1080P 朋友圈高定总榜长图 Canvas 渲染引擎 (真实头像 + 当前视角数据)
+     ========================================================================== */
+  let currentFameDataUrl = '';
+
+  function closeFameModal() {
+    document.getElementById('fameImageModal')?.classList.remove('active');
+  }
+
+  function triggerFameDownload() {
+    if (!currentFameDataUrl) return;
     const a = document.createElement('a');
-    a.href = img.src;
-    a.download = `season-${currentSelectedEdition || 'recap'}-poster.png`;
+    a.href = currentFameDataUrl;
+    a.download = `badminton-hall-of-fame-${currentFameView}.png`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+  }
+
+  async function exportFameLongPoster() {
+    try {
+      const fameMap = {};
+      availableSeasons.forEach(sItem => {
+        const sData = sItem?.data;
+        if (!sData) return;
+        const { ranked, completedMatches } = calculateStats(sData);
+        if (completedMatches === 0) return;
+
+        ranked.forEach((p, idx) => {
+          if (!fameMap[p.name]) {
+            fameMap[p.name] = { name: p.name, gold: 0, silver: 0, bronze: 0, wins: 0, losses: 0, pointsFor: 0, diff: 0, seasonsPlayed: 0 };
+          }
+          const f = fameMap[p.name];
+          f.seasonsPlayed++;
+          f.wins += p.wins;
+          f.losses += p.losses;
+          f.pointsFor += (p.pointsFor || 0);
+          f.diff += p.diff;
+          if (idx === 0) f.gold++;
+          else if (idx === 1) f.silver++;
+          else if (idx === 2) f.bronze++;
+        });
+      });
+
+      const rawList = Object.values(fameMap);
+      if (rawList.length === 0) {
+        alert('暂无完赛数据可生成总榜长图！');
+        return;
+      }
+
+      let sortedList = [];
+      let viewTitle = '荣誉榜 (奥运金牌序列)';
+      if (currentFameView === 'medal') {
+        viewTitle = '🏅 荣誉榜 · 奥运金牌序列';
+        sortedList = rawList.sort((a, b) => {
+          if (b.gold !== a.gold) return b.gold - a.gold;
+          if (b.silver !== a.silver) return b.silver - a.silver;
+          if (b.bronze !== a.bronze) return b.bronze - a.bronze;
+          const rB = (b.wins + b.losses) > 0 ? (b.wins / (b.wins + b.losses)) : 0;
+          const rA = (a.wins + a.losses) > 0 ? (a.wins / (a.wins + a.losses)) : 0;
+          if (rB !== rA) return rB - rA;
+          if (b.wins !== a.wins) return b.wins - a.wins;
+          return b.diff - a.diff;
+        });
+      } else if (currentFameView === 'efficiency') {
+        viewTitle = '📈 战力榜 · 胜率积分排行';
+        sortedList = rawList.sort((a, b) => {
+          const rB = (b.wins + b.losses) > 0 ? (b.wins / (b.wins + b.losses)) : 0;
+          const rA = (a.wins + a.losses) > 0 ? (a.wins / (a.wins + a.losses)) : 0;
+          if (rB !== rA) return rB - rA;
+          if (b.diff !== a.diff) return b.diff - a.diff;
+          return b.pointsFor - a.pointsFor;
+        });
+      } else if (currentFameView === 'attendance') {
+        viewTitle = '⚡ 出勤榜 · 劳模胜场累加';
+        sortedList = rawList.sort((a, b) => {
+          if (b.wins !== a.wins) return b.wins - a.wins;
+          const totalB = b.wins + b.losses, totalA = a.wins + a.losses;
+          if (totalB !== totalA) return totalB - totalA;
+          return b.seasonsPlayed - a.seasonsPlayed;
+        });
+      }
+
+      // 并发预加载头像
+      const avatarImgMap = {};
+      const loadPromises = sortedList.map(p => {
+        return new Promise(res => {
+          const sName = String(p.name || '').trim();
+          const img = new Image();
+          img.onload = () => { avatarImgMap[p.name] = img; res(); };
+          img.onerror = () => {
+            const imgPng = new Image();
+            imgPng.onload = () => { avatarImgMap[p.name] = imgPng; res(); };
+            imgPng.onerror = () => { avatarImgMap[p.name] = null; res(); };
+            imgPng.src = `avatars/${encodeURIComponent(sName)}.png`;
+          };
+          img.src = `avatars/${encodeURIComponent(sName)}.jpg`;
+        });
+      });
+      await Promise.all(loadPromises);
+
+      // Canvas 动态高度长图构建
+      const width = 1080;
+      const rowHeight = 84;
+      const rowGap = 12;
+      const headerH = 260;
+      const footerH = 220;
+      const height = headerH + 60 + (sortedList.length * (rowHeight + rowGap)) + footerH;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      const fontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
+
+      // 1. 翡翠极光渐变深空背景
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+      bgGrad.addColorStop(0, '#064e3b');
+      bgGrad.addColorStop(0.3, '#042f2e');
+      bgGrad.addColorStop(1, '#021a14');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // 2. 头部品牌
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '800 42px ' + fontStack;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(currentSeasonData?.texts?.brandName || '球个乐羽毛球', width / 2, 80);
+
+      ctx.font = '700 20px ' + fontStack;
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(`🏆 历史总战绩榜 · ${viewTitle}`, width / 2, 130);
+
+      ctx.font = '500 14px ' + fontStack;
+      ctx.fillStyle = 'rgba(203, 213, 225, 0.75)';
+      ctx.fillText(`已收录全域 ${availableSeasons.length} 期赛事 · 统计截止至最新期`, width / 2, 165);
+      ctx.restore();
+
+      // 3. 表头
+      const tableTopY = headerH;
+      const cardW = 1000;
+      const cardX = (width - cardW) / 2;
+      const AXIS_RANK = 90, AXIS_AVATAR = 175, AXIS_NAME = 215;
+      const AXIS_COL3 = 510, AXIS_COL4 = 680, AXIS_COL5 = 850, AXIS_COL6 = 980;
+
+      ctx.save();
+      ctx.font = '600 15px ' + fontStack;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center'; ctx.fillText('排名', AXIS_RANK, tableTopY + 20);
+      ctx.textAlign = 'left'; ctx.fillText('球友', AXIS_AVATAR - 16, tableTopY + 20);
+      if (currentFameView === 'medal') {
+        ctx.textAlign = 'center'; ctx.fillText('胜/负', AXIS_COL3, tableTopY + 20);
+        ctx.textAlign = 'center'; ctx.fillText('胜率', AXIS_COL4, tableTopY + 20);
+        ctx.textAlign = 'center'; ctx.fillText('净胜分', AXIS_COL5, tableTopY + 20);
+        ctx.textAlign = 'right'; ctx.fillText('冠/亚/季', AXIS_COL6 - 20, tableTopY + 20);
+      } else if (currentFameView === 'efficiency') {
+        ctx.textAlign = 'center'; ctx.fillText('总场次', AXIS_COL3, tableTopY + 20);
+        ctx.textAlign = 'center'; ctx.fillText('胜率', AXIS_COL4, tableTopY + 20);
+        ctx.textAlign = 'center'; ctx.fillText('场均得分', AXIS_COL5, tableTopY + 20);
+        ctx.textAlign = 'right'; ctx.fillText('净胜分', AXIS_COL6 - 20, tableTopY + 20);
+      } else {
+        ctx.textAlign = 'center'; ctx.fillText('参赛期数', AXIS_COL3, tableTopY + 20);
+        ctx.textAlign = 'center'; ctx.fillText('胜/负', AXIS_COL4, tableTopY + 20);
+        ctx.textAlign = 'right'; ctx.fillText('累计胜场', AXIS_COL6 - 20, tableTopY + 20);
+      }
+      ctx.restore();
+
+      // 4. 逐行绘制微晶卡片
+      let curY = tableTopY + 50;
+      sortedList.forEach((p, idx) => {
+        const isTop3 = (idx < 3);
+        const rowMid = curY + rowHeight / 2;
+
+        ctx.save();
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(cardX, curY, cardW, rowHeight, 14); else ctx.rect(cardX, curY, cardW, rowHeight);
+        ctx.fillStyle = isTop3 ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.05)';
+        ctx.fill();
+        ctx.strokeStyle = isTop3 ? 'rgba(253, 224, 71, 0.6)' : 'rgba(255, 255, 255, 0.08)';
+        ctx.lineWidth = isTop3 ? 1.6 : 1;
+        ctx.stroke();
+
+        // 排名标
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '800 20px ' + fontStack;
+        ctx.fillStyle = idx === 0 ? '#fde047' : (idx === 1 ? '#e2e8f0' : (idx === 2 ? '#fdba74' : 'rgba(255,255,255,0.7)'));
+        ctx.fillText(String(idx + 1).padStart(2, '0'), AXIS_RANK, rowMid);
+
+        // 头像
+        const avR = 24;
+        const avImg = avatarImgMap[p.name];
+        ctx.save();
+        ctx.beginPath(); ctx.arc(AXIS_AVATAR, rowMid, avR, 0, Math.PI * 2); ctx.clip();
+        if (avImg) {
+          ctx.drawImage(avImg, AXIS_AVATAR - avR, rowMid - avR, avR * 2, avR * 2);
+        } else {
+          ctx.fillStyle = '#059669'; ctx.fillRect(AXIS_AVATAR - avR, rowMid - avR, avR * 2, avR * 2);
+          ctx.fillStyle = '#fff'; ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(p.name.slice(-1) || '🏸', AXIS_AVATAR, rowMid + 1);
+        }
+        ctx.restore();
+
+        // 头像光环
+        ctx.beginPath(); ctx.arc(AXIS_AVATAR, rowMid, avR, 0, Math.PI * 2);
+        ctx.strokeStyle = idx === 0 ? '#f59e0b' : (idx === 1 ? '#94a3b8' : (idx === 2 ? '#d97706' : 'rgba(255,255,255,0.3)'));
+        ctx.lineWidth = isTop3 ? 2 : 1; ctx.stroke();
+
+        // 姓名
+        ctx.textAlign = 'left'; ctx.font = '600 20px ' + fontStack; ctx.fillStyle = '#ffffff';
+        ctx.fillText(p.name, AXIS_NAME, rowMid);
+
+        // 数据列
+        const total = p.wins + p.losses;
+        const rateStr = total > 0 ? ((p.wins / total) * 100).toFixed(1) + '%' : '0.0%';
+        const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
+
+        ctx.font = '700 18px monospace';
+        if (currentFameView === 'medal') {
+          ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          ctx.fillText(`${p.wins}/${p.losses}`, AXIS_COL3, rowMid);
+          ctx.fillStyle = '#34d399'; ctx.fillText(rateStr, AXIS_COL4, rowMid);
+          ctx.fillStyle = p.diff >= 0 ? '#fde047' : '#fca5a5'; ctx.fillText(diffStr, AXIS_COL5, rowMid);
+          ctx.textAlign = 'right'; ctx.font = '600 15px ' + fontStack; ctx.fillStyle = '#ffffff';
+          ctx.fillText(`🥇${p.gold} 🥈${p.silver} 🥉${p.bronze}`, AXIS_COL6 - 20, rowMid);
+        } else if (currentFameView === 'efficiency') {
+          ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          ctx.fillText(`${total}场`, AXIS_COL3, rowMid);
+          ctx.fillStyle = '#34d399'; ctx.fillText(rateStr, AXIS_COL4, rowMid);
+          const avgScore = total > 0 ? (p.pointsFor / total).toFixed(1) : '0.0';
+          ctx.fillStyle = '#38bdf8'; ctx.fillText(avgScore, AXIS_COL5, rowMid);
+          ctx.textAlign = 'right'; ctx.fillStyle = p.diff >= 0 ? '#fde047' : '#fca5a5';
+          ctx.fillText(diffStr, AXIS_COL6 - 20, rowMid);
+        } else {
+          ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          ctx.fillText(`${p.seasonsPlayed}期`, AXIS_COL3, rowMid);
+          ctx.fillText(`${p.wins}/${p.losses}`, AXIS_COL4, rowMid);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#34d399';
+          ctx.fillText(`⚡ ${p.wins}胜`, AXIS_COL6 - 20, rowMid);
+        }
+
+        ctx.restore();
+        curY += rowHeight + rowGap;
+      });
+
+      // 5. 底部品牌印章与版权
+      const footY = height - 120;
+      ctx.save();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '700 16px ' + fontStack; ctx.fillStyle = '#fde047';
+      ctx.fillText('思之所向 · 行之必达  |  © 2026 SODA—达！', width / 2, footY);
+
+      ctx.font = '500 13px ' + fontStack; ctx.fillStyle = 'rgba(203, 213, 225, 0.65)';
+      ctx.fillText('扫码或访问 recap.badminton-soda.top 查看全量历史对战档案', width / 2, footY + 32);
+      ctx.restore();
+
+      currentFameDataUrl = canvas.toDataURL('image/png');
+      const modalTag = document.getElementById('fameImageTag');
+      if (modalTag) modalTag.src = currentFameDataUrl;
+      document.getElementById('fameImageModal')?.classList.add('active');
+    } catch (err) {
+      alert('生成总榜长图失败：' + err.message);
+    }
   }
 
   /* ==========================================================================
