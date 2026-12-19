@@ -1086,16 +1086,15 @@
       box-shadow: 0 0 6px rgba(217, 119, 6, 0.3);
     }
 
-    /* L3 级自然人文球友姓名：13px 600 彻底剔除傻大黑粗 */
+    /* L3 级自然人文球友姓名：全名完整舒展，绝不截断 */
     .fame-player-name {
       font-weight: 600;
       color: #1e293b;
-      font-size: 13px;
-      letter-spacing: 0.1px;
+      font-size: 12.5px;
+      letter-spacing: -0.1px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       display: inline-block;
+      vertical-align: middle;
     }
 
     /* L4/L5 级竞技等宽数据 */
@@ -2657,32 +2656,55 @@
     renderHallOfFamePanel();
   }
 
-  // 🛡️ 智能头像装配器：优先读取 avatars/姓名.png，失败则秒级无缝降级为高定微晶首字圆徽
-  function renderPlayerAvatarTag(name, rankIdx) {
-    const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
+  // 🛡️ 智能头像装配与三级自愈引擎：优先.jpg ➔ 其次.png ➔ 最终首字微晶圆徽 (彻底杜绝任何HTML引号冲突)
+  function handleAvatarError(imgEl, name, rankIdx) {
+    if (!imgEl) return;
+    const stage = imgEl.getAttribute('data-stage') || 'jpg';
     const safeName = String(name || '').trim();
+
+    // 1. 若 .jpg 加载失败，降级尝试 .png
+    if (stage === 'jpg') {
+      imgEl.setAttribute('data-stage', 'png');
+      imgEl.src = `avatars/${encodeURIComponent(safeName)}.png`;
+      return;
+    }
+
+    // 2. 若依然无图片，彻底替换为基于名字哈希的微晶首字圆徽
+    const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
     const lastChar = safeName.slice(-1) || '🏸';
 
-    // 预设高定渐变色轮盘 (保证无图片时依然尊贵)
     const palettes = [
-      'linear-gradient(135deg, #059669, #064e3b)', // 墨玉翠绿
-      'linear-gradient(135deg, #0284c7, #0369a1)', // 宝石深蓝
-      'linear-gradient(135deg, #d97706, #92400e)', // 琥珀曜金
-      'linear-gradient(135deg, #7c3aed, #5b21b6)', // 极光雅紫
-      'linear-gradient(135deg, #e11d48, #9f1239)'  // 珊瑚绯红
+      'linear-gradient(135deg, #059669, #064e3b)',
+      'linear-gradient(135deg, #0284c7, #0369a1)',
+      'linear-gradient(135deg, #d97706, #92400e)',
+      'linear-gradient(135deg, #7c3aed, #5b21b6)',
+      'linear-gradient(135deg, #e11d48, #9f1239)'
     ];
     let hash = 0;
     for (let i = 0; i < safeName.length; i++) hash = safeName.charCodeAt(i) + ((hash << 5) - hash);
     const bgGrad = palettes[Math.abs(hash) % palettes.length];
 
-    // 当图片缺失或加载失败时，自愈替换为微晶字徽
-    const fallbackJs = `this.outerHTML='<span class="fame-player-avatar ${haloCls}" style="background:${bgGrad}">${escapeHtml(lastChar)}</span>'`;
+    const span = document.createElement('span');
+    span.className = `fame-player-avatar ${haloCls}`;
+    span.style.background = bgGrad;
+    span.innerText = lastChar;
 
+    if (imgEl.parentNode) {
+      imgEl.parentNode.replaceChild(span, imgEl);
+    }
+  }
+
+  function renderPlayerAvatarTag(name, rankIdx) {
+    const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
+    const safeName = String(name || '').trim();
+
+    // 首选加载 GitHub 仓库实际上传的 .jpg 文件
     return `
       <img class="fame-player-avatar ${haloCls}" 
-           src="avatars/${encodeURIComponent(safeName)}.png" 
+           src="avatars/${encodeURIComponent(safeName)}.jpg" 
            alt="${escapeAttr(safeName)}" 
-           onerror="${fallbackJs}">
+           data-stage="jpg"
+           onerror="handleAvatarError(this, '${escapeAttr(safeName)}', ${rankIdx})">
     `;
   }
 
