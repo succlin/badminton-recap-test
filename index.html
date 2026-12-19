@@ -995,9 +995,12 @@
       font-weight: 800;
     }
 
+    /* 🛡️ 行业顶级：容器级右侧安全防撞堤 (建立 14px 绝对呼吸空隙，杜绝任何贴边) */
     .fame-nba-table-scroll {
       width: 100%;
       overflow-x: hidden;
+      padding: 0 14px 4px 6px;
+      box-sizing: border-box;
     }
 
     .fame-nba-table {
@@ -3306,12 +3309,12 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
-            <th style="width: 25%; text-align: left; padding: 8px 2px;">球友</th>
-            <th style="width: 15%; text-align: center; padding: 8px 1px;">胜/负</th>
-            <th style="width: 16%; text-align: center; padding: 8px 1px;">胜率</th>
-            <th style="width: 15%; text-align: center; padding: 8px 1px;">净胜</th>
-            <th style="width: 19%; text-align: right; padding: 8px 12px 8px 1px;">
+            <th style="width: 9%; text-align: center; padding: 8px 1px;">排名</th>
+            <th style="width: 26%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 13%; text-align: center; padding: 8px 1px;">胜/负</th>
+            <th style="width: 14%; text-align: center; padding: 8px 1px;">胜率</th>
+            <th style="width: 14%; text-align: center; padding: 8px 1px;">净胜</th>
+            <th style="width: 24%; text-align: right; padding: 8px 2px 8px 1px;">
               <div class="fame-th-medals-wrap">
                 <span class="th-medal-slot">冠</span>
                 <span class="th-medal-slot">亚</span>
