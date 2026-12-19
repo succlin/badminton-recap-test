@@ -1558,9 +1558,11 @@
     if (panelSchedule) panelSchedule.classList.toggle('active', isSchedule);
     if (panelFame) panelFame.classList.toggle('active', isFame);
 
-    // 📸 灵动控制微晶悬浮球：仅在总榜 Tab 激活浮现
+    // 📸 物理级可靠控显：仅在总榜 Tab 激活时强制 display: flex，其余 Tab 彻底隐藏
     const fabBtn = document.getElementById('fameFabBtn');
-    if (fabBtn) fabBtn.classList.toggle('active', isFame);
+    if (fabBtn) {
+      fabBtn.style.display = isFame ? 'flex' : 'none';
+    }
 
     if (isFame) {
       renderHallOfFamePanel();
