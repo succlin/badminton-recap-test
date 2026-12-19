@@ -2268,12 +2268,32 @@
 
     drawGoldMedalSeal(ctx, 915, 168, 92, sealPeriodText, dateStr);
 
-    // 7. 积分卡片流
+    // 7. 积分卡片流与球星头像并发预加载
     const AXIS_RANK_C = 88;
-    const AXIS_NAME_L = 155;
+    const AXIS_AVATAR_C = 168; // 👑 全新球星头像圆心轴
+    const AXIS_NAME_L = 208;   // 👑 选手姓名起始对齐轴
     const AXIS_WINLOSS_R = 475;
     const AXIS_DIFF_R = 675;
     const AXIS_HONOR_C = 875;
+
+    // 🛡️ 并发预加载所有参赛选手的头像 (优先.jpg，降级.png，彻底杜绝Canvas绘制挂起)
+    const avatarImgMap = {};
+    const avatarLoadPromises = ranked.map(p => {
+      return new Promise(resolve => {
+        const safeName = String(p.name || '').trim();
+        const img = new Image();
+        img.onload = () => { avatarImgMap[p.name] = img; resolve(); };
+        img.onerror = () => {
+          // 降级尝试 .png
+          const imgPng = new Image();
+          imgPng.onload = () => { avatarImgMap[p.name] = imgPng; resolve(); };
+          imgPng.onerror = () => { avatarImgMap[p.name] = null; resolve(); };
+          imgPng.src = `avatars/${encodeURIComponent(safeName)}.png`;
+        };
+        img.src = `avatars/${encodeURIComponent(safeName)}.jpg`;
+      });
+    });
+    await Promise.all(avatarLoadPromises);
 
     const N = ranked.length;
     const targetDockY = height - 272 - 18;
@@ -2310,7 +2330,7 @@
     ctx.font = '600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center'; ctx.fillText('排名', AXIS_RANK_C, thCenterY);
-    ctx.textAlign = 'left'; ctx.fillText('球友', AXIS_NAME_L, thCenterY);
+    ctx.textAlign = 'left'; ctx.fillText('球友', AXIS_AVATAR_C - 20, thCenterY);
     ctx.textAlign = 'right'; ctx.fillText('胜 - 负', AXIS_WINLOSS_R, thCenterY);
     ctx.textAlign = 'right'; ctx.fillText('净胜分 (得-失)', AXIS_DIFF_R, thCenterY);
     ctx.textAlign = 'center'; ctx.fillText('本轮奖励', AXIS_HONOR_C, thCenterY);
@@ -2327,7 +2347,6 @@
       const isRank1 = (idx === 0);
       const isSponsor = (p.statusType === 'sponsor');
       const isTeaWinner = (p.statusType === 'tea') || (!isVipPerson && isRank1);
-      const isDeferredWinner = (isTeaWinner && idx >= 3);
       const rHeight = baseHeight;
       const rowCenterY = Math.round(curY + rHeight / 2);
 
@@ -2408,16 +2427,57 @@
       }
       ctx.restore();
 
-      // 姓名
+      // 👤 绘制球星圆形头像 (带前三甲曜金光环或首字微徽)
+      const avRadius = Math.min(22, Math.floor(rHeight * 0.23));
+      const loadedAvatar = avatarImgMap[p.name];
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(AXIS_AVATAR_C, rowCenterY, avRadius, 0, Math.PI * 2);
+      ctx.clip();
+
+      if (loadedAvatar) {
+        ctx.drawImage(loadedAvatar, AXIS_AVATAR_C - avRadius, rowCenterY - avRadius, avRadius * 2, avRadius * 2);
+      } else {
+        // 无照片时的名字哈希渐变首字微徽
+        const palettes = ['#059669', '#0284c7', '#d97706', '#7c3aed', '#e11d48'];
+        let hVal = 0;
+        for (let i = 0; i < p.name.length; i++) hVal = p.name.charCodeAt(i) + ((hVal << 5) - hVal);
+        ctx.fillStyle = palettes[Math.abs(hVal) % palettes.length];
+        ctx.fillRect(AXIS_AVATAR_C - avRadius, rowCenterY - avRadius, avRadius * 2, avRadius * 2);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.floor(avRadius * 0.95)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.name.slice(-1) || '🏸', AXIS_AVATAR_C, rowCenterY + 1);
+      }
+      ctx.restore();
+
+      // 前三甲曜金光环描边
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(AXIS_AVATAR_C, rowCenterY, avRadius, 0, Math.PI * 2);
+      if (idx === 0) { ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; }
+      else if (idx === 1) { ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; }
+      else if (idx === 2) { ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2; }
+      else { ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; ctx.lineWidth = 1; }
+      ctx.stroke();
+      ctx.restore();
+
+      // 姓名 (全名完整展示在 AXIS_NAME_L)
       ctx.save();
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = isVipPerson ? '#f1f5f9' : '#ffffff';
-      ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
+      ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
       ctx.fillText(p.name, AXIS_NAME_L, rowCenterY);
+      ctx.restore();
 
       // 胜-负
+      ctx.save();
       ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
       ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
       ctx.fillText(`${p.wins} - ${p.losses}`, AXIS_WINLOSS_R, rowCenterY);
