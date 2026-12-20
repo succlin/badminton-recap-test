@@ -480,30 +480,30 @@
       color: #64748b;
     }
 
-    /* =================== ⚽ 顶级体育转播极简对决流 (去卡片化 · 极细呼吸分割) =================== */
+    /* =================== ⚽ 顶级体育转播极简对决流 (彻底切除卡片外框 · 全境通透) =================== */
     #scheduleCardsContainer {
       display: flex;
       flex-direction: column;
-      background: #ffffff;
-      border-radius: 14px;
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
-      overflow: hidden;
+      background: transparent !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      overflow: visible !important;
     }
 
-    /* 单组对决行：告别厚重大框，极细中性微灰线呼吸分割 */
+    /* 单组对决行：无白底方盒，极细中性微灰线呼吸分割 */
     .match-fixture-row {
-      padding: 12px 14px 13px;
+      padding: 11px 8px 12px;
       position: relative;
-      border-bottom: 1px solid rgba(241, 245, 249, 0.95);
-      background: #ffffff;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+      background: transparent !important;
       transition: background-color 0.15s ease;
     }
     .match-fixture-row:last-child {
       border-bottom: none;
     }
     .match-fixture-row:active {
-      background: #f8fafc;
+      background: rgba(241, 245, 249, 0.6) !important;
     }
 
     /* 顶部微统领：第X轮极度克制居中 */
@@ -516,7 +516,7 @@
     }
 
     .fixture-round-badge {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: #64748b;
       letter-spacing: 0.4px;
@@ -524,7 +524,7 @@
     }
 
     .fixture-court-pill {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
       padding: 0.5px 5px;
       border-radius: 3px;
@@ -539,10 +539,10 @@
       align-items: center;
       justify-content: space-between;
       position: relative;
-      min-height: 56px; /* 锁定黄金高度，彻底平衡无险胜时的中央重心 */
+      min-height: 54px;
     }
 
-    /* 左右阵营 (各占约 36%，留足边距) */
+    /* 左右阵营 (各占约 37%) */
     .fixture-team-col {
       flex: 1;
       display: flex;
@@ -592,7 +592,7 @@
       user-select: none;
     }
 
-    /* 名字严格统一定格 12.5px，仅通过颜色与字重区隔胜负主次 */
+    /* 名字严格统一定格 12.5px */
     .fixture-slot-name {
       font-size: 12.5px !important;
       line-height: 1;
@@ -613,7 +613,7 @@
     /* 正中央仪表盘槽位 (垂直绝对居中) */
     .fixture-center-dashboard {
       flex-shrink: 0;
-      width: 110px;
+      width: 96px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -625,28 +625,28 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       line-height: 1;
     }
 
-    /* 精致等宽大比分：字号定格 20px，DIN/monospace 字族防抖 */
+    /* 顶级瑞士工匠微排版：比分优雅定格在 17.5px，拒绝傻粗 */
     .fixture-score-num {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DIN Alternate", monospace;
-      font-size: 20px;
-      font-weight: 600;
+      font-size: 17.5px;
+      font-weight: 400;
       color: #64748b;
-      width: 32px;
+      width: 26px;
       text-align: center;
     }
     .fixture-score-num.win {
       color: #047857 !important;
-      font-weight: 900 !important;
+      font-weight: 700 !important;
     }
 
-    /* 精雕两端圆角冷灰连接轴 (彻底告别生硬横杠，加长至 10px) */
+    /* 精工极细冷灰连接轴 (9px × 1.2px) */
     .fixture-score-divider {
-      width: 10px;
-      height: 1.5px;
+      width: 9px;
+      height: 1.2px;
       border-radius: 99px;
       background: #cbd5e1;
       flex-shrink: 0;
@@ -2112,13 +2112,13 @@
     }
 
     spotlightContainer.innerHTML = `
-      <div class="spotlight-box" style="padding: 10px;">
-        <div class="spotlight-header">
+      <div class="spotlight-box" style="padding: 10px 4px;">
+        <div class="spotlight-header" style="margin-left: 6px; margin-right: 6px;">
           <span class="spotlight-title">🏸 ${escapeHtml(selectedArr.join('、'))} · 比赛场次</span>
           <span class="spotlight-count">共 ${matchedList.length} 场</span>
         </div>
         ${ribbonHtml}
-        <div style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(226, 232, 240, 0.8); background:#fff;">
+        <div style="display:flex; flex-direction:column;">
           ${spotlightCardsHtml}
         </div>
       </div>
