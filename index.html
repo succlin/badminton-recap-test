@@ -2301,9 +2301,9 @@
     drawGoldMedalSeal(ctx, 915, 168, 92, sealPeriodText, dateStr);
 
     // 7. 积分卡片流与球星头像并发预加载
-    const AXIS_RANK_C = 88;
-    const AXIS_AVATAR_C = 168; // 👑 全新球星头像圆心轴
-    const AXIS_NAME_L = 208;   // 👑 选手姓名起始对齐轴
+    const AXIS_RANK_C = 86;
+    const AXIS_AVATAR_C = 175; // 👑 放大后球星头像全新中心黄金轴
+    const AXIS_NAME_L = 226;   // 👑 选手姓名起始黄金轴（从容舒展）
     const AXIS_WINLOSS_R = 475;
     const AXIS_DIFF_R = 675;
     const AXIS_HONOR_C = 875;
@@ -2459,11 +2459,23 @@
       }
       ctx.restore();
 
-      // 👤 绘制球星圆形头像 (带前三甲曜金光环或首字微徽)
-      const avRadius = Math.min(22, Math.floor(rHeight * 0.23));
+      // 👤 绘制球星圆形头像 (动态大头径：彻底解绑22px，放大近3倍，前三甲星芒光环加冕)
+      const avRadius = Math.max(26, Math.min(36, Math.floor(rHeight * 0.32)));
       const loadedAvatar = avatarImgMap[p.name];
 
+      // 前三甲外层星辉光晕
       ctx.save();
+      if (idx === 0) {
+        ctx.shadowColor = 'rgba(250, 204, 21, 0.55)';
+        ctx.shadowBlur = 12;
+      } else if (idx === 1) {
+        ctx.shadowColor = 'rgba(226, 232, 240, 0.45)';
+        ctx.shadowBlur = 8;
+      } else if (idx === 2) {
+        ctx.shadowColor = 'rgba(245, 158, 11, 0.4)';
+        ctx.shadowBlur = 8;
+      }
+
       ctx.beginPath();
       ctx.arc(AXIS_AVATAR_C, rowCenterY, avRadius, 0, Math.PI * 2);
       ctx.clip();
@@ -2486,23 +2498,32 @@
       }
       ctx.restore();
 
-      // 前三甲曜金光环描边
+      // 前三甲曜金/月银/琥珀双层光环描边
       ctx.save();
       ctx.beginPath();
       ctx.arc(AXIS_AVATAR_C, rowCenterY, avRadius, 0, Math.PI * 2);
-      if (idx === 0) { ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; }
-      else if (idx === 1) { ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; }
-      else if (idx === 2) { ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2; }
-      else { ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; ctx.lineWidth = 1; }
+      if (idx === 0) {
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2.8;
+      } else if (idx === 1) {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2.2;
+      } else if (idx === 2) {
+        ctx.strokeStyle = '#fdba74';
+        ctx.lineWidth = 2.2;
+      } else {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.lineWidth = 1.2;
+      }
       ctx.stroke();
       ctx.restore();
 
-      // 姓名 (全名完整展示在 AXIS_NAME_L)
+      // 姓名 (全名完整展示在 AXIS_NAME_L，字号 25px / 700 匹配大头像气场)
       ctx.save();
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = isVipPerson ? '#f1f5f9' : '#ffffff';
-      ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
+      ctx.font = '700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
       ctx.fillText(p.name, AXIS_NAME_L, rowCenterY);
       ctx.restore();
 
