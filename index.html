@@ -479,237 +479,230 @@
       color: #64748b;
     }
 
-    /* =================== ⚽ 职业体育转播级对决卡片流水 (1:1 复刻标杆视觉) =================== */
+    /* =================== ⚽ 顶级体育转播微晶对决流 (去卡片化 · 极细线呼吸分割) =================== */
     #scheduleCardsContainer, #spotlightScheduleContainer {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    /* 独立对决卡片容器 */
-    .match-card {
       background: #ffffff;
       border-radius: 14px;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      padding: 12px 14px 14px;
-      position: relative;
-      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
       overflow: hidden;
     }
 
-    .match-card:active {
-      transform: scale(0.995);
+    /* 单组对决行：告别厚重大方框，以 1px 极细中性微灰线沉雅分割 */
+    .match-fixture-row {
+      padding: 10px 12px 11px;
+      position: relative;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+      background: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+    .match-fixture-row:last-child {
+      border-bottom: none;
+    }
+    .match-fixture-row:active {
+      background: #f8fafc;
     }
 
-    /* 卡片顶部：第X轮与场地信息 */
-    .match-card-header {
+    /* 顶部微统领：第X轮极度克制居中 */
+    .fixture-meta-header {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 5px;
+      margin-bottom: 6px;
     }
 
-    .match-round-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #334155;
-      letter-spacing: -0.2px;
+    .fixture-round-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 0.2px;
+      line-height: 1;
     }
 
-    .match-court-pill {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
+    .fixture-court-pill {
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 0.5px 5px;
+      border-radius: 3px;
+      line-height: 1.2;
     }
     .court-pill-1 { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
     .court-pill-2 { background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; }
 
-    /* 卡片核心三分区对决舞台 */
-    .match-card-body {
+    /* 核心三分对峙舞台 */
+    .fixture-stage-body {
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: relative;
     }
 
-    /* 左右阵营 (各占 36% 左右) */
-    .match-team-side {
+    /* 左右阵营 (各占约 37%) */
+    .fixture-team-col {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
-      position: relative;
     }
-
-    .match-team-side.team-left {
+    .fixture-team-col.col-left {
       align-items: flex-start;
-      padding-right: 6px;
+      padding-right: 4px;
     }
-
-    .match-team-side.team-right {
+    .fixture-team-col.col-right {
       align-items: flex-end;
-      padding-left: 6px;
+      padding-left: 4px;
     }
 
-    /* 胜方阵营加冕极光金冠 (垂直悬浮在阵营上方) */
-    .team-crown-halo {
-      position: absolute;
-      top: -14px;
-      font-size: 11px;
-      line-height: 1;
-      filter: drop-shadow(0 1px 3px rgba(245, 158, 11, 0.45));
-      animation: crownHaloIn 0.24s ease-out;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .team-left .team-crown-halo { left: 4px; }
-    .team-right .team-crown-halo { right: 4px; }
-
-    @keyframes crownHaloIn {
-      from { transform: translateY(4px) scale(0.6); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
-    }
-
-    /* 队伍内单个选手元槽 (头像 + 姓名垂直瀑布堆叠) */
-    .match-player-slot {
+    /* 选手槽：头像与姓名精致组合 (右队镜像) */
+    .fixture-player-slot {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       max-width: 100%;
     }
-    .match-team-side.team-right .match-player-slot {
-      flex-direction: row-reverse; /* 右队镜像对齐：名字在前，头像在后 */
+    .fixture-team-col.col-right .fixture-player-slot {
+      flex-direction: row-reverse;
     }
 
-    .player-slot-avatar {
-      width: 28px;
-      height: 28px;
+    /* 24px 微晶精巧头像 */
+    .fixture-slot-avatar {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
       border: 1px solid #e2e8f0;
       background: #f1f5f9;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 11.5px;
+      font-size: 10px;
       font-weight: 800;
       color: #ffffff;
       line-height: 1;
       user-select: none;
     }
 
-    .player-slot-name {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #1e293b;
+    /* 名字严格统一定格 12.5px，仅通过颜色与字重区隔胜负主次 */
+    .fixture-slot-name {
+      font-size: 12.5px !important;
+      line-height: 1;
       white-space: nowrap;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.1px;
     }
-    .team-is-winner .player-slot-name {
+    /* 负方/未完赛：典雅冷灰 500 */
+    .team-state-normal .fixture-slot-name {
+      color: #475569;
+      font-weight: 500;
+    }
+    /* 胜方：深绿翡翠 700 */
+    .team-state-win .fixture-slot-name {
       color: #047857;
-      font-weight: 800;
+      font-weight: 700;
     }
 
-    /* 中央计分盘与对峙中心 (大字号转播级居中) */
-    .match-center-board {
+    /* 正中央仪表盘槽位 */
+    .fixture-center-dashboard {
       flex-shrink: 0;
-      width: 130px;
+      width: 108px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
       user-select: none;
     }
 
-    .score-board-row {
+    .fixture-score-line {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 8px;
       line-height: 1;
     }
 
-    .score-large-num {
+    /* 精致等宽大比分：字号收敛至 20px */
+    .fixture-score-num {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      font-size: 26px;
-      font-weight: 900;
-      color: #475569;
-      width: 38px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #64748b;
+      min-width: 28px;
       text-align: center;
     }
-    .score-large-num.win {
+    .fixture-score-num.win {
       color: #047857 !important;
+      font-weight: 900 !important;
     }
 
-    .score-large-divider {
-      font-size: 18px;
-      font-weight: 800;
-      color: #94a3b8;
+    /* 精雕两端圆角冷灰连接轴 (彻底告别生硬横杠) */
+    .fixture-score-divider {
+      width: 8px;
+      height: 1.5px;
+      border-radius: 99px;
+      background: #cbd5e1;
+      flex-shrink: 0;
     }
 
-    .match-unstarted-vs {
-      font-size: 18px;
+    /* 未完赛中央动感微 VS */
+    .fixture-unstarted-vs {
+      font-size: 13.5px;
       font-style: italic;
-      font-weight: 900;
-      color: #cbd5e1;
-      letter-spacing: 0.5px;
-    }
-
-    /* 🔥 险胜 / 🔥 鏖战徽章 (居中傲立于比分正下方) */
-    .match-clutch-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      font-size: 11px;
       font-weight: 800;
-      color: #ea580c;
-      background: #fff7ed;
-      border: 1px solid #fed7aa;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-top: 6px;
-      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.1);
-      white-space: nowrap;
+      color: #cbd5e1;
+      letter-spacing: 0.2px;
     }
 
-    /* 微晶让分标签 (居中悬浮或挂载) */
-    .match-handicap-ribbon {
+    /* 微晶让分标签 */
+    .fixture-handicap-tag {
       display: inline-flex;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       color: #b45309;
       background: #fef3c7;
       border: 1px solid #fde68a;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-top: 5px;
+      padding: 0.5px 5px;
+      border-radius: 3px;
+      margin-top: 4px;
       white-space: nowrap;
     }
 
-    /* 选手筛选联动高亮状态 */
-    body.has-filter #scheduleCardsContainer .match-card {
-      opacity: 0.22;
-      transition: all 0.2s ease;
-    }
-    body.has-filter #scheduleCardsContainer .match-card.is-highlighted {
-      opacity: 1 !important;
-      border-color: #10b981;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.16);
-      transform: scale(1.01);
+    /* 9.5px 极小微晶“🔥 险胜”胶囊 (紧贴比分下方) */
+    .fixture-clutch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #ea580c;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 0.5px 5px;
+      border-radius: 4px;
+      margin-top: 4px;
+      line-height: 1.2;
+      box-shadow: 0 1px 2px rgba(234, 88, 12, 0.08);
+      white-space: nowrap;
     }
 
-    /* 顶置专属出战舱卡片强化 */
-    #spotlightScheduleContainer .match-card {
+    /* 选手筛选高亮机制 */
+    body.has-filter #scheduleCardsContainer .match-fixture-row {
+      opacity: 0.2;
+      transition: opacity 0.2s ease;
+    }
+    body.has-filter #scheduleCardsContainer .match-fixture-row.is-highlighted {
       opacity: 1 !important;
-      border: 1.5px solid #10b981;
-      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.12);
+      background: #f0fdf4 !important;
+    }
+
+    /* 专属出战舱高亮托底 */
+    #spotlightScheduleContainer .match-fixture-row {
+      opacity: 1 !important;
+      background: #ffffff !important;
     }
 
     /* =================== 底部定制专属徽标 =================== */
@@ -1877,26 +1870,26 @@
     applyFilterHighlight();
   }
 
-  /* 辅助：生成卡片内选手专属槽 (带真实圆形头像与首字兜底) */
+  /* 辅助：生成卡片内选手专属槽 (24px 头像 + 统一定格 12.5px 姓名) */
   function renderMatchPlayerSlotHtml(playerName, isWin, isSelected) {
     const safeName = String(playerName || '').trim();
-    const haloCls = isSelected ? 'border: 1.5px solid #059669; box-shadow: 0 0 6px rgba(5, 150, 105, 0.35);' : '';
-    const nameColor = isSelected ? 'color:#047857; font-weight:800;' : '';
+    const highlightAvatarStyle = isSelected ? 'border: 1.5px solid #059669; box-shadow: 0 0 5px rgba(5, 150, 105, 0.35);' : '';
+    const highlightNameStyle = isSelected ? 'color:#047857 !important; font-weight:800 !important;' : '';
 
     return `
-      <div class="match-player-slot">
-        <img class="player-slot-avatar" 
-             style="${haloCls}"
+      <div class="fixture-player-slot">
+        <img class="fixture-slot-avatar" 
+             style="${highlightAvatarStyle}"
              src="avatars/${encodeURIComponent(safeName)}.jpg" 
              alt="${escapeAttr(safeName)}" 
              data-stage="jpg"
              onerror="handleAvatarError(this, '${escapeAttr(safeName)}', -1)">
-        <span class="player-slot-name" style="${nameColor}">${escapeHtml(safeName)}</span>
+        <span class="fixture-slot-name" style="${highlightNameStyle}">${escapeHtml(safeName)}</span>
       </div>
     `;
   }
 
-  /* 辅助：生成整张转播级对决卡片 HTML (1:1 对标图 2) */
+  /* 辅助：生成极简专业对阵流水行 (彻底切除方框与皇冠，微连接轴) */
   function buildProMatchCardHtml(match, cNum, roundNum, isSingle, selectedArr = []) {
     if (!match) return '';
     const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
@@ -1948,58 +1941,50 @@
       if (diff > maxCap) diff = maxCap;
       const capNotice = isCapped ? '(封顶)' : '';
       handicapBadgeHtml = load1 > load2 
-        ? `<span class="match-handicap-ribbon">左让${diff}分${capNotice}</span>` 
-        : `<span class="match-handicap-ribbon">右让${diff}分${capNotice}</span>`;
+        ? `<span class="fixture-handicap-tag">左让${diff}分${capNotice}</span>` 
+        : `<span class="fixture-handicap-tag">右让${diff}分${capNotice}</span>`;
     }
 
-    // 2. 险胜 / 鏖战标签 (分差≤2)
+    // 2. 9.5px 极小微晶“🔥 险胜 / 鏖战”
     const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
-    const clutchTag = isClutch ? `<div class="match-clutch-badge">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 鏖战'}</div>` : '';
+    const clutchTag = isClutch ? `<div class="fixture-clutch-pill">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 鏖战'}</div>` : '';
 
-    // 3. 中央仪表盘 (比分大字 21 — 15 vs 未赛 VS)
+    // 3. 中央仪表盘 (大数 + 8px 微圆角实体短横轴)
     const centerBoardHtml = hasScore ? `
-      <div class="score-board-row">
-        <span class="score-large-num ${t1Win ? 'win' : ''}">${n1}</span>
-        <span class="score-large-divider">—</span>
-        <span class="score-large-num ${t2Win ? 'win' : ''}">${n2}</span>
+      <div class="fixture-score-line">
+        <span class="fixture-score-num ${t1Win ? 'win' : ''}">${n1}</span>
+        <span class="fixture-score-divider"></span>
+        <span class="fixture-score-num ${t2Win ? 'win' : ''}">${n2}</span>
       </div>
       ${clutchTag}
     ` : `
-      <div class="match-unstarted-vs">VS</div>
+      <div class="fixture-unstarted-vs">VS</div>
       ${handicapBadgeHtml}
     `;
 
-    // 4. 两队选手垂直堆叠生成
+    // 4. 双人头像+姓名垂直舒展
     const leftSlots = t1Players.map(p => renderMatchPlayerSlotHtml(p, t1Win, selectedArr.includes(p))).join('');
     const rightSlots = t2Players.map(p => renderMatchPlayerSlotHtml(p, t2Win, selectedArr.includes(p))).join('');
 
-    const leftCrown = t1Win ? '<span class="team-crown-halo">👑</span>' : '';
-    const rightCrown = t2Win ? '<span class="team-crown-halo">👑</span>' : '';
-
     return `
-      <div class="match-card" data-match-players="${escapeAttr(matchPlayers)}">
-        <!-- 顶部轮次统领 -->
-        <div class="match-card-header">
-          <span class="match-round-title">第${roundNum}轮</span>
-          ${isSingle ? '' : `<span class="match-court-pill court-pill-${cNum}">${cNum}号场</span>`}
+      <div class="match-fixture-row" data-match-players="${escapeAttr(matchPlayers)}">
+        <!-- 顶部微轮次 -->
+        <div class="fixture-meta-header">
+          <span class="fixture-round-badge">第${roundNum}轮</span>
+          ${isSingle ? '' : `<span class="fixture-court-pill court-pill-${cNum}">${cNum}号场</span>`}
         </div>
 
-        <!-- 核心对决区 (图 2 像素级对称) -->
-        <div class="match-card-body">
-          <!-- 左队 (胜方悬浮金冠) -->
-          <div class="match-team-side team-left ${t1Win ? 'team-is-winner' : ''}">
-            ${leftCrown}
+        <!-- 对决三轴舞台 (无皇冠干扰，纯净沉浸) -->
+        <div class="fixture-stage-body">
+          <div class="fixture-team-col col-left ${t1Win ? 'team-state-win' : 'team-state-normal'}">
             ${leftSlots}
           </div>
 
-          <!-- 中央记分牌 -->
-          <div class="match-center-board">
+          <div class="fixture-center-dashboard">
             ${centerBoardHtml}
           </div>
 
-          <!-- 右队 (胜方悬浮金冠) -->
-          <div class="match-team-side team-right ${t2Win ? 'team-is-winner' : ''}">
-            ${rightCrown}
+          <div class="fixture-team-col col-right ${t2Win ? 'team-state-win' : 'team-state-normal'}">
             ${rightSlots}
           </div>
         </div>
@@ -2037,7 +2022,7 @@
   function applyFilterHighlight() {
     const isAll = (activeFilterPlayers.size === 0);
     const spotlightContainer = document.getElementById('spotlightScheduleContainer');
-    const allMatches = document.querySelectorAll('#scheduleCardsContainer .match-card');
+    const allMatches = document.querySelectorAll('#scheduleCardsContainer .match-fixture-row');
 
     if (isAll) {
       document.body.classList.remove('has-filter');
@@ -2052,16 +2037,16 @@
     document.body.classList.add('has-filter');
     const selectedArr = Array.from(activeFilterPlayers);
 
-    // 1. 全场卡片高亮联动
-    allMatches.forEach(matchCard => {
-      const pStr = matchCard.getAttribute('data-match-players') || '';
+    // 1. 全场流水高亮
+    allMatches.forEach(row => {
+      const pStr = row.getAttribute('data-match-players') || '';
       const matchPlayersArr = pStr.split('||');
       const isMatch = selectedArr.every(p => matchPlayersArr.includes(p));
-      if (isMatch) matchCard.classList.add('is-highlighted');
-      else matchCard.classList.remove('is-highlighted');
+      if (isMatch) row.classList.add('is-highlighted');
+      else row.classList.remove('is-highlighted');
     });
 
-    // 2. 顶置专属出战舱 (同样以图 2 级别的卡片流呈现)
+    // 2. 顶置专属出战舱 (同步采用极细微线流)
     if (!spotlightContainer) return;
 
     const schedule = currentSeasonData?.schedule || [];
@@ -2120,13 +2105,13 @@
     }
 
     spotlightContainer.innerHTML = `
-      <div class="spotlight-box">
+      <div class="spotlight-box" style="padding: 10px;">
         <div class="spotlight-header">
           <span class="spotlight-title">🏸 ${escapeHtml(selectedArr.join('、'))} · 比赛场次</span>
           <span class="spotlight-count">共 ${matchedList.length} 场</span>
         </div>
         ${ribbonHtml}
-        <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; background:#fff;">
           ${spotlightCardsHtml}
         </div>
       </div>
