@@ -1210,6 +1210,63 @@
     .podium-rank-1 .podium-sub-desc { color: #92400e; }
     .podium-rank-2 .podium-sub-desc { color: #475569; }
     .podium-rank-3 .podium-sub-desc { color: #9a3412; }
+	/* 🤝 默契榜：双头像交叉重叠微晶容器 (物理尺寸锁死，绝不撑爆) */
+    .duo-avatars-wrap {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      flex-shrink: 0;
+      width: 38px;
+      height: 22px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .duo-av-item {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      background: #f1f5f9;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #fff;
+      position: absolute;
+      top: 0;
+    }
+
+    .duo-av-item.av-left { left: 0; z-index: 1; }
+    .duo-av-item.av-right { left: 14px; z-index: 2; }
+
+    /* 组合微晶标签 (防穿透、绝对内敛) */
+    .duo-tag {
+      font-family: var(--font-sans);
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 0.5px 3.5px;
+      border-radius: 3px;
+      line-height: 1.1;
+      white-space: nowrap;
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 3px;
+    }
+    .duo-tag-gold {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .duo-tag-hot {
+      background: #ffedd5;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
 
     /* 彻底剥除 table-scroll 的白色大底板、描边与阴影 */
     .fame-nba-table-scroll {
@@ -1568,18 +1625,13 @@
   <div class="recap-tab-panel" id="tabPanelFame">
     <div class="fame-nba-wrap">
       <div class="fame-nba-header">
-        <span style="font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">🏆 历史总战绩榜</span>
-        <!-- 右侧 iOS 微晶三重视角分段胶囊 -->
+        <span style="font-size:13.5px; font-weight:800; color:#0f172a; white-space:nowrap;">🏆 历史总战绩榜</span>
+        <!-- 纯净 4 核分段微晶胶囊 (杜绝重复，绝不溢出) -->
         <div class="fame-seg-control">
-          <button type="button" class="fame-seg-btn active" id="fameSegMedal" onclick="switchFameView('medal')">🏅 荣誉榜</button>
-          <button type="button" class="fame-seg-btn" id="fameSegEff" onclick="switchFameView('efficiency')">📈 战力榜</button>
-          <button type="button" class="fame-seg-btn" id="fameSegAttend" onclick="switchFameView('attendance')">⚡ 出勤榜</button>
-        </div>
-      <div class="fame-seg-control">
-          <button type="button" class="fame-seg-btn active" id="fameSegMedal" onclick="switchFameView('medal')">🏅 荣誉榜</button>
-          <button type="button" class="fame-seg-btn" id="fameSegEff" onclick="switchFameView('efficiency')">📈 战力榜</button>
-          <button type="button" class="fame-seg-btn" id="fameSegAttend" onclick="switchFameView('attendance')">⚡ 出勤榜</button>
-          <button type="button" class="fame-seg-btn" id="fameSegDuo" onclick="switchFameView('duo')">🤝 默契榜</button>
+          <button type="button" class="fame-seg-btn active" id="fameSegMedal" onclick="switchFameView('medal')">荣誉</button>
+          <button type="button" class="fame-seg-btn" id="fameSegEff" onclick="switchFameView('efficiency')">战力</button>
+          <button type="button" class="fame-seg-btn" id="fameSegAttend" onclick="switchFameView('attendance')">出勤</button>
+          <button type="button" class="fame-seg-btn" id="fameSegDuo" onclick="switchFameView('duo')">默契</button>
         </div>
       </div>
 
@@ -3646,7 +3698,7 @@
         }).join('');
 
       } else if (currentFameView === 'duo') {
-        // 🤝 全域双人默契精算引擎
+        // 🤝 全域双人默契精算引擎 (精密防撞车)
         const duoMap = {};
 
         availableSeasons.forEach(sItem => {
@@ -3696,13 +3748,14 @@
           return b.diff - a.diff;
         });
 
+        // 黄金比例锁死：排名8% + 搭档48% + 战绩14% + 胜率15% + 净胜15% = 100%
         thead.innerHTML = `
           <tr>
             <th style="width: 8%; text-align: center; padding: 10px 1px;">排名</th>
-            <th style="width: 38%; text-align: left; padding: 10px 2px;">默契搭档</th>
-            <th style="width: 18%; text-align: center; padding: 10px 1px;">战绩</th>
-            <th style="width: 18%; text-align: center; padding: 10px 1px;">胜率</th>
-            <th style="width: 18%; text-align: right; padding: 10px 2px 10px 1px;">合体净胜</th>
+            <th style="width: 48%; text-align: left; padding: 10px 2px;">默契搭档</th>
+            <th style="width: 14%; text-align: center; padding: 10px 1px;">战绩</th>
+            <th style="width: 15%; text-align: center; padding: 10px 1px;">胜率</th>
+            <th style="width: 15%; text-align: right; padding: 10px 2px 10px 1px;">合体净胜</th>
           </tr>
         `;
 
@@ -3717,27 +3770,27 @@
             let tagHtml = '';
             const rateNum = d.played > 0 ? (d.wins / d.played) : 0;
             if (rateNum >= 0.75 && d.played >= 4) {
-              tagHtml = '<span class="duo-tag duo-tag-gold">👑黄金组合</span>';
+              tagHtml = '<span class="duo-tag duo-tag-gold">👑黄金</span>';
             } else if (d.diff >= 20) {
-              tagHtml = '<span class="duo-tag duo-tag-hot">🔥攻防双核</span>';
+              tagHtml = '<span class="duo-tag duo-tag-hot">🔥双核</span>';
             }
 
             return `
               <tr>
                 <td style="text-align:center; padding:10px 1px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
-                <td style="text-align:left; padding:10px 2px;">
-                  <div class="fame-player-cell">
+                <td style="text-align:left; padding:10px 2px; overflow:hidden;">
+                  <div class="fame-player-cell" style="max-width:100%; display:inline-flex; align-items:center;">
                     <div class="duo-avatars-wrap">
-                      <img class="duo-av-item" src="avatars/${encodeURIComponent(d.p1)}.jpg" alt="${escapeAttr(d.p1)}" data-stage="jpg" onerror="handleAvatarError(this, '${escapeAttr(d.p1)}', -1)">
-                      <img class="duo-av-item" src="avatars/${encodeURIComponent(d.p2)}.jpg" alt="${escapeAttr(d.p2)}" data-stage="jpg" onerror="handleAvatarError(this, '${escapeAttr(d.p2)}', -1)">
+                      <img class="duo-av-item av-left" src="avatars/${encodeURIComponent(d.p1)}.jpg" alt="${escapeAttr(d.p1)}" data-stage="jpg" onerror="handleAvatarError(this, '${escapeAttr(d.p1)}', -1)">
+                      <img class="duo-av-item av-right" src="avatars/${encodeURIComponent(d.p2)}.jpg" alt="${escapeAttr(d.p2)}" data-stage="jpg" onerror="handleAvatarError(this, '${escapeAttr(d.p2)}', -1)">
                     </div>
-                    <span class="fame-player-name">${escapeHtml(d.p1)} · ${escapeHtml(d.p2)}</span>
+                    <span class="fame-player-name" style="font-size:12px; max-width:85px; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(d.p1)}·${escapeHtml(d.p2)}</span>
                     ${tagHtml}
                   </div>
                 </td>
-                <td style="text-align:center; padding:10px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${d.wins}/${d.losses}</span></td>
-                <td style="text-align:center; padding:10px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
-                <td style="text-align:right; padding:10px 2px 10px 1px;"><span class="fame-mono-stat" style="color:${d.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:800;">${diffStr}</span></td>
+                <td style="text-align:center; padding:10px 1px;"><span class="fame-mono-stat" style="color:#64748b; font-size:11.5px;">${d.wins}/${d.losses}</span></td>
+                <td style="text-align:center; padding:10px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800; font-size:12px;">${winRate}</span></td>
+                <td style="text-align:right; padding:10px 2px 10px 1px;"><span class="fame-mono-stat" style="color:${d.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:800; font-size:12px;">${diffStr}</span></td>
               </tr>
             `;
           }).join('');
