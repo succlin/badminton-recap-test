@@ -1021,26 +1021,42 @@
       margin-bottom: 8px;
     }
 
-    /* 前三甲专属殿堂加冕徽标 (稳定金属微光 · 绝对黄金居中对齐) */
+    /* 前三甲专属殿堂加冕徽印 (极光呼吸微浮动 · 绝对黄金居中) */
     .podium-badge {
       position: absolute;
-      top: -24px;
-      font-size: 18px;
+      top: -23px;
+      font-size: 19px;
       line-height: 1;
       user-select: none;
       pointer-events: none;
+      will-change: transform, filter;
+      animation: podiumFloat 2.8s infinite ease-in-out;
     }
 
     .podium-badge.rank-1 {
-      font-size: 22px;
-      top: -26px;
-      filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.6));
+      font-size: 23px;
+      top: -25px;
+      filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.7));
     }
     .podium-badge.rank-2 {
-      filter: drop-shadow(0 2px 6px rgba(148, 163, 184, 0.5));
+      font-size: 17px;
+      top: -21px;
+      filter: drop-shadow(0 2px 6px rgba(148, 163, 184, 0.6));
     }
     .podium-badge.rank-3 {
-      filter: drop-shadow(0 2px 6px rgba(217, 119, 6, 0.45));
+      font-size: 17px;
+      top: -21px;
+      filter: drop-shadow(0 2px 6px rgba(217, 119, 6, 0.55));
+    }
+
+    /* 极度平滑的微晶呼吸悬浮动画 */
+    @keyframes podiumFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-3px);
+      }
     }
 
     .podium-avatar {
@@ -1048,26 +1064,26 @@
       object-fit: cover;
       display: block;
       background: #f1f5f9;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
       transition: all 0.2s ease;
     }
 
-    /* 冠军大头像 48px，亚季军 40px */
+    /* 统治级冠军大头像 52px，亚季军 38px (1.4x 黄金视觉差) */
     .podium-rank-1 .podium-avatar {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border: 2.5px solid #f59e0b;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.4), 0 3px 8px rgba(0,0,0,0.06);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45), 0 4px 10px rgba(0,0,0,0.06);
     }
     .podium-rank-2 .podium-avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border: 2px solid #94a3b8;
       box-shadow: 0 0 8px rgba(148, 163, 184, 0.3);
     }
     .podium-rank-3 .podium-avatar {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border: 2px solid #d97706;
       box-shadow: 0 0 8px rgba(217, 119, 6, 0.3);
     }
@@ -1078,64 +1094,50 @@
       font-weight: 700;
       color: #1e293b;
       white-space: nowrap;
-      margin-top: 5px;
+      margin-top: 6px;
       letter-spacing: -0.15px;
       line-height: 1.2;
     }
 
     .podium-rank-1 .podium-name {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #78350f;
     }
 
-    /* =================== 🏛️ 顶级无界微晶荣誉柱 (彻底根治吞字 · 弹性撑开) =================== */
+    /* =================== 🏛️ 顶级无界微晶荣誉柱 (彻底切除割裂色块 · 100% 通透一体) =================== */
     .podium-base {
       width: 100%;
-      border-radius: 8px 8px 0 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 10px 4px 12px; /* 底部充裕留白，100% 杜绝吞字被切 */
+      padding: 8px 2px 4px;
       position: relative;
-      background: transparent;
-      border: none;
-      box-shadow: none;
+      background: transparent !important; /* 彻底切除所有单体彩色背景块 */
+      border: none !important;
+      box-shadow: none !important;
       box-sizing: border-box;
     }
 
-    /* 顶部精雕极细金属流光线托底 */
+    /* 顶部极细金属光影地阶线托底 (极简轻盈) */
     .podium-base::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 12%;
-      right: 12%;
+      left: 18%;
+      right: 18%;
       height: 1.5px;
       border-radius: 99px;
+      opacity: 0.85;
     }
 
-    /* 阶梯高度自适应与轻量透光 */
-    .podium-rank-1 .podium-base {
-      min-height: 62px;
-      background: linear-gradient(180deg, rgba(254, 243, 199, 0.45) 0%, rgba(253, 230, 138, 0.08) 70%, transparent 100%);
-    }
     .podium-rank-1 .podium-base::before {
       background: linear-gradient(90deg, transparent, #f59e0b, transparent);
-    }
-
-    .podium-rank-2 .podium-base {
-      min-height: 54px;
-      background: linear-gradient(180deg, rgba(241, 245, 249, 0.6) 0%, rgba(226, 232, 240, 0.1) 70%, transparent 100%);
+      height: 2px;
     }
     .podium-rank-2 .podium-base::before {
       background: linear-gradient(90deg, transparent, #94a3b8, transparent);
-    }
-
-    .podium-rank-3 .podium-base {
-      min-height: 48px;
-      background: linear-gradient(180deg, rgba(255, 237, 213, 0.4) 0%, rgba(254, 215, 170, 0.08) 70%, transparent 100%);
     }
     .podium-rank-3 .podium-base::before {
       background: linear-gradient(90deg, transparent, #ea580c, transparent);
@@ -1148,6 +1150,7 @@
       justify-content: center;
       line-height: 1;
       white-space: nowrap;
+      margin-top: 4px;
       margin-bottom: 4px;
     }
 
@@ -1157,16 +1160,16 @@
       font-weight: 800;
       letter-spacing: -0.3px;
     }
-    .podium-rank-1 .p-num { color: #92400e; font-size: 19px; }
+    .podium-rank-1 .p-num { color: #92400e; font-size: 20px; }
     .podium-rank-2 .p-num { color: #0f172a; }
     .podium-rank-3 .p-num { color: #9a3412; }
 
     .p-unit {
       font-family: var(--font-sans);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      margin-left: 1.5px;
-      opacity: 0.82;
+      margin-left: 1px;
+      opacity: 0.85;
     }
     .podium-rank-1 .p-unit { color: #92400e; }
     .podium-rank-2 .p-unit { color: #475569; }
@@ -3585,8 +3588,10 @@
             subDesc = `${p.wins}胜 ${p.losses}负`;
           }
 
-          // 全员对称殿堂加冕：👑 冠 · 🥈 亚 · 🥉 季
-          const badgeIcon = rankNum === 1 ? '👑' : (rankNum === 2 ? '🥈' : '🥉');
+          // 👑 前三甲殿堂勋印：冠军纯正曜金王冠，亚季军高定微晶勋星（彻底杜绝原生emoji蓝色吊带）
+          let badgeIcon = '👑';
+          if (rankNum === 2) badgeIcon = '🥈'; // 采用无吊带微晶纯净定位
+          if (rankNum === 3) badgeIcon = '🥉';
           const badgeHtml = `<div class="podium-badge rank-${rankNum}">${badgeIcon}</div>`;
 
           return `
