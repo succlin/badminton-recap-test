@@ -1432,6 +1432,20 @@
       border: 1.5px solid #d97706 !important;
       box-shadow: 0 0 5px rgba(217, 119, 6, 0.3);
     }
+	/* 🛡️ 绝对杜绝表头“黑大粗”：强制收敛为 11px / 500 典雅冷灰 */
+    .fame-nba-table th,
+    #fameTableHeader th {
+      font-family: var(--font-sans) !important;
+      font-size: 11px !important;
+      font-weight: 500 !important;
+      color: #64748b !important;
+      letter-spacing: 0.3px !important;
+      white-space: nowrap !important;
+      background: transparent !important;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.7) !important;
+      user-select: none !important;
+      line-height: 1.2 !important;
+    }
   </style>
 </head>
 <body>
@@ -3432,15 +3446,14 @@
           return b.diff - a.diff;
         });
 
-        // 严格锁定 white-space: nowrap，杜绝“排/名”折行
         thead.innerHTML = `
           <tr>
-            <th style="width: 10%; text-align: center; padding: 10px 1px; white-space: nowrap;">排名</th>
-            <th style="width: 26%; text-align: left; padding: 10px 2px; white-space: nowrap;">球友</th>
-            <th style="width: 13%; text-align: center; padding: 10px 1px; white-space: nowrap;">胜/负</th>
-            <th style="width: 13%; text-align: center; padding: 10px 1px; white-space: nowrap;">胜率</th>
-            <th style="width: 13%; text-align: center; padding: 10px 1px; white-space: nowrap;">净胜</th>
-            <th style="width: 25%; text-align: right; padding: 10px 2px 10px 1px; white-space: nowrap;">冠/亚/季</th>
+            <th style="width: 10%; text-align: center; padding: 10px 1px;">排名</th>
+            <th style="width: 26%; text-align: left; padding: 10px 2px;">球友</th>
+            <th style="width: 13%; text-align: center; padding: 10px 1px;">胜/负</th>
+            <th style="width: 13%; text-align: center; padding: 10px 1px;">胜率</th>
+            <th style="width: 13%; text-align: center; padding: 10px 1px;">净胜</th>
+            <th style="width: 25%; text-align: right; padding: 10px 2px 10px 1px;">冠/亚/季</th>
           </tr>
         `;
 
@@ -3488,12 +3501,12 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 10%; text-align: center; padding: 10px 1px; white-space: nowrap;">排名</th>
-            <th style="width: 28%; text-align: left; padding: 10px 2px; white-space: nowrap;">球友</th>
-            <th style="width: 15%; text-align: center; padding: 10px 1px; white-space: nowrap;">总场次</th>
-            <th style="width: 15%; text-align: center; padding: 10px 1px; white-space: nowrap;">胜率</th>
-            <th style="width: 16%; text-align: center; padding: 10px 1px; white-space: nowrap;">场均得分</th>
-            <th style="width: 16%; text-align: right; padding: 10px 2px 10px 1px; white-space: nowrap;">净胜分</th>
+            <th style="width: 10%; text-align: center; padding: 10px 1px;">排名</th>
+            <th style="width: 28%; text-align: left; padding: 10px 2px;">球友</th>
+            <th style="width: 15%; text-align: center; padding: 10px 1px;">总场次</th>
+            <th style="width: 15%; text-align: center; padding: 10px 1px;">胜率</th>
+            <th style="width: 16%; text-align: center; padding: 10px 1px;">场均得分</th>
+            <th style="width: 16%; text-align: right; padding: 10px 2px 10px 1px;">净胜分</th>
           </tr>
         `;
 
@@ -3531,11 +3544,11 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 10%; text-align: center; padding: 10px 1px; white-space: nowrap;">排名</th>
-            <th style="width: 30%; text-align: left; padding: 10px 2px; white-space: nowrap;">球友</th>
-            <th style="width: 18%; text-align: center; padding: 10px 1px; white-space: nowrap;">参赛期数</th>
-            <th style="width: 18%; text-align: center; padding: 10px 1px; white-space: nowrap;">胜/负</th>
-            <th style="width: 24%; text-align: right; padding: 10px 2px 10px 1px; white-space: nowrap;">累计胜场</th>
+            <th style="width: 10%; text-align: center; padding: 10px 1px;">排名</th>
+            <th style="width: 30%; text-align: left; padding: 10px 2px;">球友</th>
+            <th style="width: 18%; text-align: center; padding: 10px 1px;">参赛期数</th>
+            <th style="width: 18%; text-align: center; padding: 10px 1px;">胜/负</th>
+            <th style="width: 24%; text-align: right; padding: 10px 2px 10px 1px;">累计胜场</th>
           </tr>
         `;
 
@@ -3610,11 +3623,11 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 10%; text-align: center; padding: 10px 1px; white-space: nowrap;">排名</th>
-            <th style="width: 44%; text-align: left; padding: 10px 2px; white-space: nowrap;">搭档选手</th>
-            <th style="width: 15%; text-align: center; padding: 10px 1px; white-space: nowrap;">战绩</th>
-            <th style="width: 15%; text-align: center; padding: 10px 1px; white-space: nowrap;">胜率</th>
-            <th style="width: 16%; text-align: right; padding: 10px 2px 10px 1px; white-space: nowrap;">净胜分</th>
+            <th style="width: 10%; text-align: center; padding: 10px 1px;">排名</th>
+            <th style="width: 44%; text-align: left; padding: 10px 2px;">搭档选手</th>
+            <th style="width: 15%; text-align: center; padding: 10px 1px;">战绩</th>
+            <th style="width: 15%; text-align: center; padding: 10px 1px;">胜率</th>
+            <th style="width: 16%; text-align: right; padding: 10px 2px 10px 1px;">净胜分</th>
           </tr>
         `;
 
