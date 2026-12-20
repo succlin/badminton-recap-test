@@ -1396,6 +1396,42 @@
     .btn-fab-modal {
       padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer;
     }
+	/* 🛡️ 终极防御：全局物理锁死 25px 头像，杜绝任何巨型大图溢出 */
+    .fame-player-avatar {
+      width: 25px !important;
+      height: 25px !important;
+      max-width: 25px !important;
+      max-height: 25px !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      flex-shrink: 0 !important;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      user-select: none;
+      vertical-align: middle;
+    }
+
+    .avatar-halo-1 {
+      border: 1.5px solid #f59e0b !important;
+      box-shadow: 0 0 5px rgba(245, 158, 11, 0.35);
+    }
+    .avatar-halo-2 {
+      border: 1.5px solid #94a3b8 !important;
+      box-shadow: 0 0 5px rgba(148, 163, 184, 0.28);
+    }
+    .avatar-halo-3 {
+      border: 1.5px solid #d97706 !important;
+      box-shadow: 0 0 5px rgba(217, 119, 6, 0.3);
+    }
   </style>
 </head>
 <body>
@@ -3323,9 +3359,9 @@
     const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
     const safeName = String(name || '').trim();
 
-    // 首选加载 GitHub 仓库实际上传的 .jpg 文件
     return `
       <img class="fame-player-avatar ${haloCls}" 
+           style="width: 25px !important; height: 25px !important; max-width: 25px !important; max-height: 25px !important; border-radius: 50% !important; object-fit: cover !important; flex-shrink: 0 !important; display: inline-block !important; vertical-align: middle !important;"
            src="avatars/${encodeURIComponent(safeName)}.jpg" 
            alt="${escapeAttr(safeName)}" 
            data-stage="jpg"
