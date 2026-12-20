@@ -1021,31 +1021,26 @@
       margin-bottom: 8px;
     }
 
-    /* 前三甲专属拱形加冕徽标 (🥈 - 👑 - 🥉 绝对黄金居中对齐) */
+    /* 前三甲专属殿堂加冕徽标 (稳定金属微光 · 绝对黄金居中对齐) */
     .podium-badge {
       position: absolute;
-      top: -19px;
-      font-size: 17px;
+      top: -24px;
+      font-size: 18px;
       line-height: 1;
       user-select: none;
-      animation: crownBob 2.6s infinite ease-in-out;
+      pointer-events: none;
     }
 
     .podium-badge.rank-1 {
-      font-size: 20px;
-      top: -21px;
-      filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.65));
+      font-size: 22px;
+      top: -26px;
+      filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.6));
     }
     .podium-badge.rank-2 {
-      filter: drop-shadow(0 2px 5px rgba(148, 163, 184, 0.55));
+      filter: drop-shadow(0 2px 6px rgba(148, 163, 184, 0.5));
     }
     .podium-badge.rank-3 {
-      filter: drop-shadow(0 2px 5px rgba(217, 119, 6, 0.5));
-    }
-
-    @keyframes crownBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
+      filter: drop-shadow(0 2px 6px rgba(217, 119, 6, 0.45));
     }
 
     .podium-avatar {
@@ -1053,7 +1048,7 @@
       object-fit: cover;
       display: block;
       background: #f1f5f9;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
       transition: all 0.2s ease;
     }
 
@@ -1062,19 +1057,19 @@
       width: 48px;
       height: 48px;
       border: 2.5px solid #f59e0b;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.42), 0 4px 10px rgba(0,0,0,0.08);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.4), 0 3px 8px rgba(0,0,0,0.06);
     }
     .podium-rank-2 .podium-avatar {
       width: 40px;
       height: 40px;
       border: 2px solid #94a3b8;
-      box-shadow: 0 0 8px rgba(148, 163, 184, 0.32);
+      box-shadow: 0 0 8px rgba(148, 163, 184, 0.3);
     }
     .podium-rank-3 .podium-avatar {
       width: 40px;
       height: 40px;
       border: 2px solid #d97706;
-      box-shadow: 0 0 8px rgba(217, 119, 6, 0.32);
+      box-shadow: 0 0 8px rgba(217, 119, 6, 0.3);
     }
 
     .podium-name {
@@ -1094,82 +1089,99 @@
       color: #78350f;
     }
 
-    /* =================== 🏛️ 顶级无界微晶荣誉柱 (规整双行排印) =================== */
+    /* =================== 🏛️ 顶级无界微晶荣誉柱 (彻底根治吞字 · 弹性撑开) =================== */
     .podium-base {
       width: 100%;
       border-radius: 8px 8px 0 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 8px 2px 8px;
+      justify-content: flex-start;
+      padding: 10px 4px 12px; /* 底部充裕留白，100% 杜绝吞字被切 */
       position: relative;
       background: transparent;
       border: none;
       box-shadow: none;
-      gap: 3px;
+      box-sizing: border-box;
     }
 
-    /* 顶部极细金属光影线托底 */
+    /* 顶部精雕极细金属流光线托底 */
     .podium-base::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 15%;
-      right: 15%;
+      left: 12%;
+      right: 12%;
       height: 1.5px;
       border-radius: 99px;
     }
 
-    /* 冠军台阶：极轻微金黄通透微光柱 */
+    /* 阶梯高度自适应与轻量透光 */
     .podium-rank-1 .podium-base {
-      height: 58px;
-      background: linear-gradient(180deg, rgba(254, 243, 199, 0.55) 0%, rgba(253, 230, 138, 0.15) 60%, transparent 100%);
+      min-height: 62px;
+      background: linear-gradient(180deg, rgba(254, 243, 199, 0.45) 0%, rgba(253, 230, 138, 0.08) 70%, transparent 100%);
     }
     .podium-rank-1 .podium-base::before {
       background: linear-gradient(90deg, transparent, #f59e0b, transparent);
     }
 
-    /* 亚军台阶：轻微月银通透微光柱 */
     .podium-rank-2 .podium-base {
-      height: 50px;
-      background: linear-gradient(180deg, rgba(241, 245, 249, 0.75) 0%, rgba(226, 232, 240, 0.2) 60%, transparent 100%);
+      min-height: 54px;
+      background: linear-gradient(180deg, rgba(241, 245, 249, 0.6) 0%, rgba(226, 232, 240, 0.1) 70%, transparent 100%);
     }
     .podium-rank-2 .podium-base::before {
       background: linear-gradient(90deg, transparent, #94a3b8, transparent);
     }
 
-    /* 季军台阶：轻微琥珀铜辉微光柱 */
     .podium-rank-3 .podium-base {
-      height: 46px;
-      background: linear-gradient(180deg, rgba(255, 237, 213, 0.5) 0%, rgba(254, 215, 170, 0.15) 60%, transparent 100%);
+      min-height: 48px;
+      background: linear-gradient(180deg, rgba(255, 237, 213, 0.4) 0%, rgba(254, 215, 170, 0.08) 70%, transparent 100%);
     }
     .podium-rank-3 .podium-base::before {
       background: linear-gradient(90deg, transparent, #ea580c, transparent);
     }
 
-    /* 核心成就大字 (第一行：纯粹、无边框、无杂乱图标，规整挺拔) */
+    /* 瑞士工匠级大数字 + 紧凑小单位微排印容器 */
     .podium-main-val {
-      font-family: var(--font-mono-sport);
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.1;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      line-height: 1;
       white-space: nowrap;
-      letter-spacing: -0.2px;
+      margin-bottom: 4px;
     }
-    .podium-rank-1 .podium-main-val { color: #92400e; font-size: 16px; }
-    .podium-rank-2 .podium-main-val { color: #1e293b; }
-    .podium-rank-3 .podium-main-val { color: #9a3412; }
 
-    /* 次级竞技指标 (第二行：优雅冷灰，等宽对齐) */
+    .p-num {
+      font-family: var(--font-mono-sport);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .podium-rank-1 .p-num { color: #92400e; font-size: 19px; }
+    .podium-rank-2 .p-num { color: #0f172a; }
+    .podium-rank-3 .p-num { color: #9a3412; }
+
+    .p-unit {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 1.5px;
+      opacity: 0.82;
+    }
+    .podium-rank-1 .p-unit { color: #92400e; }
+    .podium-rank-2 .p-unit { color: #475569; }
+    .podium-rank-3 .p-unit { color: #9a3412; }
+
+    /* 第二行次级战力：规范等宽对齐，克制冷灰 */
     .podium-sub-desc {
       font-family: var(--font-mono-sport);
       font-size: 10.5px;
-      font-weight: 600;
+      font-weight: 500;
       color: #64748b;
       white-space: nowrap;
-      line-height: 1;
+      line-height: 1.1;
       letter-spacing: 0.2px;
+      display: block;
     }
 
     /* 彻底剥除 table-scroll 的白色大底板、描边与阴影 */
@@ -3554,20 +3566,26 @@
           const winRate = total > 0 ? ((p.wins / total) * 100).toFixed(1) + '%' : '0.0%';
           const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
 
-          // 双行极致规整架构：主成就大字 + 次级等宽战力
-          let mainVal = '', subDesc = '';
+          // 瑞士工匠级：大数字 (p-num) + 紧凑附属小单位 (p-unit) 严格无缝拼装
+          let mainHtml = '', subDesc = '';
           if (currentFameView === 'medal') {
-            mainVal = p.gold > 0 ? `${p.gold} 冠` : (p.silver > 0 ? `${p.silver} 亚` : `${p.bronze} 季`);
+            if (p.gold > 0) {
+              mainHtml = `<span class="p-num">${p.gold}</span><span class="p-unit">冠</span>`;
+            } else if (p.silver > 0) {
+              mainHtml = `<span class="p-num">${p.silver}</span><span class="p-unit">亚</span>`;
+            } else {
+              mainHtml = `<span class="p-num">${p.bronze}</span><span class="p-unit">季</span>`;
+            }
             subDesc = `胜率 ${winRate}`;
           } else if (currentFameView === 'efficiency') {
-            mainVal = winRate;
+            mainHtml = `<span class="p-num">${winRate}</span>`;
             subDesc = `净胜 ${diffStr}`;
           } else {
-            mainVal = `${p.seasonsPlayed} 期`;
+            mainHtml = `<span class="p-num">${p.seasonsPlayed}</span><span class="p-unit">期</span>`;
             subDesc = `${p.wins}胜 ${p.losses}负`;
           }
 
-          // 全员拱形对称加冕：👑 冠 · 🥈 亚 · 🥉 季
+          // 全员对称殿堂加冕：👑 冠 · 🥈 亚 · 🥉 季
           const badgeIcon = rankNum === 1 ? '👑' : (rankNum === 2 ? '🥈' : '🥉');
           const badgeHtml = `<div class="podium-badge rank-${rankNum}">${badgeIcon}</div>`;
 
@@ -3583,7 +3601,7 @@
                 <span class="podium-name">${escapeHtml(p.name)}</span>
               </div>
               <div class="podium-base">
-                <span class="podium-main-val">${mainVal}</span>
+                <span class="podium-main-val">${mainHtml}</span>
                 <span class="podium-sub-desc">${subDesc}</span>
               </div>
             </div>
