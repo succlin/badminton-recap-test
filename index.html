@@ -3346,9 +3346,8 @@
     try {
       const thead = document.getElementById('fameTableHeader');
       const tbody = document.getElementById('fameNbaTableBody');
-      if (!tbody || !thead) return;
-
       const podiumWrap = document.getElementById('famePodiumWrap');
+      if (!tbody || !thead) return;
 
       if (!availableSeasons || availableSeasons.length === 0) {
         if (podiumWrap) podiumWrap.style.display = 'none';
@@ -3406,7 +3405,6 @@
           return b.diff - a.diff;
         });
 
-        // 重新精密精算黄金比例：排名8% + 球友25% + 胜负13% + 胜率14% + 净胜13% + 冠亚季27% = 100%
         thead.innerHTML = `
           <tr>
             <th style="width: 8%; text-align: center; padding: 10px 1px;">排名</th>
@@ -3532,7 +3530,6 @@
           `;
         }).join('');
       }
-    }
 
       // 👑 动态构建并注入前三甲 3D 微晶领奖台神殿 (2-1-3 经典结构)
       if (podiumWrap && sortedList.length >= 3) {
