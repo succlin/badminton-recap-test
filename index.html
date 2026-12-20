@@ -1249,196 +1249,15 @@
       z-index: 2;
     }
 
-    /* 组合微晶标签 (防穿透、绝对内敛) */
-    .duo-tag {
+    /* 竞技等宽数据列与清爽双人名称规范 */
+    .duo-player-names {
       font-family: var(--font-sans);
-      font-size: 8.5px;
-      font-weight: 700;
-      padding: 0.5px 3.5px;
-      border-radius: 3px;
-      line-height: 1.1;
-      white-space: nowrap;
-      display: inline-block;
-      vertical-align: middle;
-      margin-left: 3px;
-    }
-    .duo-tag-gold {
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fde68a;
-    }
-    .duo-tag-hot {
-      background: #ffedd5;
-      color: #c2410c;
-      border: 1px solid #fed7aa;
-    }
-
-    /* 彻底剥除 table-scroll 的白色大底板、描边与阴影 */
-    .fame-nba-table-scroll {
-      width: 100%;
-      overflow-x: hidden;
-      background: transparent !important;
-      border-radius: 0 !important;
-      border: none !important;
-      box-shadow: none !important;
-    }
-
-    .fame-nba-table {
-      width: 100%;
-      border-collapse: collapse;
-      white-space: nowrap;
-      background: transparent !important;
-    }
-
-    /* 表头：极简通透底色 */
-    .fame-nba-table th {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      color: #64748b;
-      background: transparent !important;
-      border-bottom: 1px solid #cbd5e1;
-      user-select: none;
-    }
-
-    /* 行底分割：彻底告别卡片，纯净呼吸微线 */
-    .fame-nba-table td {
-      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
-      color: #1e293b;
-      vertical-align: middle;
-      background: transparent !important;
-      transition: background-color 0.15s ease;
-    }
-
-    .fame-nba-table tr:active td {
-      background: rgba(241, 245, 249, 0.6) !important;
-    }
-
-    .fame-nba-table tr:last-child td {
-      border-bottom: none;
-    }
-    /* 排名微阶梯 (转播等宽字族) */
-    .fame-rank-num {
-      font-family: var(--font-mono-sport);
-      font-size: 13.5px;
-      font-weight: 700;
-      text-align: center;
-      display: inline-block;
-      font-variant-numeric: tabular-nums;
-    }
-    .fame-rank-num.r1 { color: #d97706 !important; font-weight: 900; }
-    .fame-rank-num.r2 { color: #475569 !important; font-weight: 800; }
-    .fame-rank-num.r3 { color: #b45309 !important; font-weight: 800; }
-    .fame-rank-mid { color: #94a3b8; font-weight: 600; }
-
-    /* 球友头像与姓名组合槽 */
-    .fame-player-cell {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-      max-width: 100%;
-      vertical-align: middle;
-    }
-
-    .fame-player-avatar {
-      width: 25px;
-      height: 25px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid #e2e8f0;
-      background: #f1f5f9;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1;
-      user-select: none;
-    }
-
-    /* 前三甲专属光环微边框 */
-    .avatar-halo-1 {
-      border: 1.5px solid #f59e0b !important;
-      box-shadow: 0 0 5px rgba(245, 158, 11, 0.35);
-    }
-    .avatar-halo-2 {
-      border: 1.5px solid #94a3b8 !important;
-      box-shadow: 0 0 5px rgba(148, 163, 184, 0.28);
-    }
-    .avatar-halo-3 {
-      border: 1.5px solid #d97706 !important;
-      box-shadow: 0 0 5px rgba(217, 119, 6, 0.3);
-    }
-
-    /* 姓名：全名完整舒展，字重定格 600 */
-    .fame-player-name {
-      font-family: var(--font-sans);
-      font-weight: 600;
-      color: #1e293b;
       font-size: 12.5px;
+      font-weight: 600;
+      color: #1e293b;
       letter-spacing: -0.15px;
       white-space: nowrap;
-      display: inline-block;
       vertical-align: middle;
-    }
-
-    /* 🤝 默契榜：双头像交叉重叠羁绊微晶容器 */
-    .duo-avatars-wrap {
-      display: inline-flex;
-      align-items: center;
-      position: relative;
-      flex-shrink: 0;
-      margin-right: 4px;
-    }
-
-    .duo-av-item {
-      width: 25px;
-      height: 25px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #ffffff;
-      background: #f1f5f9;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .duo-av-item:nth-child(2) {
-      margin-left: -9px; /* 黄金微晶叠覆 */
-      z-index: 1;
-    }
-
-    /* 组合微晶标签 (如 👑黄金搭档 / 🔥攻防双核) */
-    .duo-tag {
-      font-family: var(--font-sans);
-      font-size: 9px;
-      font-weight: 700;
-      padding: 1px 4.5px;
-      border-radius: 3px;
-      line-height: 1.2;
-      white-space: nowrap;
-      display: inline-block;
-      vertical-align: middle;
-      margin-left: 4px;
-    }
-    .duo-tag-gold {
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fde68a;
-    }
-    .duo-tag-hot {
-      background: #ffedd5;
-      color: #c2410c;
-      border: 1px solid #fed7aa;
     }
 
     /* 竞技等宽数据列 (核心等宽，严禁跳动) */
@@ -3753,49 +3572,40 @@
           return b.diff - a.diff;
         });
 
-        // 黄金比例锁死：排名8% + 搭档48% + 战绩14% + 胜率15% + 净胜15% = 100%
+        // 规范表头：绝对去黑话，统一为“净胜分”
         thead.innerHTML = `
           <tr>
             <th style="width: 8%; text-align: center; padding: 10px 1px;">排名</th>
-            <th style="width: 48%; text-align: left; padding: 10px 2px;">默契搭档</th>
-            <th style="width: 14%; text-align: center; padding: 10px 1px;">战绩</th>
+            <th style="width: 46%; text-align: left; padding: 10px 2px;">搭档选手</th>
+            <th style="width: 15%; text-align: center; padding: 10px 1px;">战绩</th>
             <th style="width: 15%; text-align: center; padding: 10px 1px;">胜率</th>
-            <th style="width: 15%; text-align: right; padding: 10px 2px 10px 1px;">合体净胜</th>
+            <th style="width: 16%; text-align: right; padding: 10px 2px 10px 1px;">净胜分</th>
           </tr>
         `;
 
         if (sortedList.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:32px 0; color:#94a3b8;">暂无符合出场场次要求的双人搭档数据</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:32px 0; color:#94a3b8;">暂无符合场次要求的搭档数据</td></tr>';
         } else {
           tbody.innerHTML = sortedList.map((d, idx) => {
             const winRate = d.played > 0 ? ((d.wins / d.played) * 100).toFixed(1) + '%' : '0.0%';
             const diffStr = d.diff > 0 ? `+${d.diff}` : `${d.diff}`;
             const rankText = String(idx + 1).padStart(2, '0');
 
-            let tagHtml = '';
-            const rateNum = d.played > 0 ? (d.wins / d.played) : 0;
-            if (rateNum >= 0.75 && d.played >= 4) {
-              tagHtml = '<span class="duo-tag duo-tag-gold">👑黄金</span>';
-            } else if (d.diff >= 20) {
-              tagHtml = '<span class="duo-tag duo-tag-hot">🔥双核</span>';
-            }
-
             return `
               <tr>
                 <td style="text-align:center; padding:10px 1px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
-                <td style="text-align:left; padding:10px 2px; overflow:hidden;">
-                  <div class="fame-player-cell" style="max-width:100%; display:inline-flex; align-items:center;">
+                <td style="text-align:left; padding:10px 2px;">
+                  <div class="fame-player-cell" style="display:inline-flex; align-items:center;">
                     <div class="duo-avatars-wrap">
-                      <img class="duo-av-item av-left" src="avatars/${encodeURIComponent(d.p1)}.jpg" alt="${escapeAttr(d.p1)}" data-stage="jpg" onerror="handleAvatarError(this, '${escapeAttr(d.p1)}', -1)">
-                      <img class="duo-av-item av-right" src="avatars/${encodeURIComponent(d.p2)}.jpg" alt="${escapeAttr(d.p2)}" data-stage="jpg" onerror="handleAvatarError(this, '${escapeAttr(d.p2)}', -1)">
+                      <img class="duo-av-item" src="avatars/${encodeURIComponent(d.p1)}.jpg" alt="${escapeAttr(d.p1)}" data-stage="jpg" onerror="handleAvatarError(this, '${escapeAttr(d.p1)}', -1)">
+                      <img class="duo-av-item" src="avatars/${encodeURIComponent(d.p2)}.jpg" alt="${escapeAttr(d.p2)}" data-stage="jpg" onerror="handleAvatarError(this, '${escapeAttr(d.p2)}', -1)">
                     </div>
-                    <span class="fame-player-name" style="font-size:12px; max-width:85px; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(d.p1)}·${escapeHtml(d.p2)}</span>
-                    ${tagHtml}
+                    <span class="duo-player-names">${escapeHtml(d.p1)} · ${escapeHtml(d.p2)}</span>
                   </div>
                 </td>
-                <td style="text-align:center; padding:10px 1px;"><span class="fame-mono-stat" style="color:#64748b; font-size:11.5px;">${d.wins}/${d.losses}</span></td>
-                <td style="text-align:center; padding:10px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800; font-size:12px;">${winRate}</span></td>
-                <td style="text-align:right; padding:10px 2px 10px 1px;"><span class="fame-mono-stat" style="color:${d.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:800; font-size:12px;">${diffStr}</span></td>
+                <td style="text-align:center; padding:10px 1px;"><span class="fame-mono-stat" style="color:#64748b; font-size:12px;">${d.wins}/${d.losses}</span></td>
+                <td style="text-align:center; padding:10px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800; font-size:12.5px;">${winRate}</span></td>
+                <td style="text-align:right; padding:10px 2px 10px 1px;"><span class="fame-mono-stat" style="color:${d.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:800; font-size:12.5px;">${diffStr}</span></td>
               </tr>
             `;
           }).join('');
