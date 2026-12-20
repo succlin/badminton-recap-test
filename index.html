@@ -1210,16 +1210,14 @@
     .podium-rank-1 .podium-sub-desc { color: #92400e; }
     .podium-rank-2 .podium-sub-desc { color: #475569; }
     .podium-rank-3 .podium-sub-desc { color: #9a3412; }
-	/* 🤝 默契榜：双头像交叉重叠微晶容器 (物理尺寸锁死，绝不撑爆) */
+	/* 🤝 默契榜：双头像交叉重叠微晶容器 (Flex 负边距 · 黄金咬合绝不盖死) */
     .duo-avatars-wrap {
       display: inline-flex;
       align-items: center;
-      position: relative;
       flex-shrink: 0;
-      width: 38px;
-      height: 22px;
-      margin-right: 5px;
+      margin-right: 6px;
       vertical-align: middle;
+      user-select: none;
     }
 
     .duo-av-item {
@@ -1229,7 +1227,7 @@
       object-fit: cover;
       border: 1.5px solid #ffffff;
       background: #f1f5f9;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1237,12 +1235,19 @@
       font-size: 9.5px;
       font-weight: 800;
       color: #fff;
-      position: absolute;
-      top: 0;
+      flex-shrink: 0;
+      position: relative;
     }
 
-    .duo-av-item.av-left { left: 0; z-index: 1; }
-    .duo-av-item.av-right { left: 14px; z-index: 2; }
+    .duo-av-item:first-child {
+      z-index: 1;
+    }
+
+    /* 第二个头像：黄金咬合 8px，上浮高光 */
+    .duo-av-item:last-child {
+      margin-left: -8px;
+      z-index: 2;
+    }
 
     /* 组合微晶标签 (防穿透、绝对内敛) */
     .duo-tag {
