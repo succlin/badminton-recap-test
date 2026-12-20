@@ -583,32 +583,39 @@
       flex-direction: row-reverse;
     }
 
-    /* 24px 微晶精巧头像 */
+    /* 34px 职业体育转播级大头像 (面积提升近2倍，五官细节分明) */
     .fixture-slot-avatar {
-      width: 24px;
-      height: 24px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
-      border: 1px solid #e2e8f0;
+      border: 1.5px solid #ffffff;
       background: #f1f5f9;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-sans);
-      font-size: 10.5px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #ffffff;
       line-height: 1;
       user-select: none;
+      transition: all 0.2s ease;
     }
 
-    /* 名字严格统一定格 12.5px，精修字重与字间距 */
+    /* 胜方阵营专属胜利者翡翠极光光环 */
+    .team-state-win .fixture-slot-avatar {
+      border: 1.5px solid #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.32), 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* 名字严格统一定格 13.5px，黄金匹配 34px 大头像 */
     .fixture-slot-name {
       font-family: var(--font-sans);
-      font-size: 12.5px !important;
-      line-height: 1.1;
+      font-size: 13.5px !important;
+      line-height: 1.2;
       white-space: nowrap;
       letter-spacing: -0.15px;
     }
@@ -617,7 +624,7 @@
       color: #475569;
       font-weight: 500;
     }
-    /* 胜方：深绿翡翠 700，字重适中不傻粗 */
+    /* 胜方：深绿翡翠 700，视觉锚点明确 */
     .team-state-win .fixture-slot-name {
       color: #047857;
       font-weight: 700;
@@ -1899,16 +1906,16 @@
     applyFilterHighlight();
   }
 
-  /* 辅助：生成卡片内选手专属槽 (24px 头像 + 统一定格 12.5px 姓名) */
+  /* 辅助：生成卡片内选手专属槽 (34px 转播级大头像 + 13.5px 姓名黄金匹配) */
   function renderMatchPlayerSlotHtml(playerName, isWin, isSelected) {
     const safeName = String(playerName || '').trim();
-    const highlightAvatarStyle = isSelected ? 'border: 1.5px solid #059669; box-shadow: 0 0 5px rgba(5, 150, 105, 0.35);' : '';
+    const filterBorder = isSelected ? 'border: 2px solid #059669 !important; box-shadow: 0 0 8px rgba(5, 150, 105, 0.5) !important;' : '';
     const highlightNameStyle = isSelected ? 'color:#047857 !important; font-weight:800 !important;' : '';
 
     return `
       <div class="fixture-player-slot">
         <img class="fixture-slot-avatar" 
-             style="${highlightAvatarStyle}"
+             style="${filterBorder}"
              src="avatars/${encodeURIComponent(safeName)}.jpg" 
              alt="${escapeAttr(safeName)}" 
              data-stage="jpg"
