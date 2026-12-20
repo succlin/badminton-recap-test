@@ -351,14 +351,14 @@
       display: block;
     }
 
-    /* =================== 赛程复盘与终局对决比分 =================== */
+    /* =================== 赛程复盘与终局对决比分 (彻底切除外层大白框，全透通铺) =================== */
     .section-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 14px 16px;
-      border: 1px solid #e2e8f0;
+      background: transparent;
+      border-radius: 0;
+      padding: 4px 2px 14px;
+      border: none;
       margin-bottom: 14px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: none;
     }
 
     .section-title {
@@ -369,8 +369,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #f1f5f9;
+      padding: 0 4px 6px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.6);
     }
 
     /* 💡 选手筛选微滑轨 (L6 级紧凑元标签) */
@@ -380,8 +380,8 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       gap: 6px;
-      padding: 2px 2px 6px 2px;
-      margin-bottom: 10px;
+      padding: 2px 4px 10px 4px;
+      margin-bottom: 4px;
       scrollbar-width: none;
     }
     .filter-chips::-webkit-scrollbar {
@@ -394,7 +394,7 @@
       border-radius: 6px;
       font-size: 11.5px;
       font-weight: 600;
-      background: transparent;
+      background: #ffffff;
       color: #475569;
       border: 1px solid #e2e8f0;
       cursor: pointer;
@@ -402,6 +402,7 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
     .player-chip.active {
@@ -412,14 +413,14 @@
       box-shadow: 0 2px 6px rgba(6, 95, 70, 0.18);
     }
 
-    /* 🎯 选手专属赛程舱 (L2 级统领) */
+    /* 🎯 选手专属赛程舱 (极简沉浸) */
     .spotlight-box {
       background: #ffffff;
-      border: 1.5px solid #10b981;
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 12px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.1);
+      border: 1px solid #bbf7d0;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
       animation: tabFadeIn 0.2s ease-out;
     }
 
@@ -479,22 +480,22 @@
       color: #64748b;
     }
 
-    /* =================== ⚽ 顶级体育转播微晶对决流 (去卡片化 · 极细线呼吸分割) =================== */
-    #scheduleCardsContainer, #spotlightScheduleContainer {
+    /* =================== ⚽ 顶级体育转播极简对决流 (去卡片化 · 极细呼吸分割) =================== */
+    #scheduleCardsContainer {
       display: flex;
       flex-direction: column;
       background: #ffffff;
       border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
       overflow: hidden;
     }
 
-    /* 单组对决行：告别厚重大方框，以 1px 极细中性微灰线沉雅分割 */
+    /* 单组对决行：告别厚重大框，极细中性微灰线呼吸分割 */
     .match-fixture-row {
-      padding: 10px 12px 11px;
+      padding: 12px 14px 13px;
       position: relative;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+      border-bottom: 1px solid rgba(241, 245, 249, 0.95);
       background: #ffffff;
       transition: background-color 0.15s ease;
     }
@@ -517,8 +518,8 @@
     .fixture-round-badge {
       font-size: 11.5px;
       font-weight: 600;
-      color: #94a3b8;
-      letter-spacing: 0.2px;
+      color: #64748b;
+      letter-spacing: 0.4px;
       line-height: 1;
     }
 
@@ -532,36 +533,39 @@
     .court-pill-1 { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
     .court-pill-2 { background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; }
 
-    /* 核心三分对峙舞台 */
+    /* 核心三分对峙舞台 (绝对黄金垂直居中) */
     .fixture-stage-body {
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: relative;
+      min-height: 56px; /* 锁定黄金高度，彻底平衡无险胜时的中央重心 */
     }
 
-    /* 左右阵营 (各占约 37%) */
+    /* 左右阵营 (各占约 36%，留足边距) */
     .fixture-team-col {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       min-width: 0;
     }
     .fixture-team-col.col-left {
       align-items: flex-start;
+      padding-left: 2px;
       padding-right: 4px;
     }
     .fixture-team-col.col-right {
       align-items: flex-end;
       padding-left: 4px;
+      padding-right: 2px;
     }
 
     /* 选手槽：头像与姓名精致组合 (右队镜像) */
     .fixture-player-slot {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       max-width: 100%;
     }
     .fixture-team-col.col-right .fixture-player-slot {
@@ -577,11 +581,11 @@
       flex-shrink: 0;
       border: 1px solid #e2e8f0;
       background: #f1f5f9;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #ffffff;
       line-height: 1;
@@ -606,10 +610,10 @@
       font-weight: 700;
     }
 
-    /* 正中央仪表盘槽位 */
+    /* 正中央仪表盘槽位 (垂直绝对居中) */
     .fixture-center-dashboard {
       flex-shrink: 0;
-      width: 108px;
+      width: 110px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -621,17 +625,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       line-height: 1;
     }
 
-    /* 精致等宽大比分：字号收敛至 20px */
+    /* 精致等宽大比分：字号定格 20px，DIN/monospace 字族防抖 */
     .fixture-score-num {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DIN Alternate", monospace;
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 600;
       color: #64748b;
-      min-width: 28px;
+      width: 32px;
       text-align: center;
     }
     .fixture-score-num.win {
@@ -639,9 +643,9 @@
       font-weight: 900 !important;
     }
 
-    /* 精雕两端圆角冷灰连接轴 (彻底告别生硬横杠) */
+    /* 精雕两端圆角冷灰连接轴 (彻底告别生硬横杠，加长至 10px) */
     .fixture-score-divider {
-      width: 8px;
+      width: 10px;
       height: 1.5px;
       border-radius: 99px;
       background: #cbd5e1;
@@ -654,7 +658,7 @@
       font-style: italic;
       font-weight: 800;
       color: #cbd5e1;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
     }
 
     /* 微晶让分标签 */
@@ -667,26 +671,19 @@
       border: 1px solid #fde68a;
       padding: 0.5px 5px;
       border-radius: 3px;
-      margin-top: 4px;
+      margin-top: 5px;
       white-space: nowrap;
     }
 
-    /* 9.5px 极小微晶“🔥 险胜”胶囊 (紧贴比分下方) */
-    .fixture-clutch-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 1px;
-      font-size: 9.5px;
-      font-weight: 800;
+    /* 纯文本无框极简“🔥 险胜 / 鏖战” (彻底去除底色与边框，轻盈悬浮) */
+    .fixture-clutch-text {
+      font-size: 10.5px;
+      font-weight: 700;
       color: #ea580c;
-      background: #fff7ed;
-      border: 1px solid #fed7aa;
-      padding: 0.5px 5px;
-      border-radius: 4px;
-      margin-top: 4px;
-      line-height: 1.2;
-      box-shadow: 0 1px 2px rgba(234, 88, 12, 0.08);
+      margin-top: 5px;
+      line-height: 1;
       white-space: nowrap;
+      letter-spacing: 0.2px;
     }
 
     /* 选手筛选高亮机制 */
@@ -1889,7 +1886,7 @@
     `;
   }
 
-  /* 辅助：生成极简专业对阵流水行 (彻底切除方框与皇冠，微连接轴) */
+  /* 辅助：生成极简专业对阵流水行 (无胶囊纯文本险胜 · 10px 精工微连接轴) */
   function buildProMatchCardHtml(match, cNum, roundNum, isSingle, selectedArr = []) {
     if (!match) return '';
     const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
@@ -1945,11 +1942,11 @@
         : `<span class="fixture-handicap-tag">右让${diff}分${capNotice}</span>`;
     }
 
-    // 2. 9.5px 极小微晶“🔥 险胜 / 鏖战”
+    // 2. 纯文本无框极简“🔥 险胜 / 鏖战” (彻底去除胶囊框与背景)
     const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
-    const clutchTag = isClutch ? `<div class="fixture-clutch-pill">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 鏖战'}</div>` : '';
+    const clutchTag = isClutch ? `<div class="fixture-clutch-text">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</div>` : '';
 
-    // 3. 中央仪表盘 (大数 + 8px 微圆角实体短横轴)
+    // 3. 中央仪表盘 (等宽数字 + 10px 精雕冷灰连接轴)
     const centerBoardHtml = hasScore ? `
       <div class="fixture-score-line">
         <span class="fixture-score-num ${t1Win ? 'win' : ''}">${n1}</span>
@@ -1974,7 +1971,7 @@
           ${isSingle ? '' : `<span class="fixture-court-pill court-pill-${cNum}">${cNum}号场</span>`}
         </div>
 
-        <!-- 对决三轴舞台 (无皇冠干扰，纯净沉浸) -->
+        <!-- 对决三轴舞台 (十字黄金对齐，纯净沉浸) -->
         <div class="fixture-stage-body">
           <div class="fixture-team-col col-left ${t1Win ? 'team-state-win' : 'team-state-normal'}">
             ${leftSlots}
@@ -2037,7 +2034,7 @@
     document.body.classList.add('has-filter');
     const selectedArr = Array.from(activeFilterPlayers);
 
-    // 1. 全场流水高亮
+    // 1. 全场流水高亮联动
     allMatches.forEach(row => {
       const pStr = row.getAttribute('data-match-players') || '';
       const matchPlayersArr = pStr.split('||');
@@ -2046,7 +2043,7 @@
       else row.classList.remove('is-highlighted');
     });
 
-    // 2. 顶置专属出战舱 (同步采用极细微线流)
+    // 2. 顶置专属出战舱
     if (!spotlightContainer) return;
 
     const schedule = currentSeasonData?.schedule || [];
@@ -2111,7 +2108,7 @@
           <span class="spotlight-count">共 ${matchedList.length} 场</span>
         </div>
         ${ribbonHtml}
-        <div style="border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; background:#fff;">
+        <div style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(226, 232, 240, 0.8); background:#fff;">
           ${spotlightCardsHtml}
         </div>
       </div>
