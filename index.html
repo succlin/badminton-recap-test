@@ -4144,6 +4144,7 @@
     const winRate = totalMatches > 0 ? ((wins / totalMatches) * 100).toFixed(1) + '%' : '0.0%';
     const recent5 = recentMatches.slice(-5).reverse();
 
+    // 严谨体育走势文案 (彻底去黑话)
     let streakCount = 0;
     let isWinStreak = recent5[0]?.win ?? false;
     for (const m of recent5) {
@@ -4153,13 +4154,14 @@
         break;
       }
     }
-    let streakText = '状态平稳';
+    let streakText = '近期战绩平稳';
     if (isWinStreak) {
-      streakText = streakCount >= 2 ? `🔥 ${streakCount}连胜` : (streakCount === 1 ? `⚡ 重回胜轨` : `状态平稳`);
+      streakText = streakCount >= 2 ? `🔥 ${streakCount}连胜` : (streakCount === 1 ? `⚡ 重回胜轨` : `战况平稳`);
     } else {
-      streakText = streakCount >= 2 ? `蓄力中 (${streakCount}连败)` : `蓄力中`;
+      streakText = streakCount >= 2 ? `${streakCount}连负` : `战绩平稳`;
     }
 
+    // 智能球风特质评定 (去黑话，大方得体)
     const avgPts = totalMatches > 0 ? (totalPoints / totalMatches) : 0;
     const winRateNum = totalMatches > 0 ? (wins / totalMatches) : 0;
     let trait = { title: '🏸 赛场劲旅', desc: '攻防兼备 · 稳中求进' };
@@ -4203,10 +4205,9 @@
 
     if (rivalList.length > 0) {
       const topR = rivalList[0];
-      const isNemesis = topR.losses > topR.wins;
       topRival = {
         name: topR.name,
-        title: isNemesis ? '生涯苦主' : '常战宿敌',
+        title: topR.losses > topR.wins ? '主要交手对手' : '交手最多对手',
         played: topR.played,
         wins: topR.wins,
         losses: topR.losses,
@@ -4221,7 +4222,7 @@
   }
 
   /* ==========================================================================
-     📸 社交裂变峰值：个人专属微晶球星卡 1080P Canvas 渲染引擎
+     📸 社交裂变：个人专属微晶战报卡 1080P 超清 Canvas 渲染引擎 (3:4 黄金画幅 · 零死寂空白)
      ========================================================================== */
   async function generatePlayerCardPoster() {
     const pName = currentBioPlayerName;
@@ -4231,8 +4232,9 @@
     if (!bio) return;
 
     try {
+      // 标准 3:4 朋友圈黄金高清比例 (1080 × 1440)，彻底消除 1560 下的大片空白
       const width = 1080;
-      const height = 1560;
+      const height = 1440;
       const canvas = document.createElement('canvas');
       canvas.width = width;
       canvas.height = height;
@@ -4240,158 +4242,185 @@
       const fontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
 
       // 1. 全局翡翠深空背景渐变
-      const bgGrad = ctx.createRadialGradient(width / 2, height * 0.15, 60, width / 2, height * 0.5, width * 0.95);
+      const bgGrad = ctx.createRadialGradient(width / 2, height * 0.2, 50, width / 2, height * 0.5, width * 0.85);
       bgGrad.addColorStop(0, '#065f46');
       bgGrad.addColorStop(0.55, '#042f2e');
-      bgGrad.addColorStop(1, '#011c15');
+      bgGrad.addColorStop(1, '#021812');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
       // 内环高定微晶流光边框
       ctx.save();
-      ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
-      ctx.lineWidth = 2.5;
-      if (typeof ctx.roundRect === 'function') ctx.roundRect(32, 32, width - 64, height - 64, 28);
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.4)';
+      ctx.lineWidth = 2;
+      if (typeof ctx.roundRect === 'function') ctx.roundRect(32, 32, width - 64, height - 64, 24);
       else ctx.rect(32, 32, width - 64, height - 64);
       ctx.stroke();
       ctx.restore();
 
-      // 2. 顶部品牌殿堂与标题
+      // 2. 顶部品牌殿堂与标题 (去黑话，规范得体)
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '800 24px ' + fontStack;
+      ctx.font = '800 22px ' + fontStack;
       ctx.fillStyle = '#fde047';
-      ctx.fillText('⚡ 球个乐羽毛球 · 个人生涯球星卡', width / 2, 88);
+      ctx.fillText('⚡ 球个乐羽毛球 · 个人生涯战报卡', width / 2, 78);
 
-      ctx.font = '500 13.5px ' + fontStack;
-      ctx.fillStyle = 'rgba(203, 213, 225, 0.7)';
-      ctx.fillText('思之所向 · 行之必达  |  官方生涯竞技档案认证', width / 2, 122);
+      ctx.font = '500 12.5px ' + fontStack;
+      ctx.fillStyle = 'rgba(203, 213, 225, 0.72)';
+      ctx.fillText('思之所向 · 行之必达  |  羽毛球赛事总战绩档案', width / 2, 108);
+
+      // 极细微光分割线
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(120, 128); ctx.lineTo(width - 120, 128);
+      ctx.stroke();
       ctx.restore();
 
-      // 3. 预加载头像与 Logo
-      let playerAvatarImg = null;
-      await new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => { playerAvatarImg = img; resolve(); };
-        img.onerror = () => {
-          const imgPng = new Image();
-          imgPng.onload = () => { playerAvatarImg = imgPng; resolve(); };
-          imgPng.onerror = () => { playerAvatarImg = null; resolve(); };
-          imgPng.src = `avatars/${encodeURIComponent(pName)}.png`;
-        };
-        img.src = `avatars/${encodeURIComponent(pName)}.jpg`;
-      });
+      // 3. 头像加载引擎 (优先抓取当前 DOM 已渲染头像，配合 Center-Crop Cover 算法彻底解决白圈)
+      let playerAvatarImg = document.querySelector('.bio-avatar-lg');
+      if (!playerAvatarImg || !playerAvatarImg.complete || playerAvatarImg.naturalWidth === 0) {
+        playerAvatarImg = await new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => {
+            const imgPng = new Image();
+            imgPng.onload = () => resolve(imgPng);
+            imgPng.onerror = () => resolve(null);
+            imgPng.src = `avatars/${encodeURIComponent(pName)}.png`;
+          };
+          img.src = `avatars/${encodeURIComponent(pName)}.jpg`;
+        });
+      }
 
-      // 4. 视网膜超清大头像 (半径 75px, 直径 150px)
-      const avY = 240;
-      const avR = 75;
+      // 4. 视网膜超清大头像 (中心裁切 cover 算法，绝不拉伸、绝不显示米白空圈)
+      const avY = 224;
+      const avR = 66;
 
       ctx.save();
-      ctx.shadowColor = 'rgba(250, 204, 21, 0.55)';
-      ctx.shadowBlur = 24;
-      ctx.shadowOffsetY = 4;
       ctx.beginPath();
       ctx.arc(width / 2, avY, avR, 0, Math.PI * 2);
       ctx.clip();
 
-      if (playerAvatarImg) {
-        ctx.drawImage(playerAvatarImg, width / 2 - avR, avY - avR, avR * 2, avR * 2);
+      if (playerAvatarImg && (playerAvatarImg.naturalWidth || playerAvatarImg.width) > 0) {
+        const nw = playerAvatarImg.naturalWidth || playerAvatarImg.width;
+        const nh = playerAvatarImg.naturalHeight || playerAvatarImg.height;
+        const minSide = Math.min(nw, nh);
+        const sx = (nw - minSide) / 2;
+        const sy = (nh - minSide) / 2;
+        ctx.drawImage(playerAvatarImg, sx, sy, minSide, minSide, width / 2 - avR, avY - avR, avR * 2, avR * 2);
       } else {
         ctx.fillStyle = '#059669';
         ctx.fillRect(width / 2 - avR, avY - avR, avR * 2, avR * 2);
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 64px ' + fontStack;
+        ctx.font = '800 56px ' + fontStack;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(pName.slice(-1) || '🏸', width / 2, avY + 2);
       }
       ctx.restore();
 
-      // 曜金双层光环
+      // 曜金双层流光外环
       ctx.save();
       ctx.beginPath();
       ctx.arc(width / 2, avY, avR, 0, Math.PI * 2);
       ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 3.5;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
       ctx.restore();
 
-      // 5. 选手大名与球风特质徽章
-      const nameY = avY + avR + 42;
+      // 5. 选手大名与球风特质 (彻底切除白底粗大药丸胶囊！改为纯文本大方高亮)
+      const nameY = avY + avR + 36;
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '900 42px ' + fontStack;
+      ctx.font = '900 38px ' + fontStack;
       ctx.fillStyle = '#ffffff';
       ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = 10;
       ctx.fillText(pName, width / 2, nameY);
 
-      // 特质胶囊
-      const traitY = nameY + 44;
+      // 特质纯文本 (无胶囊外框，典雅金黄 + 极细微晶下划线托底)
+      const traitY = nameY + 34;
       const traitText = `${bio.trait.title} · ${bio.trait.desc}`;
-      ctx.font = '700 15px ' + fontStack;
-      const tW = ctx.measureText(traitText).width + 36;
-      ctx.fillStyle = 'rgba(254, 243, 199, 0.95)';
-      if (typeof ctx.roundRect === 'function') ctx.roundRect(width / 2 - tW / 2, traitY - 16, tW, 32, 16);
-      else ctx.rect(width / 2 - tW / 2, traitY - 16, tW, 32);
-      ctx.fill();
-
-      ctx.fillStyle = '#78350f';
+      ctx.font = '600 13.5px ' + fontStack;
+      ctx.fillStyle = '#fde047';
       ctx.shadowColor = 'transparent';
-      ctx.fillText(traitText, width / 2, traitY + 1);
+      ctx.fillText(traitText, width / 2, traitY);
+
+      const tW = ctx.measureText(traitText).width;
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.4)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(width / 2 - tW / 2 - 8, traitY + 12);
+      ctx.lineTo(width / 2 + tW / 2 + 8, traitY + 12);
+      ctx.stroke();
       ctx.restore();
 
-      // 6. 2x2 核心战力微晶方盒矩阵
-      const gridY = traitY + 48;
-      const boxW = 470, boxH = 110;
-      const boxGap = 20;
-      const leftColX = (width - (boxW * 2 + boxGap)) / 2;
-      const rightColX = leftColX + boxW + boxGap;
+      // 6. 瑞士无界十字微轴矩阵 (彻底切除 4 个生硬圆角方块盒子！)
+      const gridY = traitY + 32;
+      const gridW = 940, gridH = 190;
+      const gridX = (width - gridW) / 2;
 
-      const drawMetricBox = (x, y, num, lbl, numColor = '#ffffff') => {
-        ctx.save();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
-        ctx.lineWidth = 1.2;
-        if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, boxW, boxH, 16);
-        else ctx.rect(x, y, boxW, boxH);
-        ctx.fill();
-        ctx.stroke();
+      ctx.save();
+      // 一体化微晶高透大底板
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1;
+      if (typeof ctx.roundRect === 'function') ctx.roundRect(gridX, gridY, gridW, gridH, 16);
+      else ctx.rect(gridX, gridY, gridW, gridH);
+      ctx.fill();
+      ctx.stroke();
 
+      // 十字微光微轴线
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      // 竖轴
+      ctx.moveTo(width / 2, gridY + 14); ctx.lineTo(width / 2, gridY + gridH - 14);
+      // 横轴
+      ctx.moveTo(gridX + 24, gridY + gridH / 2); ctx.lineTo(gridX + gridW - 24, gridY + gridH / 2);
+      ctx.stroke();
+
+      // 4 项竞技数据等宽居中排印
+      const drawCell = (cX, numY, lblY, num, lbl, color = '#ffffff') => {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.font = '800 32px monospace';
-        ctx.fillStyle = numColor;
-        ctx.fillText(num, x + boxW / 2, y + 42);
+        ctx.font = '800 28px monospace';
+        ctx.fillStyle = color;
+        ctx.fillText(num, cX, numY);
 
-        ctx.font = '600 14px ' + fontStack;
-        ctx.fillStyle = 'rgba(203, 213, 225, 0.75)';
-        ctx.fillText(lbl, x + boxW / 2, y + 80);
-        ctx.restore();
+        ctx.font = '500 12.5px ' + fontStack;
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.72)';
+        ctx.fillText(lbl, cX, lblY);
       };
 
-      drawMetricBox(leftColX, gridY, bio.winRate, '生涯总胜率', '#34d399');
-      drawMetricBox(rightColX, gridY, (bio.diff > 0 ? '+' : '') + bio.diff, '生涯总净胜分', bio.diff >= 0 ? '#fde047' : '#fca5a5');
-      drawMetricBox(leftColX, gridY + boxH + boxGap, `${bio.wins}胜 ${bio.losses}负`, '总战绩', '#ffffff');
-      drawMetricBox(rightColX, gridY + boxH + boxGap, `🥇${bio.gold} 🥈${bio.silver} 🥉${bio.bronze}`, '荣誉奖牌', '#fde047');
+      const colLeft = gridX + gridW / 4;
+      const colRight = gridX + (gridW / 4) * 3;
+      const row1NumY = gridY + 34, row1LblY = gridY + 68;
+      const row2NumY = gridY + gridH / 2 + 34, row2LblY = gridY + gridH / 2 + 68;
 
-      // 7. 近期走势与状态珠
-      const formY = gridY + (boxH + boxGap) * 2 + 30;
+      drawCell(colLeft, row1NumY, row1LblY, bio.winRate, '生涯胜率', '#34d399');
+      drawCell(colRight, row1NumY, row1LblY, (bio.diff > 0 ? '+' : '') + bio.diff, '生涯净胜分', bio.diff >= 0 ? '#fde047' : '#fca5a5');
+      drawCell(colLeft, row2NumY, row2LblY, `${bio.wins}胜 ${bio.losses}负`, '总战绩', '#ffffff');
+      drawCell(colRight, row2NumY, row2LblY, `🥇${bio.gold}  🥈${bio.silver}  🥉${bio.bronze}`, '荣誉奖牌', '#fde047');
+      ctx.restore();
+
+      // 7. 近期走势与状态珠 (大方体育用语，紧凑雅致)
+      const formY = gridY + gridH + 30;
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '700 16px ' + fontStack;
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(`近期对战走势 (${bio.streakText})`, width / 2, formY);
+      ctx.font = '600 13px ' + fontStack;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.fillText(`近期对决走势 (近 ${bio.recent5.length} 场 · ${bio.streakText})`, width / 2, formY);
 
-      // 5 颗走势珠
-      const beadR = 20;
-      const beadGap = 24;
+      const beadR = 17;
+      const beadGap = 20;
       const totalBeadW = (bio.recent5.length * beadR * 2) + ((bio.recent5.length - 1) * beadGap);
       let startBeadX = (width - totalBeadW) / 2 + beadR;
-      const beadCenterY = formY + 44;
+      const beadCenterY = formY + 34;
 
       bio.recent5.forEach(m => {
         ctx.beginPath();
@@ -4399,55 +4428,54 @@
         ctx.fillStyle = m.win ? '#059669' : '#64748b';
         ctx.fill();
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 14px ' + fontStack;
+        ctx.font = '800 12.5px ' + fontStack;
         ctx.fillText(m.win ? '胜' : '负', startBeadX, beadCenterY + 1);
         startBeadX += (beadR * 2 + beadGap);
       });
       ctx.restore();
 
-      // 8. 羁绊与宿敌横幅卡片
-      const relationY = beadCenterY + 54;
-      const relW = 960;
+      // 8. 搭档与对手数据流 (彻底切除彩色方盒子！改为通透对齐流)
+      const relationY = beadCenterY + 44;
+      const relW = 940;
       const relX = (width - relW) / 2;
 
-      const drawRelationRow = (y, iconText, mainText, subText, isRival = false) => {
+      const drawCleanRow = (y, iconText, titleText, rightText) => {
         ctx.save();
-        ctx.fillStyle = isRival ? 'rgba(254, 215, 170, 0.12)' : 'rgba(167, 243, 208, 0.12)';
-        ctx.strokeStyle = isRival ? 'rgba(251, 146, 60, 0.35)' : 'rgba(52, 211, 153, 0.35)';
-        ctx.lineWidth = 1.2;
-        if (typeof ctx.roundRect === 'function') ctx.roundRect(relX, y, relW, 64, 14);
-        else ctx.rect(relX, y, relW, 64);
-        ctx.fill();
+        // 极细呼吸分割线
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.15)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(relX, y); ctx.lineTo(relX + relW, y);
         ctx.stroke();
 
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.font = '700 16px ' + fontStack;
-        ctx.fillStyle = isRival ? '#fed7aa' : '#a7f3d0';
-        ctx.fillText(iconText + '  ' + mainText, relX + 24, y + 32);
+        ctx.font = '600 14px ' + fontStack;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(iconText + '  ' + titleText, relX + 8, y + 24);
 
         ctx.textAlign = 'right';
-        ctx.font = '700 16px monospace';
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(subText, relX + relW - 24, y + 32);
+        ctx.font = '600 13px monospace';
+        ctx.fillStyle = '#a7f3d0';
+        ctx.fillText(rightText, relX + relW - 8, y + 24);
         ctx.restore();
       };
 
       if (bio.bestPartner) {
-        drawRelationRow(relationY, '🤝', `最佳默契搭档 · ${bio.bestPartner.name}`, `合体出战 ${bio.bestPartner.played}场 (${bio.bestPartner.winRate})`, false);
+        drawCleanRow(relationY, '🤝', `最佳搭档 · ${bio.bestPartner.name}`, `搭档出战 ${bio.bestPartner.played}场 · 胜率 ${bio.bestPartner.winRate}`);
       }
       if (bio.topRival) {
-        drawRelationRow(relationY + 76, '⚔️', `${bio.topRival.title} · ${bio.topRival.name}`, `交手 ${bio.topRival.played}场 (${bio.topRival.wins}胜${bio.topRival.losses}负)`, true);
+        drawCleanRow(relationY + 48, '⚔️', `${bio.topRival.title} · ${bio.topRival.name}`, `交手 ${bio.topRival.played}场 (${bio.topRival.wins}胜${bio.topRival.losses}负)`);
       }
 
-      // 9. 底部防伪印章与二维码
-      const qrSize = 130;
+      // 9. 底部防伪印章与二维码 (紧凑布局，彻底根除死寂空白)
+      const qrSize = 136;
       const qrX = width / 2 - qrSize / 2;
-      const qrY = height - 240;
+      const qrY = height - 250;
 
       const fallbackQrSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M10 10h30v30h-30z M16 16v18h18v-18z M22 22h6v6h-6z M60 10h30v30h-30z M66 16v18h18v-18z M72 22h6v6h-6z M10 60h30v30h-30z M16 66v18h18v-18z M22 72h6v6h-6z M46 12h8v8h-8z M46 26h8v8h-8z M12 46h8v8h-8z M26 46h8v8h-8z M46 46h8v8h-8z M60 46h12v6h-12z M78 46h12v6h-12z M46 60h8v12h-8z M46 78h8v12h-8z M60 60h8v8h-8z M74 60h8v8h-8z M66 74h8v8h-8z M80 74h10v16h-10z M60 84h12v6h-12z' fill='%2334d399'/><circle cx='50' cy='50' r='10' fill='none' stroke='%23fde047' stroke-width='2'/></svg>";
 
@@ -4461,16 +4489,16 @@
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '600 13px ' + fontStack;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.font = '500 12.5px ' + fontStack;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
       ctx.fillText('长按识别二维码 · 回溯全量比赛赛程与比分档案', width / 2, qrY + qrSize + 22);
 
-      ctx.font = '500 12px ' + fontStack;
+      ctx.font = '500 11.5px ' + fontStack;
       ctx.fillStyle = '#fde047';
-      ctx.fillText('思之所向 · 行之必达  |  © 2026 SODA—达！', width / 2, qrY + qrSize + 48);
+      ctx.fillText('思之所向 · 行之必达  |  © 2026 SODA—达！', width / 2, qrY + qrSize + 46);
       ctx.restore();
 
-      // 10. 唤起交付浮层
+      // 10. 交付浮层弹出
       const cardDataUrl = canvas.toDataURL('image/png');
       currentFameDataUrl = cardDataUrl;
 
