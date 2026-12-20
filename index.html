@@ -909,31 +909,31 @@
       background: #047857;
       transform: scale(0.98);
     }
-  /* =================== 🏛️ 顶级无界通透天梯榜 (切除卡片底板 · 空间全景释放) =================== */
+  /* =================== 🏛️ 顶级无界通透天梯榜 (彻底切除卡片盒模型 · 全境通透) =================== */
     .fame-nba-wrap {
-      background: transparent;
-      border-radius: 0;
-      border: none;
-      box-shadow: none;
-      overflow: visible;
+      background: transparent !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      overflow: visible !important;
       margin-bottom: 14px;
-      padding: 0 2px;
+      padding: 0;
     }
 
     /* 沉浸式标题与三段分段控制条 */
     .fame-nba-header {
-      padding: 4px 4px 10px 4px;
+      padding: 6px 2px 12px 2px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
-      margin-bottom: 2px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      margin-bottom: 4px;
     }
 
     /* iOS 级微晶三段控制器 */
     .fame-seg-control {
       display: inline-flex;
-      background: rgba(226, 232, 240, 0.6);
+      background: #e2e8f0;
       border-radius: 8px;
       padding: 2.5px;
       gap: 2px;
@@ -962,48 +962,50 @@
       font-weight: 800;
     }
 
+    /* 彻底剥除 table-scroll 的白色大底板、描边与阴影 */
     .fame-nba-table-scroll {
       width: 100%;
       overflow-x: hidden;
-      background: #ffffff;
-      border-radius: 14px;
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      background: transparent !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
     }
 
     .fame-nba-table {
       width: 100%;
       border-collapse: collapse;
       white-space: nowrap;
+      background: transparent !important;
     }
 
-    /* 表头极度克制，透底微光线 */
+    /* 表头：极简通透底色 */
     .fame-nba-table th {
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.3px;
       color: #64748b;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
+      background: transparent !important;
+      border-bottom: 1px solid #cbd5e1;
       user-select: none;
     }
 
+    /* 行底分割：彻底告别卡片，纯净呼吸微线 */
     .fame-nba-table td {
-      border-bottom: 1px solid rgba(241, 245, 249, 0.95);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
       color: #1e293b;
       vertical-align: middle;
+      background: transparent !important;
       transition: background-color 0.15s ease;
+    }
+
+    .fame-nba-table tr:active td {
+      background: rgba(241, 245, 249, 0.6) !important;
     }
 
     .fame-nba-table tr:last-child td {
       border-bottom: none;
     }
-
-    /* 优雅前三甲高定微光晕 (告别生硬突兀的蓝色底块) */
-    .fame-nba-table tr.top-rank-1 td { background: linear-gradient(90deg, rgba(254, 243, 199, 0.22) 0%, rgba(255, 255, 255, 0) 100%); }
-    .fame-nba-table tr.top-rank-2 td { background: linear-gradient(90deg, rgba(241, 245, 249, 0.45) 0%, rgba(255, 255, 255, 0) 100%); }
-    .fame-nba-table tr.top-rank-3 td { background: linear-gradient(90deg, rgba(255, 237, 213, 0.22) 0%, rgba(255, 255, 255, 0) 100%); }
-
     /* 排名微阶梯 (等宽字族) */
     .fame-rank-num {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DIN Alternate", monospace;
@@ -3153,12 +3155,6 @@
       }
 
       let sortedList = [];
-      const getRowClass = (idx) => {
-        if (idx === 0) return 'top-rank-1';
-        if (idx === 1) return 'top-rank-2';
-        if (idx === 2) return 'top-rank-3';
-        return '';
-      };
       const getRankNumClass = (idx) => {
         if (idx === 0) return 'fame-rank-num r1';
         if (idx === 1) return 'fame-rank-num r2';
@@ -3180,12 +3176,12 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 10%; text-align: center; padding: 9px 2px;">排名</th>
-            <th style="width: 26%; text-align: left; padding: 9px 4px;">球友</th>
-            <th style="width: 15%; text-align: center; padding: 9px 2px;">胜/负</th>
-            <th style="width: 16%; text-align: center; padding: 9px 2px;">胜率</th>
-            <th style="width: 14%; text-align: center; padding: 9px 2px;">净胜</th>
-            <th style="width: 19%; text-align: right; padding: 9px 8px 9px 2px;">冠/亚/季</th>
+            <th style="width: 10%; text-align: center; padding: 10px 2px;">排名</th>
+            <th style="width: 26%; text-align: left; padding: 10px 4px;">球友</th>
+            <th style="width: 15%; text-align: center; padding: 10px 2px;">胜/负</th>
+            <th style="width: 16%; text-align: center; padding: 10px 2px;">胜率</th>
+            <th style="width: 14%; text-align: center; padding: 10px 2px;">净胜</th>
+            <th style="width: 19%; text-align: right; padding: 10px 4px 10px 2px;">冠/亚/季</th>
           </tr>
         `;
 
@@ -3206,18 +3202,18 @@
           }
 
           return `
-            <tr class="${getRowClass(idx)}">
-              <td style="text-align:center; padding:9px 2px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
-              <td style="text-align:left; padding:9px 4px;">
+            <tr>
+              <td style="text-align:center; padding:10px 2px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
+              <td style="text-align:left; padding:10px 4px;">
                 <div class="fame-player-cell">
                   ${renderPlayerAvatarTag(p.name, idx)}
                   <span class="fame-player-name">${escapeHtml(p.name)}</span>
                 </div>
               </td>
-              <td style="text-align:center; padding:9px 2px;"><span class="fame-mono-stat" style="color:#64748b;">${p.wins}/${p.losses}</span></td>
-              <td style="text-align:center; padding:9px 2px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
-              <td style="text-align:center; padding:9px 2px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:700;">${diffStr}</span></td>
-              <td style="text-align:right; padding:9px 8px 9px 2px;"><div class="fame-medals-wrap">${medalHtml}</div></td>
+              <td style="text-align:center; padding:10px 2px;"><span class="fame-mono-stat" style="color:#64748b;">${p.wins}/${p.losses}</span></td>
+              <td style="text-align:center; padding:10px 2px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
+              <td style="text-align:center; padding:10px 2px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:700;">${diffStr}</span></td>
+              <td style="text-align:right; padding:10px 4px 10px 2px;"><div class="fame-medals-wrap">${medalHtml}</div></td>
             </tr>
           `;
         }).join('');
@@ -3233,12 +3229,12 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 10%; text-align: center; padding: 9px 2px;">排名</th>
-            <th style="width: 27%; text-align: left; padding: 9px 4px;">球友</th>
-            <th style="width: 16%; text-align: center; padding: 9px 2px;">总场次</th>
-            <th style="width: 16%; text-align: center; padding: 9px 2px;">胜率</th>
-            <th style="width: 16%; text-align: center; padding: 9px 2px;">场均得分</th>
-            <th style="width: 15%; text-align: right; padding: 9px 8px 9px 2px;">净胜分</th>
+            <th style="width: 10%; text-align: center; padding: 10px 2px;">排名</th>
+            <th style="width: 27%; text-align: left; padding: 10px 4px;">球友</th>
+            <th style="width: 16%; text-align: center; padding: 10px 2px;">总场次</th>
+            <th style="width: 16%; text-align: center; padding: 10px 2px;">胜率</th>
+            <th style="width: 16%; text-align: center; padding: 10px 2px;">场均得分</th>
+            <th style="width: 15%; text-align: right; padding: 10px 4px 10px 2px;">净胜分</th>
           </tr>
         `;
 
@@ -3250,18 +3246,18 @@
           const rankText = String(idx + 1).padStart(2, '0');
 
           return `
-            <tr class="${getRowClass(idx)}">
-              <td style="text-align:center; padding:9px 2px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
-              <td style="text-align:left; padding:9px 4px;">
+            <tr>
+              <td style="text-align:center; padding:10px 2px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
+              <td style="text-align:left; padding:10px 4px;">
                 <div class="fame-player-cell">
                   ${renderPlayerAvatarTag(p.name, idx)}
                   <span class="fame-player-name">${escapeHtml(p.name)}</span>
                 </div>
               </td>
-              <td style="text-align:center; padding:9px 2px;"><span class="fame-mono-stat" style="color:#64748b;">${total}场</span></td>
-              <td style="text-align:center; padding:9px 2px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
-              <td style="text-align:center; padding:9px 2px;"><span class="fame-mono-stat" style="color:#0284c7; font-weight:700;">${avgScore}</span></td>
-              <td style="text-align:right; padding:9px 8px 9px 2px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:800;">${diffStr}</span></td>
+              <td style="text-align:center; padding:10px 2px;"><span class="fame-mono-stat" style="color:#64748b;">${total}场</span></td>
+              <td style="text-align:center; padding:10px 2px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
+              <td style="text-align:center; padding:10px 2px;"><span class="fame-mono-stat" style="color:#0284c7; font-weight:700;">${avgScore}</span></td>
+              <td style="text-align:right; padding:10px 4px 10px 2px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'}; font-weight:800;">${diffStr}</span></td>
             </tr>
           `;
         }).join('');
@@ -3276,11 +3272,11 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 10%; text-align: center; padding: 9px 2px;">排名</th>
-            <th style="width: 28%; text-align: left; padding: 9px 4px;">球友</th>
-            <th style="width: 18%; text-align: center; padding: 9px 2px;">参赛期数</th>
-            <th style="width: 20%; text-align: center; padding: 9px 2px;">胜/负</th>
-            <th style="width: 24%; text-align: right; padding: 9px 8px 9px 2px;">累计胜场</th>
+            <th style="width: 10%; text-align: center; padding: 10px 2px;">排名</th>
+            <th style="width: 28%; text-align: left; padding: 10px 4px;">球友</th>
+            <th style="width: 18%; text-align: center; padding: 10px 2px;">参赛期数</th>
+            <th style="width: 20%; text-align: center; padding: 10px 2px;">胜/负</th>
+            <th style="width: 24%; text-align: right; padding: 10px 4px 10px 2px;">累计胜场</th>
           </tr>
         `;
 
@@ -3288,17 +3284,17 @@
           const rankText = String(idx + 1).padStart(2, '0');
 
           return `
-            <tr class="${getRowClass(idx)}">
-              <td style="text-align:center; padding:9px 2px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
-              <td style="text-align:left; padding:9px 4px;">
+            <tr>
+              <td style="text-align:center; padding:10px 2px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
+              <td style="text-align:left; padding:10px 4px;">
                 <div class="fame-player-cell">
                   ${renderPlayerAvatarTag(p.name, idx)}
                   <span class="fame-player-name">${escapeHtml(p.name)}</span>
                 </div>
               </td>
-              <td style="text-align:center; padding:9px 2px;"><span class="fame-mono-stat" style="color:#b45309; font-weight:700;">${p.seasonsPlayed}期</span></td>
-              <td style="text-align:center; padding:9px 2px;"><span class="fame-mono-stat" style="color:#64748b;">${p.wins}/${p.losses}</span></td>
-              <td style="text-align:right; padding:9px 8px 9px 2px;"><span class="fame-mono-stat" style="color:#047857; font-weight:900; font-size:13px;">⚡ ${p.wins}胜</span></td>
+              <td style="text-align:center; padding:10px 2px;"><span class="fame-mono-stat" style="color:#b45309; font-weight:700;">${p.seasonsPlayed}期</span></td>
+              <td style="text-align:center; padding:10px 2px;"><span class="fame-mono-stat" style="color:#64748b;">${p.wins}/${p.losses}</span></td>
+              <td style="text-align:right; padding:10px 4px 10px 2px;"><span class="fame-mono-stat" style="color:#047857; font-weight:900; font-size:13px;">⚡ ${p.wins}胜</span></td>
             </tr>
           `;
         }).join('');
