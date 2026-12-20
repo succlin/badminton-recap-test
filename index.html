@@ -1619,10 +1619,38 @@
       margin-top: 4px;
     }
     .partner-left { display: flex; align-items: center; gap: 8px; }
-    .partner-av { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #f1f5f9; }
+    .partner-av { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #f1f5f9; border: 1px solid #ffffff; }
     .partner-name { font-size: 12px; font-weight: 700; color: #065f46; }
     .partner-stat { font-family: var(--font-mono-sport); font-size: 11.5px; font-weight: 700; color: #047857; }
 
+    /* 球风特质微晶徽标 */
+    .bio-trait-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    /* 宿敌对战卡片 (暖橙微晶质感) */
+    .bio-rival-card {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+    .rival-left { display: flex; align-items: center; gap: 8px; }
+    .rival-av { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #f1f5f9; border: 1px solid #ffffff; }
+    .rival-name { font-size: 12px; font-weight: 700; color: #9a3412; }
+    .rival-stat { font-family: var(--font-mono-sport); font-size: 11.5px; font-weight: 700; color: #c2410c; }
     /* 总榜表格行点击手势与反馈 */
     .fame-clickable-row {
       cursor: pointer;
@@ -3944,10 +3972,10 @@
     const bio = calculatePlayerBio(playerName);
     if (!bio) return;
 
-    // 1. 近 5 战状态珠构建
+    // 1. 近 5 战状态走势珠构建
     const beadsHtml = bio.recent5.length > 0 
       ? bio.recent5.map(m => `<span class="form-bead ${m.win ? 'win' : 'loss'}">${m.win ? '胜' : '负'}</span>`).join('')
-      : '<span style="font-size:11px; color:#94a3b8;">暂无近期对战</span>';
+      : '<span style="font-size:11px; color:#94a3b8;">暂无近期场次</span>';
 
     // 2. 最佳搭档构建
     const partnerHtml = bio.bestPartner 
@@ -3957,7 +3985,7 @@
             <img class="partner-av" src="avatars/${encodeURIComponent(bio.bestPartner.name)}.jpg" onerror="handleAvatarError(this, '${escapeAttr(bio.bestPartner.name)}', -1)">
             <div>
               <div class="partner-name">🤝 最佳默契搭档 · ${escapeHtml(bio.bestPartner.name)}</div>
-              <div style="font-size:10px; color:#059669;">合体出战 ${bio.bestPartner.played} 场 (${bio.bestPartner.wins}胜${bio.bestPartner.losses}负)</div>
+              <div style="font-size:10px; color:#059669;">搭档 ${bio.bestPartner.played} 场 (${bio.bestPartner.wins}胜${bio.bestPartner.losses}负)</div>
             </div>
           </div>
           <div class="partner-stat">${bio.bestPartner.winRate} 胜率</div>
@@ -3965,12 +3993,31 @@
       `
       : '<div style="font-size:11px; color:#94a3b8; text-align:center; padding:6px 0;">暂无固定搭档</div>';
 
+    // 3. 生涯宿敌对峙构建
+    const rivalHtml = bio.topRival 
+      ? `
+        <div class="bio-rival-card">
+          <div class="rival-left">
+            <img class="rival-av" src="avatars/${encodeURIComponent(bio.topRival.name)}.jpg" onerror="handleAvatarError(this, '${escapeAttr(bio.topRival.name)}', -1)">
+            <div>
+              <div class="rival-name">⚔️ ${bio.topRival.title} · ${escapeHtml(bio.topRival.name)}</div>
+              <div style="font-size:10px; color:#c2410c;">交手 ${bio.topRival.played} 场 (${bio.topRival.wins}胜${bio.topRival.losses}负)</div>
+            </div>
+          </div>
+          <div class="rival-stat">${bio.topRival.winRate} 胜率</div>
+        </div>
+      `
+      : '<div style="font-size:11px; color:#94a3b8; text-align:center; padding:6px 0;">暂无长期宿敌</div>';
+
     container.innerHTML = `
       <div class="bio-header-card">
         <img class="bio-avatar-lg" src="avatars/${encodeURIComponent(playerName)}.jpg" onerror="handleAvatarError(this, '${escapeAttr(playerName)}', -1)">
         <div class="bio-title-wrap">
-          <div class="bio-player-name">${escapeHtml(playerName)}</div>
-          <div class="bio-player-tag">🏸 参赛 ${bio.totalSeasons} 期 · 累计 ${bio.wins} 胜 ${bio.losses} 负</div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="bio-player-name">${escapeHtml(playerName)}</span>
+            <span class="bio-trait-badge">${bio.trait.title}</span>
+          </div>
+          <div class="bio-player-tag">🏸 参赛 ${bio.totalSeasons} 期 · 累计 ${bio.wins} 胜 ${bio.losses} 负 · ${bio.trait.desc}</div>
         </div>
       </div>
 
@@ -4001,9 +4048,10 @@
         </div>
       </div>
 
-      <div style="padding: 4px 0;">
-        <div class="bio-section-title"><span>最佳默契搭档</span></div>
+      <div style="padding: 4px 0; display: flex; flex-direction: column; gap: 6px;">
+        <div class="bio-section-title"><span>球场羁绊与对峙</span></div>
         ${partnerHtml}
+        ${rivalHtml}
       </div>
     `;
 
@@ -4020,10 +4068,11 @@
 
   function calculatePlayerBio(pName) {
     let wins = 0, losses = 0, diff = 0, totalSeasons = 0, gold = 0, silver = 0, bronze = 0;
+    let totalPoints = 0, clutchWins = 0, clutchTotal = 0;
     const recentMatches = [];
     const partnerMap = {};
+    const opponentMap = {};
 
-    // 按照正序回溯历史场次，保证最近场次时间戳精确
     const seasonsChronological = availableSeasons.slice().reverse();
 
     seasonsChronological.forEach(sItem => {
@@ -4038,6 +4087,7 @@
         wins += pRank.wins;
         losses += pRank.losses;
         diff += pRank.diff;
+        totalPoints += (pRank.pointsFor || 0);
         if (pRank.rank === 1) gold++;
         else if (pRank.rank === 2) silver++;
         else if (pRank.rank === 3) bronze++;
@@ -4053,27 +4103,35 @@
           const t1 = extractPlayers(m.t1);
           const t2 = extractPlayers(m.t2);
 
-          if (t1.includes(pName)) {
-            const isWin = (n1 > n2);
-            recentMatches.push({ win: isWin });
-            const partner = t1.find(p => p !== pName);
-            if (partner) {
-              if (!partnerMap[partner]) partnerMap[partner] = { played: 0, wins: 0, losses: 0 };
-              partnerMap[partner].played++;
-              if (isWin) partnerMap[partner].wins++;
-              else partnerMap[partner].losses++;
-            }
-          } else if (t2.includes(pName)) {
-            const isWin = (n2 > n1);
-            recentMatches.push({ win: isWin });
-            const partner = t2.find(p => p !== pName);
-            if (partner) {
-              if (!partnerMap[partner]) partnerMap[partner] = { played: 0, wins: 0, losses: 0 };
-              partnerMap[partner].played++;
-              if (isWin) partnerMap[partner].wins++;
-              else partnerMap[partner].losses++;
-            }
+          const isT1 = t1.includes(pName);
+          const isT2 = t2.includes(pName);
+          if (!isT1 && !isT2) return;
+
+          const isWin = isT1 ? (n1 > n2) : (n2 > n1);
+          recentMatches.push({ win: isWin });
+
+          if (Math.abs(n1 - n2) <= 2) {
+            clutchTotal++;
+            if (isWin) clutchWins++;
           }
+
+          const myTeam = isT1 ? t1 : t2;
+          const oppTeam = isT1 ? t2 : t1;
+
+          const partner = myTeam.find(p => p !== pName);
+          if (partner) {
+            if (!partnerMap[partner]) partnerMap[partner] = { played: 0, wins: 0, losses: 0 };
+            partnerMap[partner].played++;
+            if (isWin) partnerMap[partner].wins++;
+            else partnerMap[partner].losses++;
+          }
+
+          oppTeam.forEach(opp => {
+            if (!opponentMap[opp]) opponentMap[opp] = { played: 0, wins: 0, losses: 0 };
+            opponentMap[opp].played++;
+            if (isWin) opponentMap[opp].wins++;
+            else opponentMap[opp].losses++;
+          });
         });
       });
     });
@@ -4082,22 +4140,43 @@
     const winRate = totalMatches > 0 ? ((wins / totalMatches) * 100).toFixed(1) + '%' : '0.0%';
     const recent5 = recentMatches.slice(-5).reverse();
 
-    // 智能连胜连败计算
+    // 严谨体育连胜/连败文案逻辑
     let streakCount = 0;
-    let isWinStreak = true;
+    let isWinStreak = recent5[0]?.win ?? false;
     for (const m of recent5) {
-      if (streakCount === 0) {
-        isWinStreak = m.win;
-        streakCount++;
-      } else if (m.win === isWinStreak) {
+      if (m.win === isWinStreak) {
         streakCount++;
       } else {
         break;
       }
     }
-    const streakText = streakCount > 0 ? (isWinStreak ? `🔥 ${streakCount}连胜` : `蓄力中`) : `平稳`;
+    let streakText = '状态平稳';
+    if (isWinStreak) {
+      streakText = streakCount >= 2 ? `🔥 ${streakCount}连胜` : (streakCount === 1 ? `⚡ 重回胜轨` : `状态平稳`);
+    } else {
+      streakText = streakCount >= 2 ? `蓄力中 (${streakCount}连败)` : `蓄力中`;
+    }
 
-    // 筛选最佳搭档（出场 >= 2 次优先，胜率最高）
+    // 智能球风特质评定 (DNA)
+    const avgPts = totalMatches > 0 ? (totalPoints / totalMatches) : 0;
+    const winRateNum = totalMatches > 0 ? (wins / totalMatches) : 0;
+    let trait = { title: '🏸 赛场劲旅', desc: '攻防兼备 · 稳中求进' };
+
+    if (clutchTotal >= 3 && (clutchWins / clutchTotal) >= 0.6) {
+      trait = { title: '🎯 鏖战大师', desc: '善打关键硬仗' };
+    } else if (totalSeasons >= 5 && (totalSeasons / availableSeasons.length) >= 0.75) {
+      trait = { title: '🛡️ 全勤基石', desc: '队伍中流砥柱' };
+    } else if (totalMatches >= 8 && winRateNum >= 0.65) {
+      trait = { title: '⚡ 战力先锋', desc: '胜率领跑群雄' };
+    } else if (avgPts >= 18.5) {
+      trait = { title: '🔥 进攻先锋', desc: '场均得分火力强劲' };
+    } else if (wins >= 15) {
+      trait = { title: '💫 经验老将', desc: '久经沙场 · 沉稳在线' };
+    } else {
+      trait = { title: '🚀 潜力新锐', desc: '蓄势待发 · 稳步上分' };
+    }
+
+    // 筛选最佳搭档
     let bestPartner = null;
     const partnerList = Object.entries(partnerMap)
       .map(([name, stat]) => ({ name, played: stat.played, wins: stat.wins, losses: stat.losses, rate: stat.wins / stat.played }))
@@ -4115,9 +4194,29 @@
       };
     }
 
+    // 筛选生涯宿敌 (交手 >= 2 次优先)
+    let topRival = null;
+    const rivalList = Object.entries(opponentMap)
+      .map(([name, stat]) => ({ name, played: stat.played, wins: stat.wins, losses: stat.losses, rate: stat.wins / stat.played }))
+      .filter(p => p.played >= 2)
+      .sort((a, b) => b.played - a.played || a.rate - b.rate);
+
+    if (rivalList.length > 0) {
+      const topR = rivalList[0];
+      const isNemesis = topR.losses > topR.wins;
+      topRival = {
+        name: topR.name,
+        title: isNemesis ? '生涯苦主' : '常战宿敌',
+        played: topR.played,
+        wins: topR.wins,
+        losses: topR.losses,
+        winRate: Math.round(topR.rate * 100) + '%'
+      };
+    }
+
     return {
       wins, losses, diff, totalSeasons, totalMatches, winRate,
-      gold, silver, bronze, recent5, streakText, bestPartner
+      gold, silver, bronze, recent5, streakText, trait, bestPartner, topRival
     };
   }
 </script>
