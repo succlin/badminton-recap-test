@@ -1714,7 +1714,6 @@
         <span style="font-size:13.5px; font-weight:800; color:#0f172a; white-space:nowrap;">🏆 历史总战绩榜</span>
         <!-- 纯净 4 核分段微晶胶囊 (杜绝重复，绝不溢出) -->
         <div class="fame-seg-control">
-          // 🟢 替换为以下新代码：
           <div class="fame-seg-scroll-container" style="overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 260px;">
             <div class="fame-seg-control" style="display: inline-flex; white-space: nowrap;">
               <button type="button" class="fame-seg-btn active" id="fameSegMedal" onclick="switchFameView('medal')">荣誉</button>
@@ -3566,7 +3565,6 @@
      ========================================================================== */
   let currentFameView = 'medal'; // 'medal' | 'efficiency' | 'attendance' | 'duo'
 
-  // 🟢 替换为以下新代码：
   function switchFameView(viewKey) {
     currentFameView = viewKey;
     const bMedal = document.getElementById('fameSegMedal');
@@ -3691,7 +3689,7 @@
         return 'fame-rank-num fame-rank-mid';
       };
 
-      // 🟢 替换为以下新代码：
+
       if (currentFameView === 'medal') {
         sortedList = rawList.sort((a, b) => {
           if (b.gold !== a.gold) return b.gold - a.gold;
@@ -4196,32 +4194,35 @@
         }
       }
 
-      // 👑 动态构建并注入前三甲 3D 微晶领奖台神殿 (支持点击直接唤起生涯战报)
-      if (podiumWrap && sortedList.length >= 3 && currentFameView !== 'duo') {
+
+      // 👑 领奖台安全门禁：仅在“荣誉”、“战力”、“出勤”榜单展示领奖台，其余高阶/单项榜单自动安全隐藏，彻底消除 undefined 乱码
+      const allowPodiumViews = ['medal', 'efficiency', 'attendance'];
+      if (podiumWrap && sortedList.length >= 3 && allowPodiumViews.includes(currentFameView)) {
         podiumWrap.style.display = 'flex';
         const p1 = sortedList[0], p2 = sortedList[1], p3 = sortedList[2];
 
         const buildPodiumHtml = (p, rankNum, slotClass) => {
-          const total = p.wins + p.losses;
-          const winRate = total > 0 ? ((p.wins / total) * 100).toFixed(1) + '%' : '0.0%';
-          const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
-
           let mainHtml = '', subDesc = '';
           if (currentFameView === 'medal') {
+            const total = (p.wins || 0) + (p.losses || 0);
+            const winRate = total > 0 ? ((p.wins / total) * 100).toFixed(1) + '%' : '0.0%';
             if (p.gold > 0) {
               mainHtml = `<span class="p-num">${p.gold}</span><span class="p-unit">冠</span>`;
             } else if (p.silver > 0) {
               mainHtml = `<span class="p-num">${p.silver}</span><span class="p-unit">亚</span>`;
             } else {
-              mainHtml = `<span class="p-num">${p.bronze}</span><span class="p-unit">季</span>`;
+              mainHtml = `<span class="p-num">${p.bronze || 0}</span><span class="p-unit">季</span>`;
             }
             subDesc = `胜率 ${winRate}`;
           } else if (currentFameView === 'efficiency') {
+            const total = (p.wins || 0) + (p.losses || 0);
+            const winRate = total > 0 ? ((p.wins / total) * 100).toFixed(1) + '%' : '0.0%';
+            const diffStr = (p.diff || 0) > 0 ? `+${p.diff}` : `${p.diff || 0}`;
             mainHtml = `<span class="p-num">${winRate}</span>`;
             subDesc = `净胜 ${diffStr}`;
-          } else {
-            mainHtml = `<span class="p-num">${p.seasonsPlayed}</span><span class="p-unit">期</span>`;
-            subDesc = `${p.wins}胜 ${p.losses}负`;
+          } else if (currentFameView === 'attendance') {
+            mainHtml = `<span class="p-num">${p.seasonsPlayed || 0}</span><span class="p-unit">期</span>`;
+            subDesc = `${p.wins || 0}胜 ${p.losses || 0}负`;
           }
 
           const badgeIcon = rankNum === 1 ? '👑' : (rankNum === 2 ? '🥈' : '🥉');
