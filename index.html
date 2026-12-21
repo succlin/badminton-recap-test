@@ -1714,10 +1714,19 @@
         <span style="font-size:13.5px; font-weight:800; color:#0f172a; white-space:nowrap;">🏆 历史总战绩榜</span>
         <!-- 纯净 4 核分段微晶胶囊 (杜绝重复，绝不溢出) -->
         <div class="fame-seg-control">
-          <button type="button" class="fame-seg-btn active" id="fameSegMedal" onclick="switchFameView('medal')">荣誉</button>
-          <button type="button" class="fame-seg-btn" id="fameSegEff" onclick="switchFameView('efficiency')">战力</button>
-          <button type="button" class="fame-seg-btn" id="fameSegAttend" onclick="switchFameView('attendance')">出勤</button>
-          <button type="button" class="fame-seg-btn" id="fameSegDuo" onclick="switchFameView('duo')">默契</button>
+          // 🟢 替换为以下新代码：
+          <div class="fame-seg-scroll-container" style="overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 260px;">
+            <div class="fame-seg-control" style="display: inline-flex; white-space: nowrap;">
+              <button type="button" class="fame-seg-btn active" id="fameSegMedal" onclick="switchFameView('medal')">荣誉</button>
+              <button type="button" class="fame-seg-btn" id="fameSegEff" onclick="switchFameView('efficiency')">战力</button>
+              <button type="button" class="fame-seg-btn" id="fameSegAttend" onclick="switchFameView('attendance')">出勤</button>
+              <button type="button" class="fame-seg-btn" id="fameSegDuo" onclick="switchFameView('duo')">默契</button>
+              <button type="button" class="fame-seg-btn" id="fameSegClutch" onclick="switchFameView('clutch')">关键战神</button>
+              <button type="button" class="fame-seg-btn" id="fameSegHandicap" onclick="switchFameView('handicap')">负重前行</button>
+              <button type="button" class="fame-seg-btn" id="fameSegEffPro" onclick="switchFameView('efficiency_pro')">攻防效率</button>
+              <button type="button" class="fame-seg-btn" id="fameSegVersatile" onclick="switchFameView('versatile')">百搭战神</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -3557,16 +3566,26 @@
      ========================================================================== */
   let currentFameView = 'medal'; // 'medal' | 'efficiency' | 'attendance' | 'duo'
 
+  // 🟢 替换为以下新代码：
   function switchFameView(viewKey) {
     currentFameView = viewKey;
     const bMedal = document.getElementById('fameSegMedal');
     const bEff = document.getElementById('fameSegEff');
     const bAttend = document.getElementById('fameSegAttend');
     const bDuo = document.getElementById('fameSegDuo');
+    const bClutch = document.getElementById('fameSegClutch');
+    const bHandicap = document.getElementById('fameSegHandicap');
+    const bEffPro = document.getElementById('fameSegEffPro');
+    const bVersatile = document.getElementById('fameSegVersatile');
+
     if (bMedal) bMedal.classList.toggle('active', viewKey === 'medal');
     if (bEff) bEff.classList.toggle('active', viewKey === 'efficiency');
     if (bAttend) bAttend.classList.toggle('active', viewKey === 'attendance');
     if (bDuo) bDuo.classList.toggle('active', viewKey === 'duo');
+    if (bClutch) bClutch.classList.toggle('active', viewKey === 'clutch');
+    if (bHandicap) bHandicap.classList.toggle('active', viewKey === 'handicap');
+    if (bEffPro) bEffPro.classList.toggle('active', viewKey === 'efficiency_pro');
+    if (bVersatile) bVersatile.classList.toggle('active', viewKey === 'versatile');
     renderHallOfFamePanel();
   }
 
@@ -3672,6 +3691,7 @@
         return 'fame-rank-num fame-rank-mid';
       };
 
+      // 🟢 替换为以下新代码：
       if (currentFameView === 'medal') {
         sortedList = rawList.sort((a, b) => {
           if (b.gold !== a.gold) return b.gold - a.gold;
@@ -3808,6 +3828,284 @@
             </tr>
           `;
         }).join('');
+
+      } else if (currentFameView === 'clutch') {
+        const clutchMap = {};
+        availableSeasons.forEach(sItem => {
+          const sData = sItem?.data;
+          const schedule = Array.isArray(sData?.schedule) ? sData.schedule : [];
+          schedule.forEach(r => {
+            [r.m1, r.m2].forEach(m => {
+              if (!m) return;
+              const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
+              if (isNaN(n1) || isNaN(n2) || (n1 === 0 && n2 === 0)) return;
+              if (Math.abs(n1 - n2) <= 2) {
+                const t1 = extractPlayers(m.t1);
+                const t2 = extractPlayers(m.t2);
+                const t1Win = n1 > n2;
+                t1.forEach(p => {
+                  if (!clutchMap[p]) clutchMap[p] = { name: p, played: 0, wins: 0, losses: 0 };
+                  clutchMap[p].played++;
+                  if (t1Win) clutchMap[p].wins++; else clutchMap[p].losses++;
+                });
+                t2.forEach(p => {
+                  if (!clutchMap[p]) clutchMap[p] = { name: p, played: 0, wins: 0, losses: 0 };
+                  clutchMap[p].played++;
+                  if (!t1Win) clutchMap[p].wins++; else clutchMap[p].losses++;
+                });
+              }
+            });
+          });
+        });
+
+        sortedList = Object.values(clutchMap)
+          .filter(c => c.played >= 1)
+          .sort((a, b) => {
+            const rateB = b.wins / b.played, rateA = a.wins / a.played;
+            if (rateB !== rateA) return rateB - rateA;
+            return b.wins - a.wins;
+          });
+
+        thead.innerHTML = `
+          <tr>
+            <th style="width: 10%; text-align: center; padding: 9px 1px;">排名</th>
+            <th style="width: 34%; text-align: left; padding: 9px 2px;">球友</th>
+            <th style="width: 18%; text-align: center; padding: 9px 1px;">关键局</th>
+            <th style="width: 18%; text-align: center; padding: 9px 1px;">胜/负</th>
+            <th style="width: 20%; text-align: right; padding: 9px 2px 9px 1px;">关键胜率</th>
+          </tr>
+        `;
+
+        if (sortedList.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:32px 0; color:#94a3b8; white-space:nowrap;">暂无分差≤2的紧咬局记录</td></tr>';
+        } else {
+          tbody.innerHTML = sortedList.map((p, idx) => {
+            const winRate = ((p.wins / p.played) * 100).toFixed(1) + '%';
+            const rankText = String(idx + 1).padStart(2, '0');
+            return `
+              <tr class="fame-clickable-row" onclick="openPlayerBioModal('${escapeAttr(p.name)}')">
+                <td style="text-align:center; padding:9px 1px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
+                <td style="text-align:left; padding:9px 2px;">
+                  <div class="fame-player-cell">
+                    ${renderPlayerAvatarTag(p.name, idx)}
+                    <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                  </div>
+                </td>
+                <td style="text-align:center; padding:9px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${p.played}场</span></td>
+                <td style="text-align:center; padding:9px 1px;"><span class="fame-mono-stat" style="color:#0f172a;">${p.wins}/${p.losses}</span></td>
+                <td style="text-align:right; padding:9px 2px 9px 1px;"><span class="fame-mono-stat stat-highlight" style="color:#ea580c;">🎯 ${winRate}</span></td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+      } else if (currentFameView === 'handicap') {
+        const handMap = {};
+        availableSeasons.forEach(sItem => {
+          const sData = sItem?.data;
+          const rules = sData?.rulesConfig || {};
+          const hMap = {};
+          if (typeof rules.handicapPlayers === 'object' && rules.handicapPlayers !== null) {
+            Object.entries(rules.handicapPlayers).forEach(([k, v]) => {
+              const s = parseInt(v, 10);
+              if (k.trim() && !isNaN(s)) hMap[k.trim()] = s;
+            });
+          } else {
+            const rawStr = String(rules.handicapPlayer || sData?.vipNames || '').trim();
+            if (rawStr) {
+              rawStr.split(/[,，、\n]+/).forEach(item => {
+                const trimmed = item.trim();
+                if (!trimmed) return;
+                if (trimmed.includes(':') || trimmed.includes('：')) {
+                  const [pName, pScore] = trimmed.split(/[:：]/);
+                  const score = parseInt(pScore, 10);
+                  if (pName.trim()) hMap[pName.trim()] = isNaN(score) ? 12 : score;
+                } else {
+                  hMap[trimmed] = 12;
+                }
+              });
+            }
+          }
+
+          const schedule = Array.isArray(sData?.schedule) ? sData.schedule : [];
+          schedule.forEach(r => {
+            [r.m1, r.m2].forEach(m => {
+              if (!m) return;
+              const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
+              if (isNaN(n1) || isNaN(n2) || (n1 === 0 && n2 === 0)) return;
+              const t1 = extractPlayers(m.t1);
+              const t2 = extractPlayers(m.t2);
+              const t1Win = n1 > n2;
+
+              t1.forEach(p => {
+                if (hMap[p] && hMap[p] > 0) {
+                  if (!handMap[p]) handMap[p] = { name: p, handicapSum: 0, played: 0, wins: 0 };
+                  handMap[p].handicapSum += hMap[p];
+                  handMap[p].played++;
+                  if (t1Win) handMap[p].wins++;
+                }
+              });
+              t2.forEach(p => {
+                if (hMap[p] && hMap[p] > 0) {
+                  if (!handMap[p]) handMap[p] = { name: p, handicapSum: 0, played: 0, wins: 0 };
+                  handMap[p].handicapSum += hMap[p];
+                  handMap[p].played++;
+                  if (!t1Win) handMap[p].wins++;
+                }
+              });
+            });
+          });
+        });
+
+        sortedList = Object.values(handMap).sort((a, b) => b.handicapSum - a.handicapSum || b.played - a.played);
+
+        thead.innerHTML = `
+          <tr>
+            <th style="width: 10%; text-align: center; padding: 9px 1px;">排名</th>
+            <th style="width: 34%; text-align: left; padding: 9px 2px;">特选种子</th>
+            <th style="width: 18%; text-align: center; padding: 9px 1px;">负重场次</th>
+            <th style="width: 18%; text-align: center; padding: 9px 1px;">让分胜率</th>
+            <th style="width: 20%; text-align: right; padding: 9px 2px 9px 1px;">累计让分值</th>
+          </tr>
+        `;
+
+        if (sortedList.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:32px 0; color:#94a3b8; white-space:nowrap;">暂无带让分负重的对局记录</td></tr>';
+        } else {
+          tbody.innerHTML = sortedList.map((p, idx) => {
+            const winRate = p.played > 0 ? ((p.wins / p.played) * 100).toFixed(1) + '%' : '0.0%';
+            const rankText = String(idx + 1).padStart(2, '0');
+            return `
+              <tr class="fame-clickable-row" onclick="openPlayerBioModal('${escapeAttr(p.name)}')">
+                <td style="text-align:center; padding:9px 1px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
+                <td style="text-align:left; padding:9px 2px;">
+                  <div class="fame-player-cell">
+                    ${renderPlayerAvatarTag(p.name, idx)}
+                    <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                  </div>
+                </td>
+                <td style="text-align:center; padding:9px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${p.played}场</span></td>
+                <td style="text-align:center; padding:9px 1px;"><span class="fame-mono-stat" style="color:#047857;">${winRate}</span></td>
+                <td style="text-align:right; padding:9px 2px 9px 1px;"><span class="fame-mono-stat stat-highlight" style="color:#d97706;">🏋️ 让${p.handicapSum}分</span></td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+      } else if (currentFameView === 'efficiency_pro') {
+        sortedList = rawList.filter(p => (p.wins + p.losses) >= 2).sort((a, b) => {
+          const avgA = a.seasonsPlayed > 0 ? (a.diff / (a.wins + a.losses)) : 0;
+          const avgB = b.seasonsPlayed > 0 ? (b.diff / (b.wins + b.losses)) : 0;
+          return avgB - avgA || b.diff - a.diff;
+        });
+
+        thead.innerHTML = `
+          <tr>
+            <th style="width: 10%; text-align: center; padding: 9px 1px;">排名</th>
+            <th style="width: 34%; text-align: left; padding: 9px 2px;">球友</th>
+            <th style="width: 18%; text-align: center; padding: 9px 1px;">总场次</th>
+            <th style="width: 18%; text-align: center; padding: 9px 1px;">总净胜分</th>
+            <th style="width: 20%; text-align: right; padding: 9px 2px 9px 1px;">场均净胜</th>
+          </tr>
+        `;
+
+        tbody.innerHTML = sortedList.map((p, idx) => {
+          const total = p.wins + p.losses;
+          const avgDiff = total > 0 ? (p.diff / total).toFixed(1) : '0.0';
+          const avgStr = Number(avgDiff) > 0 ? `+${avgDiff}` : `${avgDiff}`;
+          const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
+          const rankText = String(idx + 1).padStart(2, '0');
+
+          return `
+            <tr class="fame-clickable-row" onclick="openPlayerBioModal('${escapeAttr(p.name)}')">
+              <td style="text-align:center; padding:9px 1px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
+              <td style="text-align:left; padding:9px 2px;">
+                <div class="fame-player-cell">
+                  ${renderPlayerAvatarTag(p.name, idx)}
+                  <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                </div>
+              </td>
+              <td style="text-align:center; padding:9px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${total}场</span></td>
+              <td style="text-align:center; padding:9px 1px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'};">${diffStr}</span></td>
+              <td style="text-align:right; padding:9px 2px 9px 1px;"><span class="fame-mono-stat stat-highlight" style="color:#0284c7;">🚀 ${avgStr}分</span></td>
+            </tr>
+          `;
+        }).join('');
+
+      } else if (currentFameView === 'versatile') {
+        const soloMap = {};
+        availableSeasons.forEach(sItem => {
+          const sData = sItem?.data;
+          const schedule = Array.isArray(sData?.schedule) ? sData.schedule : [];
+          schedule.forEach(r => {
+            [r.m1, r.m2].forEach(m => {
+              if (!m) return;
+              const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
+              if (isNaN(n1) || isNaN(n2) || (n1 === 0 && n2 === 0)) return;
+              const t1 = extractPlayers(m.t1);
+              const t2 = extractPlayers(m.t2);
+              const t1Win = n1 > n2;
+
+              if (t1.length === 2) {
+                [ { p: t1[0], partner: t1[1], win: t1Win }, { p: t1[1], partner: t1[0], win: t1Win } ].forEach(({ p, partner, win }) => {
+                  if (!soloMap[p]) soloMap[p] = { name: p, partners: new Set(), wins: 0, played: 0 };
+                  soloMap[p].partners.add(partner);
+                  soloMap[p].played++;
+                  if (win) soloMap[p].wins++;
+                });
+              }
+              if (t2.length === 2) {
+                [ { p: t2[0], partner: t2[1], win: !t1Win }, { p: t2[1], partner: t2[0], win: !t1Win } ].forEach(({ p, partner, win }) => {
+                  if (!soloMap[p]) soloMap[p] = { name: p, partners: new Set(), wins: 0, played: 0 };
+                  soloMap[p].partners.add(partner);
+                  soloMap[p].played++;
+                  if (win) soloMap[p].wins++;
+                });
+              }
+            });
+          });
+        });
+
+        sortedList = Object.values(soloMap)
+          .map(item => ({ name: item.name, partnerCount: item.partners.size, played: item.played, wins: item.wins, rate: item.played > 0 ? item.wins / item.played : 0 }))
+          .filter(i => i.partnerCount >= 2)
+          .sort((a, b) => b.partnerCount - a.partnerCount || b.rate - a.rate);
+
+        thead.innerHTML = `
+          <tr>
+            <th style="width: 10%; text-align: center; padding: 9px 1px;">排名</th>
+            <th style="width: 34%; text-align: left; padding: 9px 2px;">球友</th>
+            <th style="width: 18%; text-align: center; padding: 9px 1px;">搭档人数</th>
+            <th style="width: 18%; text-align: center; padding: 9px 1px;">双打胜率</th>
+            <th style="width: 20%; text-align: right; padding: 9px 2px 9px 1px;">百搭指数</th>
+          </tr>
+        `;
+
+        if (sortedList.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:32px 0; color:#94a3b8; white-space:nowrap;">暂无多搭档双打记录</td></tr>';
+        } else {
+          tbody.innerHTML = sortedList.map((p, idx) => {
+            const winRate = ((p.wins / p.played) * 100).toFixed(1) + '%';
+            const rankText = String(idx + 1).padStart(2, '0');
+            return `
+              <tr class="fame-clickable-row" onclick="openPlayerBioModal('${escapeAttr(p.name)}')">
+                <td style="text-align:center; padding:9px 1px;"><span class="${getRankNumClass(idx)}">${rankText}</span></td>
+                <td style="text-align:left; padding:9px 2px;">
+                  <div class="fame-player-cell">
+                    ${renderPlayerAvatarTag(p.name, idx)}
+                    <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                  </div>
+                </td>
+                <td style="text-align:center; padding:9px 1px;"><span class="fame-mono-stat" style="color:#b45309; font-weight:600;">${p.partnerCount}人</span></td>
+                <td style="text-align:center; padding:9px 1px;"><span class="fame-mono-stat" style="color:#047857;">${winRate}</span></td>
+                <td style="text-align:right; padding:9px 2px 9px 1px;"><span class="fame-mono-stat stat-highlight" style="color:#7c3aed;">🧩 满分百搭</span></td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+      } else if (currentFameView === 'duo') {
+        const duoMap = {};
 
       } else if (currentFameView === 'duo') {
         const duoMap = {};
