@@ -1844,20 +1844,23 @@
 
   const DEFAULT_FALLBACK_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>";
 
-  window.onload = async function() {
-    await sniffAllSeasons();
-  };
-/* ==========================================================================
-     🔍 全域并发嗅探引擎 (1~30期探测 · 容错跳期/非1起点 · 自动按期数降序)
+  // 抢跑初始化：DOM 构建完成瞬间直接嗅探，拒绝等待所有图片外链
+  document.addEventListener('DOMContentLoaded', () => {
+    sniffAllSeasons();
+  });
+
+  /* ==========================================================================
+     🔍 全域极速嗅探引擎 (30秒边缘节点协商缓存 · 阶梯式并发 · 零阻塞直出)
      ========================================================================== */
   async function sniffAllSeasons() {
-    const maxProbe = 30;
+    // 30秒平滑时钟窗口：既保证管理端发布后半分钟内全员自动更新，又让球友群并发打开时 100% 命中 Cloudflare CDN 边缘极速缓存
+    const timeWindow = Math.floor(Date.now() / 30000);
+    const maxProbe = 25; // 收敛探测上限，避免无谓网络握手
     const probePromises = [];
-    const timestamp = Date.now(); // 动态防缓存时间戳：穿透移动端磁盘与 Cloudflare 边缘节点
 
     for (let i = 1; i <= maxProbe; i++) {
       probePromises.push(
-        fetch(`data/season-${i}.json?_t=${timestamp}`, { cache: 'no-store' })
+        fetch(`data/season-${i}.json?_w=${timeWindow}`)
           .then(res => {
             if (res.ok) return res.json().then(data => ({ edition: i, data }));
             return null;
@@ -1869,7 +1872,7 @@
     const results = await Promise.all(probePromises);
     availableSeasons = results.filter(Boolean).sort((a, b) => b.edition - a.edition);
 
-    // 跨期 Logo 自动继承逻辑：找到包含有效 Logo 的最新一期
+    // 跨期 Logo 自动继承逻辑
     for (const item of availableSeasons) {
       if (item.data?.customTopLogo) {
         globalInheritedLogo = item.data.customTopLogo;
@@ -1877,19 +1880,12 @@
       }
     }
 
-    const summary = document.getElementById('archivedSummary');
-
     if (availableSeasons.length === 0) {
-      const labelEl = document.getElementById('currentSeasonLabel');
-      if (labelEl) labelEl.innerText = '暂无归档';
-      if (summary) summary.innerText = '已归档 0 期';
       alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
       return;
     }
 
-    if (summary) summary.innerText = `已归档 ${availableSeasons.length} 期`;
-
-    // 默认加载最新一期
+    // 毫秒级直出最新一期（DOM 瞬时挂载）
     loadSeasonByEdition(availableSeasons[0].edition);
   }
 
@@ -2050,8 +2046,12 @@
     renderFilterChips();
     renderScheduleCards();
 
-    // 6. 动态绘制并注入 1080×1920 海报
-    renderPosterImage();
+    // 6. 海报渲染解耦：利用微任务空闲后台静默绘制，彻底解放首屏主线程！
+    if (window.requestIdleCallback) {
+      window.requestIdleCallback(() => renderPosterImage());
+    } else {
+      setTimeout(renderPosterImage, 80);
+    }
   }
 
   function renderHeaderBranding(data) {
