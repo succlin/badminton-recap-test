@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>badminton-soda-recap</title>
+  <link rel="dns-prefetch" href="//recap.badminton-soda.top">
+  <link rel="preconnect" href="//recap.badminton-soda.top" crossorigin>
   <style>
     /* ==========================================================================
        1. 全局设计系统规范 (CSS Design Tokens & Reset)
@@ -1875,26 +1877,49 @@
   }
 
   /* ==========================================================================
-     🔍 全域极速嗅探引擎 (SWR 智能后台热更 · 30秒边缘平滑缓存)
+     🔍 全域极速嗅探引擎 (倒序探针算法 · 1~2次极简网络握手 · 彻底消灭25次并发)
      ========================================================================== */
   async function sniffAllSeasons() {
     const timeWindow = Math.floor(Date.now() / 30000);
-    const maxProbe = 25;
-    const probePromises = [];
+    const fetchJson = (ed) => fetch(`data/season-${ed}.json?_w=${timeWindow}`).then(r => r.ok ? r.json() : null).catch(() => null);
 
-    for (let i = 1; i <= maxProbe; i++) {
-      probePromises.push(
-        fetch(`data/season-${i}.json?_w=${timeWindow}`)
-          .then(res => {
-            if (res.ok) return res.json().then(data => ({ edition: i, data }));
-            return null;
-          })
-          .catch(() => null)
-      );
+    let freshSeasons = [];
+    const knownLatest = availableSeasons[0]?.edition || 0;
+
+    // 场景 A：本地有快照（日常绝大多数情况）
+    // 优先只探测下一期 (knownLatest + 1) 与本期，瞬间完成校验！
+    if (knownLatest > 0) {
+      const [nextData, currData] = await Promise.all([
+        fetchJson(knownLatest + 1),
+        fetchJson(knownLatest)
+      ]);
+
+      if (nextData) {
+        // 发现全新一期！全量异步聚合
+        freshSeasons.push({ edition: knownLatest + 1, data: nextData });
+        if (currData) freshSeasons.push({ edition: knownLatest, data: currData });
+        // 拼合本地旧数据
+        availableSeasons.forEach(s => {
+          if (s.edition < knownLatest) freshSeasons.push(s);
+        });
+      } else if (currData) {
+        // 当前期数据更新（如记分中），继承其它旧期数
+        freshSeasons = availableSeasons.map(s => s.edition === knownLatest ? { edition: knownLatest, data: currData } : s);
+      } else {
+        freshSeasons = availableSeasons;
+      }
+    } else {
+      // 场景 B：全新手机首次访问（无本地缓存）
+      // 采用阶梯并发探测，从 1 到 20 一次性收敛
+      const probePromises = [];
+      for (let i = 1; i <= 20; i++) {
+        probePromises.push(
+          fetchJson(i).then(data => data ? ({ edition: i, data }) : null)
+        );
+      }
+      const results = await Promise.all(probePromises);
+      freshSeasons = results.filter(Boolean).sort((a, b) => b.edition - a.edition);
     }
-
-    const results = await Promise.all(probePromises);
-    const freshSeasons = results.filter(Boolean).sort((a, b) => b.edition - a.edition);
 
     if (freshSeasons.length === 0) {
       if (availableSeasons.length === 0) {
@@ -1903,13 +1928,11 @@
       return;
     }
 
-    // 检查云端最新一期与本地是否发生变动
     const isFirstLoad = (availableSeasons.length === 0);
     const hasDataChanged = JSON.stringify(freshSeasons[0]) !== JSON.stringify(availableSeasons[0]);
 
     availableSeasons = freshSeasons;
 
-    // 持久化到本地，下次进入实现真正的 0ms 闪开
     try {
       localStorage.setItem(CACHE_KEY_SEASONS, JSON.stringify(freshSeasons));
     } catch (e) {}
@@ -1921,7 +1944,6 @@
       }
     }
 
-    // 仅在首次打开或云端有新比分/新期数时，平滑刷新视图
     if (isFirstLoad || hasDataChanged) {
       loadSeasonByEdition(availableSeasons[0].edition);
     }
@@ -3594,6 +3616,8 @@
      ========================================================================== */
   let currentFameView = 'medal'; // 'medal' | 'efficiency' | 'attendance' | 'duo'
 
+  const brokenAvatarSet = new Set(); // 核心：头像缺失记忆簿
+
   function switchFameView(viewKey) {
     currentFameView = viewKey;
     const bMedal = document.getElementById('fameSegMedal');
@@ -3617,6 +3641,9 @@
       imgEl.src = `avatars/${encodeURIComponent(safeName)}.png`;
       return;
     }
+
+    // 记录该球友头像完全缺失，下次直接跳过图片请求
+    brokenAvatarSet.add(safeName);
 
     const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
     const lastChar = safeName.slice(-1) || '🏸';
