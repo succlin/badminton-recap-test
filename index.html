@@ -448,6 +448,8 @@
       border-bottom: 1px solid rgba(226, 232, 240, 0.7);
       background: transparent !important;
       transition: background-color 0.15s ease;
+    content-visibility: auto; /* 核心黑科技：屏幕外对阵节点自动跳过渲染 */
+      contain-intrinsic-size: 0 74px; /* 预占位防止滚动跳跃 */
     }
     .match-fixture-row:last-child {
       border-bottom: none;
@@ -1844,18 +1846,40 @@
 
   const DEFAULT_FALLBACK_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>";
 
-  // 抢跑初始化：DOM 构建完成瞬间直接嗅探，拒绝等待所有图片外链
+  const CACHE_KEY_SEASONS = 'soda_recap_cache_v1';
+
+  // 🚀 核心飞跃：DOM 一就绪，0ms 立即从本地读缓存，瞬间把整页界面亮起！
   document.addEventListener('DOMContentLoaded', () => {
+    hydrateFromLocalSnapshot();
     sniffAllSeasons();
   });
 
+  function hydrateFromLocalSnapshot() {
+    try {
+      const cached = localStorage.getItem(CACHE_KEY_SEASONS);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          availableSeasons = parsed;
+          for (const item of availableSeasons) {
+            if (item.data?.customTopLogo) {
+              globalInheritedLogo = item.data.customTopLogo;
+              break;
+            }
+          }
+          // 0ms 瞬间把页面铺满（用户完全感知不到等网络！）
+          loadSeasonByEdition(availableSeasons[0].edition);
+        }
+      }
+    } catch (e) {}
+  }
+
   /* ==========================================================================
-     🔍 全域极速嗅探引擎 (30秒边缘节点协商缓存 · 阶梯式并发 · 零阻塞直出)
+     🔍 全域极速嗅探引擎 (SWR 智能后台热更 · 30秒边缘平滑缓存)
      ========================================================================== */
   async function sniffAllSeasons() {
-    // 30秒平滑时钟窗口：既保证管理端发布后半分钟内全员自动更新，又让球友群并发打开时 100% 命中 Cloudflare CDN 边缘极速缓存
     const timeWindow = Math.floor(Date.now() / 30000);
-    const maxProbe = 25; // 收敛探测上限，避免无谓网络握手
+    const maxProbe = 25;
     const probePromises = [];
 
     for (let i = 1; i <= maxProbe; i++) {
@@ -1870,9 +1894,26 @@
     }
 
     const results = await Promise.all(probePromises);
-    availableSeasons = results.filter(Boolean).sort((a, b) => b.edition - a.edition);
+    const freshSeasons = results.filter(Boolean).sort((a, b) => b.edition - a.edition);
 
-    // 跨期 Logo 自动继承逻辑
+    if (freshSeasons.length === 0) {
+      if (availableSeasons.length === 0) {
+        alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
+      }
+      return;
+    }
+
+    // 检查云端最新一期与本地是否发生变动
+    const isFirstLoad = (availableSeasons.length === 0);
+    const hasDataChanged = JSON.stringify(freshSeasons[0]) !== JSON.stringify(availableSeasons[0]);
+
+    availableSeasons = freshSeasons;
+
+    // 持久化到本地，下次进入实现真正的 0ms 闪开
+    try {
+      localStorage.setItem(CACHE_KEY_SEASONS, JSON.stringify(freshSeasons));
+    } catch (e) {}
+
     for (const item of availableSeasons) {
       if (item.data?.customTopLogo) {
         globalInheritedLogo = item.data.customTopLogo;
@@ -1880,13 +1921,10 @@
       }
     }
 
-    if (availableSeasons.length === 0) {
-      alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
-      return;
+    // 仅在首次打开或云端有新比分/新期数时，平滑刷新视图
+    if (isFirstLoad || hasDataChanged) {
+      loadSeasonByEdition(availableSeasons[0].edition);
     }
-
-    // 毫秒级直出最新一期（DOM 瞬时挂载）
-    loadSeasonByEdition(availableSeasons[0].edition);
   }
 
   /* ==========================================================================
@@ -2362,6 +2400,8 @@
              style="${filterBorder}"
              src="avatars/${encodeURIComponent(safeName)}.jpg" 
              alt="${escapeAttr(safeName)}" 
+             loading="lazy" 
+             decoding="async"
              data-stage="jpg"
              onerror="handleAvatarError(this, '${escapeAttr(safeName)}', -1)">
         <span class="fixture-slot-name" style="${highlightNameStyle}">${escapeHtml(safeName)}</span>
