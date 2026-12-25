@@ -1939,17 +1939,95 @@
 
   const DEFAULT_FALLBACK_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>";
 
-  window.onload = async function() {
-    await sniffAllSeasons();
+  /* ==========================================================================
+     💾 原生 Cache API 真实头像二进制持久化引擎 (零Base64膨胀 · 永久离线直出)
+     ========================================================================== */
+  const AVATAR_CACHE_NAME = 'badminton-soda-avatars-v1';
+  const SWR_DATA_STORAGE_KEY = 'BADMINTON_SODA_SWR_CACHE';
+
+  // 打开本地持久化沙盒
+  async function getAvatarCache() {
+    if ('caches' in window) {
+      try { return await caches.open(AVATAR_CACHE_NAME); } catch (e) {}
+    }
+    return null;
+  }
+
+  // 尝试从本地持久化沙盒秒级获取头像 Blob URL
+  async function getCachedAvatarUrl(name) {
+    const cache = await getAvatarCache();
+    if (!cache) return null;
+    const safeName = encodeURIComponent(String(name || '').trim());
+    try {
+      let res = await cache.match(`avatars/${safeName}.jpg`);
+      if (!res) res = await cache.match(`avatars/${safeName}.png`);
+      if (res) {
+        const blob = await res.blob();
+        return URL.createObjectURL(blob);
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  // 从 GitHub 仓库抓取真实头像并永久存入本地 Cache 沙盒 (绝不使用名字首字)
+  async function fetchAndCacheAvatar(name, imgElement) {
+    const safeName = encodeURIComponent(String(name || '').trim());
+    const cache = await getAvatarCache();
+
+    const tryFetch = async (url) => {
+      try {
+        const resp = await fetch(url);
+        if (resp.ok) {
+          if (cache) {
+            // 克隆一份写入持久化沙盒
+            cache.put(url, resp.clone()).catch(() => {});
+          }
+          const blob = await resp.blob();
+          return URL.createObjectURL(blob);
+        }
+      } catch (e) {}
+      return null;
+    };
+
+    // 优先拉取 jpg，若无则拉取 png
+    let finalUrl = await tryFetch(`avatars/${safeName}.jpg`);
+    if (!finalUrl) {
+      finalUrl = await tryFetch(`avatars/${safeName}.png`);
+    }
+
+    if (finalUrl && imgElement) {
+      imgElement.src = finalUrl;
+    }
+  }
+
+  /* ==========================================================================
+     🚀 首屏 SWR 秒开驱动引擎 (第0毫秒瞬开本地快照 ➔ 后台极速验证最新期)
+     ========================================================================== */
+  window.onload = function() {
+    // 1. 第 0 毫秒：极速恢复本地快照，瞬间点亮界面，绝不白屏！
+    try {
+      const cachedSnapshot = localStorage.getItem(SWR_DATA_STORAGE_KEY);
+      if (cachedSnapshot) {
+        const parsed = JSON.parse(cachedSnapshot);
+        if (parsed && Array.isArray(parsed.seasons) && parsed.seasons.length > 0) {
+          availableSeasons = parsed.seasons;
+          globalInheritedLogo = parsed.globalInheritedLogo || '';
+          loadSeasonByEdition(availableSeasons[0].edition);
+        }
+      }
+    } catch (e) {}
+
+    // 2. 后台并行通道：极速嗅探线上最新数据并平滑校准
+    sniffAllSeasons();
   };
-/* ==========================================================================
+
+  /* ==========================================================================
      🔍 极速双阶嗅探引擎 (首屏最新期秒开 ➔ 后台静默预加载历史数据)
      ========================================================================== */
   async function sniffAllSeasons() {
     const timestamp = Date.now();
     const maxProbe = 30;
 
-    // 单期抓取辅助函数
     const fetchSingleEdition = async (ed) => {
       try {
         const res = await fetch(`data/season-${ed}.json?_t=${timestamp}`, { cache: 'no-store' });
@@ -1961,8 +2039,6 @@
       return null;
     };
 
-    // 阶段 ①：逆向优先探测最新期（采用 4 路并发倒序阶梯扫描，快速捕获最新期）
-    // 大多数情况下最新期在 10~30 之间，分小批次逆向探测，避免瞬间打满并发队列
     let latestFound = null;
     const batchSize = 6;
     const allFoundMap = new Map();
@@ -1978,25 +2054,25 @@
       valid.forEach(item => allFoundMap.set(item.edition, item));
 
       if (valid.length > 0 && !latestFound) {
-        // 锁定当前探测到的绝对最新一期
         valid.sort((a, b) => b.edition - a.edition);
         latestFound = valid[0];
 
-        // 立即点亮首屏！不再等待其余几十个请求
         availableSeasons = Array.from(allFoundMap.values()).sort((a, b) => b.edition - a.edition);
         if (latestFound.data?.customTopLogo) {
           globalInheritedLogo = latestFound.data.customTopLogo;
         }
+
+        // 线上最新数据就绪，刷新当前界面并自动写入本地快照
         loadSeasonByEdition(latestFound.edition);
       }
     }
 
-    if (allFoundMap.size === 0) {
+    if (allFoundMap.size === 0 && availableSeasons.length === 0) {
       alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
       return;
     }
 
-    // 阶段 ②：后台完整静默归档期数合并与总榜全量数据就绪
+    // 后台完整归档期数合并
     availableSeasons = Array.from(allFoundMap.values()).sort((a, b) => b.edition - a.edition);
     for (const item of availableSeasons) {
       if (item.data?.customTopLogo) {
@@ -2005,7 +2081,14 @@
       }
     }
 
-    // 若当前在总榜 Tab，则平滑无缝刷新一次完整天梯
+    // 更新本地极速秒开快照
+    try {
+      localStorage.setItem(SWR_DATA_STORAGE_KEY, JSON.stringify({
+        seasons: availableSeasons,
+        globalInheritedLogo: globalInheritedLogo
+      }));
+    } catch (e) {}
+
     if (currentActiveTab === 'fame') {
       renderHallOfFamePanel();
     }
@@ -2487,8 +2570,8 @@
              style="${filterBorder}"
              src="avatars/${encodeURIComponent(safeName)}.jpg" 
              alt="${escapeAttr(safeName)}" 
-             data-stage="jpg"
-             onerror="handleAvatarError(this, '${escapeAttr(safeName)}', -1)">
+             onload="cacheAvatarOnLoad(this, '${escapeAttr(safeName)}')"
+             onerror="handleAvatarFetchFallback(this, '${escapeAttr(safeName)}')">
         <span class="fixture-slot-name" style="${highlightNameStyle}">${escapeHtml(safeName)}</span>
       </div>
     `;
@@ -3692,38 +3775,33 @@
     renderHallOfFamePanel();
   }
 
-  function handleAvatarError(imgEl, name, rankIdx) {
+  // 头像加载成功时，自动将真实二进制固化到本地持久化沙盒
+  async function cacheAvatarOnLoad(imgEl, name) {
+    if (!imgEl || !imgEl.src || imgEl.src.startsWith('blob:')) return;
+    const cache = await getAvatarCache();
+    if (cache) {
+      try {
+        const response = await fetch(imgEl.src);
+        if (response.ok) {
+          cache.put(imgEl.src, response).catch(() => {});
+        }
+      } catch (e) {}
+    }
+  }
+
+  // 严禁名字首字！依次从仓库拉取真实头像（.jpg ➔ .png），并自动写入本地沙盒
+  function handleAvatarFetchFallback(imgEl, name) {
     if (!imgEl) return;
+    const safeName = encodeURIComponent(String(name || '').trim());
     const stage = imgEl.getAttribute('data-stage') || 'jpg';
-    const safeName = String(name || '').trim();
 
     if (stage === 'jpg') {
       imgEl.setAttribute('data-stage', 'png');
-      imgEl.src = `avatars/${encodeURIComponent(safeName)}.png`;
-      return;
-    }
-
-    const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
-    const lastChar = safeName.slice(-1) || '🏸';
-
-    const palettes = [
-      'linear-gradient(135deg, #059669, #064e3b)',
-      'linear-gradient(135deg, #0284c7, #0369a1)',
-      'linear-gradient(135deg, #d97706, #92400e)',
-      'linear-gradient(135deg, #7c3aed, #5b21b6)',
-      'linear-gradient(135deg, #e11d48, #9f1239)'
-    ];
-    let hash = 0;
-    for (let i = 0; i < safeName.length; i++) hash = safeName.charCodeAt(i) + ((hash << 5) - hash);
-    const bgGrad = palettes[Math.abs(hash) % palettes.length];
-
-    const span = document.createElement('span');
-    span.className = `fame-player-avatar ${haloCls}`;
-    span.style.background = bgGrad;
-    span.innerText = lastChar;
-
-    if (imgEl.parentNode) {
-      imgEl.parentNode.replaceChild(span, imgEl);
+      imgEl.src = `avatars/${safeName}.png`;
+    } else {
+      // 若 jpg 与 png 首次探测失败，调用强制重搜通道再次深度向仓库确认并固化
+      imgEl.removeAttribute('onerror');
+      fetchAndCacheAvatar(name, imgEl);
     }
   }
 
@@ -3736,7 +3814,8 @@
            src="avatars/${encodeURIComponent(safeName)}.jpg" 
            alt="${escapeAttr(safeName)}" 
            data-stage="jpg"
-           onerror="handleAvatarError(this, '${escapeAttr(safeName)}', ${rankIdx})">
+           onload="cacheAvatarOnLoad(this, '${escapeAttr(safeName)}')"
+           onerror="handleAvatarFetchFallback(this, '${escapeAttr(safeName)}')">
     `;
   }
 
