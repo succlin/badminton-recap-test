@@ -1943,28 +1943,61 @@
     await sniffAllSeasons();
   };
 /* ==========================================================================
-     🔍 全域并发嗅探引擎 (1~30期探测 · 容错跳期/非1起点 · 自动按期数降序)
+     🔍 极速双阶嗅探引擎 (首屏最新期秒开 ➔ 后台静默预加载历史数据)
      ========================================================================== */
   async function sniffAllSeasons() {
+    const timestamp = Date.now();
     const maxProbe = 30;
-    const probePromises = [];
-    const timestamp = Date.now(); // 动态防缓存时间戳：穿透移动端磁盘与 Cloudflare 边缘节点
 
-    for (let i = 1; i <= maxProbe; i++) {
-      probePromises.push(
-        fetch(`data/season-${i}.json?_t=${timestamp}`, { cache: 'no-store' })
-          .then(res => {
-            if (res.ok) return res.json().then(data => ({ edition: i, data }));
-            return null;
-          })
-          .catch(() => null)
-      );
+    // 单期抓取辅助函数
+    const fetchSingleEdition = async (ed) => {
+      try {
+        const res = await fetch(`data/season-${ed}.json?_t=${timestamp}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          return { edition: ed, data };
+        }
+      } catch (e) {}
+      return null;
+    };
+
+    // 阶段 ①：逆向优先探测最新期（采用 4 路并发倒序阶梯扫描，快速捕获最新期）
+    // 大多数情况下最新期在 10~30 之间，分小批次逆向探测，避免瞬间打满并发队列
+    let latestFound = null;
+    const batchSize = 6;
+    const allFoundMap = new Map();
+
+    for (let top = maxProbe; top >= 1; top -= batchSize) {
+      const batchEditions = [];
+      for (let i = top; i > Math.max(0, top - batchSize); i--) {
+        batchEditions.push(i);
+      }
+      const batchResults = await Promise.all(batchEditions.map(fetchSingleEdition));
+      const valid = batchResults.filter(Boolean);
+
+      valid.forEach(item => allFoundMap.set(item.edition, item));
+
+      if (valid.length > 0 && !latestFound) {
+        // 锁定当前探测到的绝对最新一期
+        valid.sort((a, b) => b.edition - a.edition);
+        latestFound = valid[0];
+
+        // 立即点亮首屏！不再等待其余几十个请求
+        availableSeasons = Array.from(allFoundMap.values()).sort((a, b) => b.edition - a.edition);
+        if (latestFound.data?.customTopLogo) {
+          globalInheritedLogo = latestFound.data.customTopLogo;
+        }
+        loadSeasonByEdition(latestFound.edition);
+      }
     }
 
-    const results = await Promise.all(probePromises);
-    availableSeasons = results.filter(Boolean).sort((a, b) => b.edition - a.edition);
+    if (allFoundMap.size === 0) {
+      alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
+      return;
+    }
 
-    // 跨期 Logo 自动继承逻辑：找到包含有效 Logo 的最新一期
+    // 阶段 ②：后台完整静默归档期数合并与总榜全量数据就绪
+    availableSeasons = Array.from(allFoundMap.values()).sort((a, b) => b.edition - a.edition);
     for (const item of availableSeasons) {
       if (item.data?.customTopLogo) {
         globalInheritedLogo = item.data.customTopLogo;
@@ -1972,20 +2005,10 @@
       }
     }
 
-    const summary = document.getElementById('archivedSummary');
-
-    if (availableSeasons.length === 0) {
-      const labelEl = document.getElementById('currentSeasonLabel');
-      if (labelEl) labelEl.innerText = '暂无归档';
-      if (summary) summary.innerText = '已归档 0 期';
-      alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
-      return;
+    // 若当前在总榜 Tab，则平滑无缝刷新一次完整天梯
+    if (currentActiveTab === 'fame') {
+      renderHallOfFamePanel();
     }
-
-    if (summary) summary.innerText = `已归档 ${availableSeasons.length} 期`;
-
-    // 默认加载最新一期
-    loadSeasonByEdition(availableSeasons[0].edition);
   }
 
   /* ==========================================================================
@@ -2145,8 +2168,14 @@
     renderFilterChips();
     renderScheduleCards();
 
-    // 6. 动态绘制并注入 1080×1920 海报
-    renderPosterImage();
+    // 6. 异步延时微任务化生成海报，让首屏交互立即丝滑响应
+    setTimeout(() => {
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(() => renderPosterImage());
+      } else {
+        renderPosterImage();
+      }
+    }, 120);
   }
 
   function renderHeaderBranding(data) {
