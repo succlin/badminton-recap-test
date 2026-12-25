@@ -179,10 +179,10 @@
       margin-top: 10px;
       display: flex;
       align-items: center;
-      background: rgba(0, 0, 0, 0.12);
-      border-radius: 99px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 3px 6px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 4px 0;
       overflow: hidden;
       user-select: none;
       position: relative;
@@ -194,17 +194,17 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 28px;
+      width: 24px;
       z-index: 3;
       pointer-events: none;
     }
     .top-marquee-container::before {
       left: 0;
-      background: linear-gradient(90deg, rgba(4, 47, 46, 0.95), transparent);
+      background: linear-gradient(90deg, #042f2e, transparent);
     }
     .top-marquee-container::after {
       right: 0;
-      background: linear-gradient(270deg, rgba(4, 47, 46, 0.95), transparent);
+      background: linear-gradient(270deg, #042f2e, transparent);
     }
 
     .marquee-track-mask {
@@ -221,7 +221,7 @@
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
       perspective: 1000;
-      animation: marqueeScroll 30s linear infinite;
+      animation: marqueeScroll 28s linear infinite;
     }
 
     .top-marquee-container:hover .marquee-track {
@@ -236,39 +236,36 @@
     .marquee-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.72);
+      gap: 5px;
+      font-size: 12px;
       white-space: nowrap;
-      font-weight: 400;
     }
 
-    /* 一级微晶胶囊 */
-    .mq-badge {
+    /* 纯文本语义前缀（零外框、零填充背景） */
+    .mq-tag {
       display: inline-flex;
       align-items: center;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1.5px 6px;
-      border-radius: 4px;
-      line-height: 1.2;
-      letter-spacing: 0.3px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      background: none !important;
+      border: none !important;
+      padding: 0 !important;
     }
-    .mq-badge-gold { background: rgba(245, 158, 11, 0.22); color: #fde047; border: 1px solid rgba(253, 224, 71, 0.35); }
-    .mq-badge-silver { background: rgba(226, 232, 240, 0.18); color: #f1f5f9; border: 1px solid rgba(226, 232, 240, 0.3); }
-    .mq-badge-green { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(110, 231, 183, 0.35); }
-    .mq-badge-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(252, 165, 165, 0.35); }
+    .mq-tag-green { color: #6ee7b7; }
+    .mq-tag-gold { color: #fde047; }
+    .mq-tag-silver { color: #e2e8f0; }
+    .mq-tag-red { color: #fca5a5; }
 
-    /* 二级实体高亮 */
+    /* 核心实体高亮 */
     .mq-highlight {
       color: #ffffff;
       font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.1px;
+      font-size: 12.5px;
     }
     .mq-highlight.gold { color: #fef08a; }
 
-    /* 三级辅助解释 */
+    /* 辅助解释文字 */
     .mq-desc {
       color: rgba(226, 232, 240, 0.78);
       font-weight: 400;
@@ -276,7 +273,7 @@
     }
 
     .marquee-bar-divider {
-      color: rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.2);
       font-size: 10.5px;
       margin: 0 12px;
       user-select: none;
@@ -2154,7 +2151,7 @@
       const vipRawStr = String(currentSeasonData?.vipNames || rules.vipNames || '').trim();
       const deferHtml = vipRawStr ? `
         <div class="marquee-item">
-          <span class="mq-badge mq-badge-silver">👑 荣誉顺延</span>
+          <span class="mq-tag mq-tag-silver">👑 荣誉顺延</span>
           <span class="mq-desc">若</span>
           <span class="mq-highlight gold">【${escapeHtml(vipRawStr)}】</span>
           <span class="mq-desc">进前${rCount}名仅锁定荣誉榜首 · 奖励名额顺延给后续队友</span>
@@ -2164,26 +2161,26 @@
 
       const singleBatchHtml = `
         <div class="marquee-item">
-          <span class="mq-badge mq-badge-green">⚡ 赛制基准</span>
+          <span class="mq-tag mq-tag-green">⚡ 赛制基准</span>
           <span class="mq-highlight">${escapeHtml(pointsCap)}</span>
           <span class="mq-desc">率先达标者胜</span>
         </div>
         <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="mq-badge mq-badge-gold">⚖️ 让分标准</span>
+          <span class="mq-tag mq-tag-gold">⚖️ 让分标准</span>
           ${handicapTextHtml}
         </div>
         <span class="marquee-bar-divider">/</span>
         ${deferHtml}
         <div class="marquee-item">
-          <span class="mq-badge mq-badge-gold">🏆 优胜奖励</span>
+          <span class="mq-tag mq-tag-gold">🏆 优胜奖励</span>
           <span class="mq-desc">积分前</span>
           <span class="mq-highlight">${rCount}</span>
           <span class="mq-desc">名 ${escapeHtml(rText)}</span>
         </div>
         <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="mq-badge mq-badge-red">💸 买单说明</span>
+          <span class="mq-tag mq-tag-red">💸 买单说明</span>
           <span class="mq-desc">积分末尾</span>
           <span class="mq-highlight">${pCount}</span>
           <span class="mq-desc">名 ${escapeHtml(pText)}</span>
@@ -2204,17 +2201,17 @@
 
     const top3 = ranked.slice(0, 3);
     const medalIcons = ['🥇 冠军', '🥈 亚军', '🥉 季军'];
-    const badgeThemes = ['mq-badge-gold', 'mq-badge-silver', 'mq-badge-gold'];
+    const tagThemes = ['mq-tag-gold', 'mq-tag-silver', 'mq-tag-gold'];
 
     const singleBatchHtml = top3.map((p, idx) => {
       const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
       const medal = medalIcons[idx] || '🏅 优胜';
-      const bTheme = badgeThemes[idx] || 'mq-badge-silver';
+      const tTheme = tagThemes[idx] || 'mq-tag-silver';
       const statusLabel = p.statusLabel || (idx === 0 ? '登顶荣耀' : '尊享奖励');
 
       return `
         <div class="marquee-item">
-          <span class="mq-badge ${bTheme}">${medal}</span>
+          <span class="mq-tag ${tTheme}">${medal}</span>
           <span class="mq-highlight">${escapeHtml(p.name)}</span>
           <span class="mq-desc">${p.wins}胜${p.losses}负 (${diffStr})</span>
           <span class="mq-desc" style="color:#fde047;">· ${escapeHtml(statusLabel)}</span>
