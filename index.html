@@ -1826,10 +1826,10 @@
   <div class="recap-tab-panel" id="tabPanelSchedule">
     <div class="section-card">
       <div class="section-title">
-        <span id="scheduleSectionTitle">⏱️ 比赛记录</span>
+        <span id="scheduleSectionTitle">比赛记录</span>
         <span id="scheduleCourtDesc" style="font-size: 11.5px; font-weight: normal; color: var(--text-muted);"></span>
       </div>
-      <div style="font-size:12px; color:#64748b; margin-bottom:6px;">🏸 选手筛选：</div>
+      <div style="font-size:12px; font-weight:600; color:#64748b; margin-bottom:6px;">选手筛选：</div>
       <div class="filter-chips" id="filterChipsContainer"></div>
       <!-- 选手参赛对阵快速查看 -->
       <div id="spotlightScheduleContainer" style="display: none;"></div>
@@ -2324,11 +2324,11 @@
     if (isPreMatch) {
       if (bNavPosterText) bNavPosterText.innerText = '赛事预告';
       if (bNavScheduleText) bNavScheduleText.innerText = '赛程安排';
-      if (sectionTitleEl) sectionTitleEl.innerText = '📋 对阵安排';
+      if (sectionTitleEl) sectionTitleEl.innerText = '对阵安排';
     } else {
       if (bNavPosterText) bNavPosterText.innerText = '完赛战报';
       if (bNavScheduleText) bNavScheduleText.innerText = '赛程复盘';
-      if (sectionTitleEl) sectionTitleEl.innerText = '⏱️ 比赛记录';
+      if (sectionTitleEl) sectionTitleEl.innerText = '比赛记录';
     }
 
     // 2. 状态自适应默认激活 Tab 面板：赛前直奔【赛程对阵】，赛后聚焦【完赛战报】
@@ -2435,7 +2435,7 @@
       const vipRawStr = String(currentSeasonData?.vipNames || rules.vipNames || '').trim();
       const deferHtml = vipRawStr ? `
         <div class="marquee-item">
-          <span class="mq-tag mq-tag-silver">👑 荣誉顺延</span>
+          <span class="mq-tag mq-tag-silver">荣誉顺延</span>
           <span class="mq-desc">若</span>
           <span class="mq-highlight gold">【${escapeHtml(vipRawStr)}】</span>
           <span class="mq-desc">进前${rCount}名仅锁定荣誉榜首 · 奖励名额顺延给后续队友</span>
@@ -2445,26 +2445,26 @@
 
       const singleBatchHtml = `
         <div class="marquee-item">
-          <span class="mq-tag mq-tag-green">⚡ 赛制基准</span>
+          <span class="mq-tag mq-tag-green">赛制基准</span>
           <span class="mq-highlight">${escapeHtml(pointsCap)}</span>
           <span class="mq-desc">率先达标者胜</span>
         </div>
         <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="mq-tag mq-tag-gold">⚖️ 让分标准</span>
+          <span class="mq-tag mq-tag-gold">让分标准</span>
           ${handicapTextHtml}
         </div>
         <span class="marquee-bar-divider">/</span>
         ${deferHtml}
         <div class="marquee-item">
-          <span class="mq-tag mq-tag-gold">🏆 优胜奖励</span>
+          <span class="mq-tag mq-tag-gold">优胜奖励</span>
           <span class="mq-desc">积分前</span>
           <span class="mq-highlight">${rCount}</span>
           <span class="mq-desc">名 ${escapeHtml(rText)}</span>
         </div>
         <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="mq-tag mq-tag-red">💸 买单说明</span>
+          <span class="mq-tag mq-tag-red">买单说明</span>
           <span class="mq-desc">积分末尾</span>
           <span class="mq-highlight">${pCount}</span>
           <span class="mq-desc">名 ${escapeHtml(pText)}</span>
@@ -2489,9 +2489,9 @@
 
     const singleBatchHtml = top3.map((p, idx) => {
       const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
-      const medal = medalIcons[idx] || '🏅 优胜';
+      const medal = medalIcons[idx] || '优胜';
       const tTheme = tagThemes[idx] || 'mq-tag-silver';
-      const statusLabel = p.statusLabel || (idx === 0 ? '登顶荣耀' : '尊享奖励');
+      const statusLabel = p.statusLabel || (idx === 0 ? '冠军荣誉' : '优胜尊享');
 
       return `
         <div class="marquee-item">
@@ -2732,15 +2732,15 @@
     if (hasScore) {
       const scoreDiff = Math.abs(n1 - n2);
       if (scoreDiff === 1) {
-        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff1">🔥 绝杀</div>`;
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff1">绝杀</div>`;
       } else if (scoreDiff === 2) {
-        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff2">⚔️ 关键鏖战</div>`;
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff2">关键鏖战</div>`;
       } else if (scoreDiff >= 3 && scoreDiff <= 4) {
-        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff3">🏸 攻防博弈</div>`;
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff3">攻防博弈</div>`;
       } else if (scoreDiff >= 5 && scoreDiff <= 7) {
-        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff5">⚡ 稳健制胜</div>`;
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff5">稳健制胜</div>`;
       } else if (scoreDiff >= 8) {
-        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff8">🚀 强势横扫</div>`;
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff8">强势横扫</div>`;
       }
     }
 
@@ -3129,7 +3129,7 @@
 
     let curY = thBoxY + thBoxH + thToCardGap;
     const uniformRadius = 18;
-    const midTierTags = ['⚡ 表现稳健', '🔥 渐入佳境', '🎯 稳扎稳打', '🏸 攻防兼备', '💫 配合默契', '🚀 状态良好'];
+    const midTierTags = ['⚡ 稳步上分', '🔥 稳中求进', '🎯 蓄势待发', '🏸 渐入佳境', '💫 战力在线', '🚀 势头强劲'];
 
     ranked.forEach((p, idx) => {
       ctx.save();
@@ -3294,11 +3294,12 @@
 
       let pillText = '';
       let badgeTextColor = 'rgba(255, 255, 255, 0.75)';
-      if (isVipPerson) { pillText = '⭐ 特选种子'; badgeTextColor = '#e2e8f0'; }
-      else if (isRank1) { pillText = `🏆 冠军尊享${itemLabel}`; badgeTextColor = '#ffffff'; }
-      else if (isTeaWinner) { pillText = `🎁 优胜尊享${itemLabel}`; badgeTextColor = '#ffffff'; }
-      else if (isSponsor) { pillText = `🎁 ${itemLabel}支持`; badgeTextColor = '#fca5a5'; }
+      if (isVipPerson) { pillText = '⭐ 荣誉榜首'; badgeTextColor = '#e2e8f0'; }
+      else if (isRank1) { pillText = `🏆 登顶${itemLabel}`; badgeTextColor = '#ffffff'; }
+      else if (isTeaWinner) { pillText = `🎁 尊享${itemLabel}`; badgeTextColor = '#ffffff'; }
+      else if (isSponsor) { pillText = `🎁 ${itemLabel}赞助`; badgeTextColor = '#fca5a5'; }
       else { pillText = midTierTags[idx % midTierTags.length]; badgeTextColor = 'rgba(203, 213, 225, 0.65)'; }
+
       ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillStyle = badgeTextColor;
       ctx.textAlign = 'center';
@@ -4277,15 +4278,14 @@
       ? bio.recent5.map(m => `<span class="form-bead ${m.win ? 'win' : 'loss'}">${m.win ? '胜' : '负'}</span>`).join('')
       : '<span style="font-size:11px; color:#94a3b8;">暂无近期场次</span>';
 
-    // 2. 最佳搭档构建
     const partnerHtml = bio.bestPartner 
       ? `
         <div class="bio-partner-card">
           <div class="partner-left">
-            <img class="partner-av" src="avatars/${encodeURIComponent(bio.bestPartner.name)}.jpg" onerror="handleAvatarError(this, '${escapeAttr(bio.bestPartner.name)}', -1)">
+            <img class="partner-av" src="avatars/${encodeURIComponent(bio.bestPartner.name)}.jpg" onerror="handleAvatarFetchFallback(this, '${escapeAttr(bio.bestPartner.name)}')">
             <div>
-              <div class="partner-name">🤝 最佳默契搭档 · ${escapeHtml(bio.bestPartner.name)}</div>
-              <div style="font-size:10px; color:#059669;">搭档 ${bio.bestPartner.played} 场 (${bio.bestPartner.wins}胜${bio.bestPartner.losses}负)</div>
+              <div class="partner-name">最佳搭档 · ${escapeHtml(bio.bestPartner.name)}</div>
+              <div style="font-size:10px; color:#059669;">合作 ${bio.bestPartner.played} 场 (${bio.bestPartner.wins}胜${bio.bestPartner.losses}负)</div>
             </div>
           </div>
           <div class="partner-stat">${bio.bestPartner.winRate} 胜率</div>
@@ -4293,31 +4293,31 @@
       `
       : '<div style="font-size:11px; color:#94a3b8; text-align:center; padding:6px 0;">暂无固定搭档</div>';
 
-    // 3. 生涯宿敌对峙构建
+    // 3. 常遇对手构建
     const rivalHtml = bio.topRival 
       ? `
         <div class="bio-rival-card">
           <div class="rival-left">
-            <img class="rival-av" src="avatars/${encodeURIComponent(bio.topRival.name)}.jpg" onerror="handleAvatarError(this, '${escapeAttr(bio.topRival.name)}', -1)">
+            <img class="rival-av" src="avatars/${encodeURIComponent(bio.topRival.name)}.jpg" onerror="handleAvatarFetchFallback(this, '${escapeAttr(bio.topRival.name)}')">
             <div>
-              <div class="rival-name">⚔️ ${bio.topRival.title} · ${escapeHtml(bio.topRival.name)}</div>
+              <div class="rival-name">${bio.topRival.title} · ${escapeHtml(bio.topRival.name)}</div>
               <div style="font-size:10px; color:#c2410c;">交手 ${bio.topRival.played} 场 (${bio.topRival.wins}胜${bio.topRival.losses}负)</div>
             </div>
           </div>
           <div class="rival-stat">${bio.topRival.winRate} 胜率</div>
         </div>
       `
-      : '<div style="font-size:11px; color:#94a3b8; text-align:center; padding:6px 0;">暂无长期宿敌</div>';
+      : '<div style="font-size:11px; color:#94a3b8; text-align:center; padding:6px 0;">暂无交手记录</div>';
 
     container.innerHTML = `
       <div class="bio-header-card">
-        <img class="bio-avatar-lg" src="avatars/${encodeURIComponent(playerName)}.jpg" onerror="handleAvatarError(this, '${escapeAttr(playerName)}', -1)">
+        <img class="bio-avatar-lg" src="avatars/${encodeURIComponent(playerName)}.jpg" onerror="handleAvatarFetchFallback(this, '${escapeAttr(playerName)}')">
         <div class="bio-title-wrap">
           <div style="display: flex; align-items: center; gap: 6px;">
             <span class="bio-player-name">${escapeHtml(playerName)}</span>
             <span class="bio-trait-badge">${bio.trait.title}</span>
           </div>
-          <div class="bio-player-tag">🏸 参赛 ${bio.totalSeasons} 期 · 累计 ${bio.wins} 胜 ${bio.losses} 负 · ${bio.trait.desc}</div>
+          <div class="bio-player-tag">参赛 ${bio.totalSeasons} 期 · 累计 ${bio.wins} 胜 ${bio.losses} 负 · ${bio.trait.desc}</div>
         </div>
       </div>
 
