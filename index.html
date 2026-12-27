@@ -747,16 +747,24 @@
       white-space: nowrap;
     }
 
-    .fixture-clutch-text {
+    /* 赛况纯文本评语（绝对无框、纯文本色彩语义） */
+    .fixture-status-tag {
       font-family: var(--font-sans);
       font-size: 10px;
       font-weight: 700;
-      color: #ea580c;
       margin-top: 5px;
       line-height: 1;
       white-space: nowrap;
       letter-spacing: 0.2px;
+      background: none !important;
+      border: none !important;
+      padding: 0 !important;
     }
+    .f-tag-diff1 { color: #ea580c; } /* 1分绝杀：烈焰赤橙 */
+    .f-tag-diff2 { color: #f97316; } /* 2分鏖战：动感暖橙 */
+    .f-tag-diff3 { color: #0284c7; } /* 3~4分博弈：微晶冷青 */
+    .f-tag-diff5 { color: #059669; } /* 5~7分稳健：翡翠青绿 */
+    .f-tag-diff8 { color: #7c3aed; } /* 8分以上横扫：高定曜紫 */
 
     body.has-filter #scheduleCardsContainer .match-fixture-row {
       opacity: 0.2;
@@ -2712,18 +2720,31 @@
         : `<span class="fixture-handicap-tag">右让${diff}分${capNotice}</span>`;
     }
 
-    // 2. 纯文本无框极简“🔥 险胜 / 鏖战”
-    const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
-    const clutchTag = isClutch ? `<div class="fixture-clutch-text">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</div>` : '';
+    // 2. 纯文本无框战况智能评语系统 (按分差阶梯自然呈现)
+    let matchStatusHtml = '';
+    if (hasScore) {
+      const scoreDiff = Math.abs(n1 - n2);
+      if (scoreDiff === 1) {
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff1">🔥 绝杀</div>`;
+      } else if (scoreDiff === 2) {
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff2">⚔️ 关键鏖战</div>`;
+      } else if (scoreDiff >= 3 && scoreDiff <= 4) {
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff3">🏸 攻防博弈</div>`;
+      } else if (scoreDiff >= 5 && scoreDiff <= 7) {
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff5">⚡ 稳健制胜</div>`;
+      } else if (scoreDiff >= 8) {
+        matchStatusHtml = `<div class="fixture-status-tag f-tag-diff8">🚀 强势横扫</div>`;
+      }
+    }
 
-    // 3. 中央仪表盘 (等宽数字 + 10px 精雕冷灰连接轴)
+    // 3. 中央仪表盘 (等宽数字 + 10px 精雕冷灰连接轴 + 纯文本无框战况)
     const centerBoardHtml = hasScore ? `
       <div class="fixture-score-line">
         <span class="fixture-score-num ${t1Win ? 'win' : ''}">${n1}</span>
         <span class="fixture-score-divider"></span>
         <span class="fixture-score-num ${t2Win ? 'win' : ''}">${n2}</span>
       </div>
-      ${clutchTag}
+      ${matchStatusHtml}
     ` : `
       <div class="fixture-unstarted-vs">VS</div>
       ${handicapBadgeHtml}
