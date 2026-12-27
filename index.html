@@ -2287,14 +2287,10 @@
     renderFilterChips();
     renderScheduleCards();
 
-    // 6. 异步延时微任务化生成海报，让首屏交互立即丝滑响应
+    // 6. 可靠异步解耦生成战报海报，避免微信内空闲死锁，100% 确定性直出
     setTimeout(() => {
-      if (typeof requestIdleCallback === 'function') {
-        requestIdleCallback(() => renderPosterImage());
-      } else {
-        renderPosterImage();
-      }
-    }, 120);
+      renderPosterImage();
+    }, 40);
   }
 
   function renderHeaderBranding(data) {
@@ -2889,14 +2885,24 @@
     const logoCenterY = headerTopY + 44;
     const activeLogoSrc = data.customTopLogo || globalInheritedLogo || DEFAULT_FALLBACK_LOGO;
 
+    // 绝对安全的高可靠 LOGO 渲染（永不 throw 阻塞）
     try {
       const logoImg = new Image();
-      await new Promise((res, rej) => { logoImg.onload = res; logoImg.onerror = rej; logoImg.src = activeLogoSrc; });
-      const nw = logoImg.naturalWidth, nh = logoImg.naturalHeight;
-      const maxW = 280, maxH = 88;
-      const scale = Math.min(maxW / nw, maxH / nh);
-      const dw = nw * scale, dh = nh * scale;
-      ctx.drawImage(logoImg, (width - dw) / 2, logoCenterY - dh / 2, dw, dh);
+      logoImg.crossOrigin = 'anonymous';
+      await new Promise(resolve => {
+        logoImg.onload = () => resolve(true);
+        logoImg.onerror = () => resolve(false);
+        logoImg.src = activeLogoSrc;
+      });
+      if (logoImg.naturalWidth > 0 && logoImg.naturalHeight > 0) {
+        const nw = logoImg.naturalWidth, nh = logoImg.naturalHeight;
+        const maxW = 280, maxH = 88;
+        const scale = Math.min(maxW / nw, maxH / nh);
+        const dw = nw * scale, dh = nh * scale;
+        ctx.drawImage(logoImg, (width - dw) / 2, logoCenterY - dh / 2, dw, dh);
+      } else {
+        throw new Error('Fallback to icon');
+      }
     } catch (e) {
       ctx.save();
       ctx.fillStyle = '#ffffff';
