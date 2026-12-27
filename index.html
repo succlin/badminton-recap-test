@@ -1960,6 +1960,9 @@
   const IMAGE_CACHE_NAME = 'badminton-soda-assets-v2';
   const SWR_DATA_STORAGE_KEY = 'BADMINTON_SODA_SWR_CACHE';
 
+  // 全局极速“内存热缓存池”（同步直出，0ms 杜绝绿色等待）
+  const memoryAvatarUrlMap = new Map();
+
   async function getImageCache() {
     if ('caches' in window) {
       try { return await caches.open(IMAGE_CACHE_NAME); } catch (e) {}
@@ -1982,17 +1985,27 @@
   }
 
   // 2. 指数退避智能中继泵：弱网丢包自动阶梯重连，必达拉取并持久化
-  function loadReliableImage(imgEl, requestUrl, maxRetries = 4) {
-    if (!imgEl || !requestUrl) return;
+  function loadReliableImage(imgEl, requestUrl, maxRetries = 4, onReadyCallback = null) {
+    if (!requestUrl) return;
 
-    // 先查本地沙盒，已存在则 0ms 直接挂载
+    // A. 内存热池瞬间命中
+    if (memoryAvatarUrlMap.has(requestUrl)) {
+      const mUrl = memoryAvatarUrlMap.get(requestUrl);
+      if (imgEl && imgEl.src !== mUrl) imgEl.src = mUrl;
+      if (onReadyCallback) onReadyCallback(mUrl);
+      return;
+    }
+
+    // B. 本地磁盘沙盒瞬间命中
     getCachedImageUrl(requestUrl).then(localUrl => {
       if (localUrl) {
-        imgEl.src = localUrl;
+        memoryAvatarUrlMap.set(requestUrl, localUrl);
+        if (imgEl) imgEl.src = localUrl;
+        if (onReadyCallback) onReadyCallback(localUrl);
         return;
       }
 
-      // 未命中本地沙盒，启动弱网必达抓取管道
+      // C. 未命中时发起网络拉取与指数重试
       let attempt = 0;
       const delays = [600, 1500, 3000, 5000];
 
@@ -2003,7 +2016,10 @@
               const cache = await getImageCache();
               if (cache) cache.put(requestUrl, resp.clone()).catch(() => {});
               const blob = await resp.blob();
-              imgEl.src = URL.createObjectURL(blob);
+              const objectUrl = URL.createObjectURL(blob);
+              memoryAvatarUrlMap.set(requestUrl, objectUrl);
+              if (imgEl) imgEl.src = objectUrl;
+              if (onReadyCallback) onReadyCallback(objectUrl);
             } else {
               throw new Error('HTTP ' + resp.status);
             }
@@ -2021,11 +2037,28 @@
     });
   }
 
-  // 选手真实头像专属单通道：100% 锁死 .jpg，绝无 PNG 冗余与首字降级
+  // 选手真实头像专属挂载通道
   function mountPlayerAvatar(imgEl, playerName) {
     const safeName = encodeURIComponent(String(playerName || '').trim());
     const targetUrl = `avatars/${safeName}.jpg`;
     loadReliableImage(imgEl, targetUrl);
+  }
+
+  // 后台全量预热所有选手的真实头像到内存热池中
+  function preheatAllPlayerAvatars() {
+    const allNames = new Set();
+    if (Array.isArray(availableSeasons)) {
+      availableSeasons.forEach(s => {
+        (s.data?.roster || []).forEach(name => allNames.add(name));
+      });
+    }
+    allNames.forEach(name => {
+      const safeName = encodeURIComponent(String(name).trim());
+      const targetUrl = `avatars/${safeName}.jpg`;
+      if (!memoryAvatarUrlMap.has(targetUrl)) {
+        loadReliableImage(null, targetUrl);
+      }
+    });
   }
 
   // 品牌 LOGO 专属持久化挂载通道
@@ -2207,6 +2240,8 @@
      ========================================================================== */
   let currentActiveTab = 'poster'; // 'poster' | 'schedule' | 'fame'
 
+  let isFameRendered = false; // 总榜 DOM 驻留热活标记
+
   function switchRecapTab(tabKey) {
     currentActiveTab = tabKey;
     const isPoster = (tabKey === 'poster');
@@ -2233,8 +2268,10 @@
     const fabBtn = document.getElementById('fameFabBtn');
     if (fabBtn) fabBtn.classList.toggle('active', isFame);
 
-    if (isFame) {
+    // 首次进入总榜才执行构建，后续切换直接 display 显隐，DOM 节点热活绝不重新销毁！
+    if (isFame && !isFameRendered) {
       renderHallOfFamePanel();
+      isFameRendered = true;
     }
   }
 
@@ -3818,7 +3855,18 @@
   function renderPlayerAvatarTag(name, rankIdx) {
     const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
     const safeName = String(name || '').trim();
+    const targetUrl = `avatars/${encodeURIComponent(safeName)}.jpg`;
 
+    // 若内存热池已有，直接把真实图片地址填进 HTML，0ms 绝对无闪烁直出！
+    if (memoryAvatarUrlMap.has(targetUrl)) {
+      return `
+        <img class="fame-player-avatar ${haloCls}" 
+             src="${memoryAvatarUrlMap.get(targetUrl)}" 
+             alt="${escapeAttr(safeName)}">
+      `;
+    }
+
+    // 若未在内存热池，则启动挂载并异步推流
     return `
       <img class="fame-player-avatar ${haloCls}" 
            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" 
