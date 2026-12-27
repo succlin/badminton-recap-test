@@ -1525,108 +1525,185 @@
     /* ==========================================================================
        ✨ 极光微晶开屏海报材质与转播级穿透渐隐退场
        ========================================================================== */
+    /* ==========================================================================
+       ✨ 极光影院级开屏海报 (流体天幕 · 磨砂微晶 · 舒展纵深)
+       ========================================================================== */
     .splash-screen-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(130% 120% at 50% 15%, #065f46 0%, #042f2e 55%, #01150f 100%);
+      background: radial-gradient(140% 120% at 50% 10%, #065f46 0%, #042f2e 45%, #01150f 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: calc(16px + env(safe-area-inset-top, 16px)) 24px calc(24px + env(safe-area-inset-bottom, 20px));
-      transition: opacity 0.36s cubic-bezier(0.33, 1, 0.68, 1), transform 0.36s cubic-bezier(0.33, 1, 0.68, 1);
+      padding: calc(14px + env(safe-area-inset-top, 14px)) 20px calc(24px + env(safe-area-inset-bottom, 20px));
+      transition: opacity 0.42s cubic-bezier(0.33, 1, 0.68, 1), transform 0.42s cubic-bezier(0.33, 1, 0.68, 1);
       user-select: none;
+      overflow: hidden;
+    }
+
+    /* 极光流动微晕天幕 */
+    .splash-screen-overlay::before {
+      content: '';
+      position: absolute;
+      top: -15%;
+      left: -15%;
+      right: -15%;
+      bottom: -15%;
+      background: 
+        radial-gradient(circle at 25% 30%, rgba(16, 185, 129, 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 75% 65%, rgba(245, 158, 11, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 50% 5%, rgba(52, 211, 153, 0.2) 0%, transparent 60%);
+      filter: blur(40px);
+      animation: auroraFlow 8s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes auroraFlow {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.08) translateY(-18px); }
     }
 
     .splash-screen-overlay.dismissed {
       opacity: 0;
-      transform: scale(1.08);
+      transform: scale(1.06);
       pointer-events: none;
     }
 
+    .splash-top-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 10;
+    }
+
     .splash-skip-btn {
-      align-self: flex-end;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: #ffffff;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 5px 14px;
       border-radius: 99px;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       transition: all 0.15s ease;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .splash-skip-btn:active {
       transform: scale(0.92);
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.55);
     }
 
-    .splash-content-box {
+    /* 上层：品牌加冕 */
+    .splash-crown-section {
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      margin-top: -30px;
+      position: relative;
+      z-index: 5;
+      margin-top: 10px;
     }
 
     .splash-logo-wrap {
-      max-width: 220px;
-      max-height: 85px;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 8px 24px rgba(16, 185, 129, 0.45));
+      max-width: 240px;
+      max-height: 90px;
+      filter: drop-shadow(0 10px 28px rgba(16, 185, 129, 0.45));
       animation: logoBreathingGlow 3.6s infinite ease-in-out;
     }
     .splash-logo-img {
       max-width: 100%;
       height: auto;
-      max-height: 80px;
+      max-height: 85px;
       object-fit: contain;
       display: block;
     }
 
+    /* 中层：磨砂微晶英雄卡 (舒展且极具视觉冲击) */
+    .splash-hero-card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(253, 224, 71, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 24px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      position: relative;
+      z-index: 5;
+    }
+
     .splash-brand-title {
-      font-size: 27px;
+      font-size: 26px;
       font-weight: 900;
-      letter-spacing: 3px;
+      letter-spacing: 3.5px;
       color: #ffffff;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 25px rgba(52, 211, 153, 0.4);
-      margin-bottom: 8px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 25px rgba(52, 211, 153, 0.45);
+      margin-bottom: 10px;
+      line-height: 1.2;
     }
 
     .splash-edition-tag {
       font-size: 12.5px;
       font-weight: 800;
       color: #042f2e;
-      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
-      padding: 3px 12px;
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 40%, #f59e0b 100%);
+      padding: 4px 14px;
       border-radius: 99px;
       letter-spacing: 1px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
     }
 
     .splash-brand-slogan {
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
+      font-weight: 600;
+      letter-spacing: 3px;
       color: #fef08a;
-      opacity: 0.92;
+      opacity: 0.95;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      display: inline-flex;
+      align-items: center;
     }
+    .splash-brand-slogan::before,
+    .splash-brand-slogan::after {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #fde047);
+      vertical-align: middle;
+      opacity: 0.7;
+    }
+    .splash-brand-slogan::before { margin-right: 8px; }
+    .splash-brand-slogan::after { margin-left: 8px; background: linear-gradient(90deg, #fde047, transparent); }
 
+    /* 下层：底蕴落款 */
     .splash-footer-copy {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 10px;
-      font-weight: 500;
-      color: rgba(203, 213, 225, 0.6);
-      letter-spacing: 1.2px;
+      font-weight: 400;
+      color: #94a3b8;
+      letter-spacing: 1.5px;
+      position: relative;
+      z-index: 5;
+    }
+    .splash-footer-dot {
+      color: #cbd5e1;
+      font-size: 8px;
+      opacity: 0.5;
     }
     /* ==========================================================================
        13. 📸 总榜专属 FAB 灵动微晶悬浮球与长图预览 Modal
@@ -1899,25 +1976,33 @@
 <body>
 <div class="container">
 
-  <!-- 📱 原生 App 级极光微晶开屏海报 (Splash Screen) -->
+  <!-- 📱 原生 App 级极光微晶影院开屏海报 (Splash Screen) -->
 <div class="splash-screen-overlay" id="splashScreenOverlay">
-  <!-- 右上角跳过微晶胶囊 -->
-  <button type="button" class="splash-skip-btn" id="splashSkipBtn" onclick="dismissSplashScreen()">
-    跳过 <span id="splashCountdownNum">3</span>s
-  </button>
+  <!-- 顶部状态栏：右上角 5 秒微晶跳过胶囊 -->
+  <div class="splash-top-bar">
+    <button type="button" class="splash-skip-btn" id="splashSkipBtn" onclick="dismissSplashScreen()">
+      跳过 <span id="splashCountdownNum">5</span>s
+    </button>
+  </div>
 
-  <div class="splash-content-box">
+  <!-- 上层：品牌加冕区 -->
+  <div class="splash-crown-section">
     <div class="splash-logo-wrap">
       <img id="splashLogoImg" class="splash-logo-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>" alt="品牌Logo">
     </div>
-    <div class="splash-brand-title" id="splashBrandTitle">球个乐羽毛球</div>
-    <div class="splash-edition-tag" id="splashEditionTag">第 12 期 · 赛事中枢</div>
-    <div class="splash-brand-slogan" id="splashBrandSlogan">⚡ 挥拍充气 · 上班发力</div>
   </div>
 
+  <!-- 中层：微晶磨砂立体英雄卡 -->
+  <div class="splash-hero-card">
+    <div class="splash-brand-title" id="splashBrandTitle">球个乐羽毛球</div>
+    <div class="splash-edition-tag" id="splashEditionTag">第 12 期 · 积分排位赛</div>
+    <div class="splash-brand-slogan" id="splashBrandSlogan">挥拍充气 · 上班发力</div>
+  </div>
+
+  <!-- 下层：底蕴与版权底纹 -->
   <div class="splash-footer-copy">
     <span>思之所向 · 行之必达</span>
-    <span style="opacity: 0.4;">|</span>
+    <span class="splash-footer-dot">|</span>
     <span>© 2026 SODA—达！</span>
   </div>
 </div>
@@ -2224,23 +2309,26 @@
   /* ==========================================================================
      ✨ 开屏海报生命周期控制器 (3s 倒计时 · 随时跳过 · 穿透退场)
      ========================================================================== */
+  /* ==========================================================================
+     ✨ 极光影院开屏控制器 (5s 倒计时 · 官方去黑话 · 穿透退场)
+     ========================================================================== */
   let splashTimer = null;
-  let splashCountdownVal = 3;
+  let splashCountdownVal = 5;
 
   function initSplashScreen(cachedEditionNum) {
-    const overlay = document.getElementById('splashScreenOverlay');
     const cdNum = document.getElementById('splashCountdownNum');
     const edTag = document.getElementById('splashEditionTag');
     const splashLogo = document.getElementById('splashLogoImg');
 
     if (cachedEditionNum && edTag) {
-      edTag.innerText = `第 ${cachedEditionNum} 期 · 赛事中枢`;
+      // 官方大方得体体育文案，彻底去黑话
+      edTag.innerText = `第 ${cachedEditionNum} 期 · 积分排位赛`;
     }
     if (splashLogo) {
       mountBrandLogo(splashLogo, globalInheritedLogo);
     }
 
-    // 启动 3 秒递减定时器
+    // 启动 5 秒沉浸倒计时
     splashTimer = setInterval(() => {
       splashCountdownVal--;
       if (cdNum) cdNum.innerText = String(Math.max(0, splashCountdownVal));
