@@ -615,6 +615,18 @@
       flex-direction: row-reverse;
     }
 
+    /* 赛程复盘选手点击手势与原生触感反馈 */
+    .fixture-player-slot {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+    .fixture-player-slot:active {
+      transform: scale(0.94);
+      opacity: 0.85;
+    }
+
     .fixture-slot-avatar {
       width: 34px;
       height: 34px;
@@ -2633,7 +2645,7 @@
     const highlightNameStyle = isSelected ? 'color:#047857 !important; font-weight:800 !important;' : '';
 
     return `
-      <div class="fixture-player-slot">
+      <div class="fixture-player-slot" onclick="event.stopPropagation(); openPlayerBioModal('${escapeAttr(safeName)}')">
         <img class="fixture-slot-avatar" 
              style="${filterBorder}"
              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" 
