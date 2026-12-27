@@ -641,6 +641,21 @@
       box-shadow: 0 0 8px rgba(16, 185, 129, 0.32), 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
+    /* 弱网加载期防破图微晶骨架底纹 */
+    .fixture-slot-avatar,
+    .fame-player-avatar,
+    .podium-avatar,
+    .bio-avatar-lg {
+      background: linear-gradient(135deg, #064e3b 0%, #042f2e 50%, #065f46 100%) !important;
+      background-size: 200% 200% !important;
+      animation: avatarShimmer 2.2s infinite ease-in-out;
+    }
+
+    @keyframes avatarShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
     .fixture-slot-name {
       font-family: var(--font-sans);
       font-size: 13.5px !important;
@@ -1939,17 +1954,116 @@
 
   const DEFAULT_FALLBACK_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>";
 
-  window.onload = async function() {
-    await sniffAllSeasons();
+  /* ==========================================================================
+     💾 军工级 Cache API 真实图片持久化引擎 (.jpg 绝对单通道 · 指数退避自愈)
+     ========================================================================== */
+  const IMAGE_CACHE_NAME = 'badminton-soda-assets-v2';
+  const SWR_DATA_STORAGE_KEY = 'BADMINTON_SODA_SWR_CACHE';
+
+  async function getImageCache() {
+    if ('caches' in window) {
+      try { return await caches.open(IMAGE_CACHE_NAME); } catch (e) {}
+    }
+    return null;
+  }
+
+  // 1. 尝试从本地持久化沙盒秒级获取已固化的真实图片 (0ms 离线直出)
+  async function getCachedImageUrl(requestUrl) {
+    const cache = await getImageCache();
+    if (!cache) return null;
+    try {
+      const match = await cache.match(requestUrl);
+      if (match) {
+        const blob = await match.blob();
+        return URL.createObjectURL(blob);
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  // 2. 指数退避智能中继泵：弱网丢包自动阶梯重连，必达拉取并持久化
+  function loadReliableImage(imgEl, requestUrl, maxRetries = 4) {
+    if (!imgEl || !requestUrl) return;
+
+    // 先查本地沙盒，已存在则 0ms 直接挂载
+    getCachedImageUrl(requestUrl).then(localUrl => {
+      if (localUrl) {
+        imgEl.src = localUrl;
+        return;
+      }
+
+      // 未命中本地沙盒，启动弱网必达抓取管道
+      let attempt = 0;
+      const delays = [600, 1500, 3000, 5000];
+
+      const fetchWithRetry = () => {
+        fetch(requestUrl)
+          .then(async resp => {
+            if (resp.ok) {
+              const cache = await getImageCache();
+              if (cache) cache.put(requestUrl, resp.clone()).catch(() => {});
+              const blob = await resp.blob();
+              imgEl.src = URL.createObjectURL(blob);
+            } else {
+              throw new Error('HTTP ' + resp.status);
+            }
+          })
+          .catch(() => {
+            if (attempt < maxRetries) {
+              const waitMs = delays[attempt] || 3000;
+              attempt++;
+              setTimeout(fetchWithRetry, waitMs);
+            }
+          });
+      };
+
+      fetchWithRetry();
+    });
+  }
+
+  // 选手真实头像专属单通道：100% 锁死 .jpg，绝无 PNG 冗余与首字降级
+  function mountPlayerAvatar(imgEl, playerName) {
+    const safeName = encodeURIComponent(String(playerName || '').trim());
+    const targetUrl = `avatars/${safeName}.jpg`;
+    loadReliableImage(imgEl, targetUrl);
+  }
+
+  // 品牌 LOGO 专属持久化挂载通道
+  function mountBrandLogo(imgEl, rawLogoSrc) {
+    if (!imgEl) return;
+    const finalSrc = rawLogoSrc || globalInheritedLogo || DEFAULT_FALLBACK_LOGO;
+    if (finalSrc.startsWith('data:')) {
+      imgEl.src = finalSrc;
+      return;
+    }
+    loadReliableImage(imgEl, finalSrc);
+  }
+
+  window.onload = function() {
+    // 1. 第 0 毫秒：极速恢复本地快照，瞬间点亮界面，绝不白屏！
+    try {
+      const cachedSnapshot = localStorage.getItem(SWR_DATA_STORAGE_KEY);
+      if (cachedSnapshot) {
+        const parsed = JSON.parse(cachedSnapshot);
+        if (parsed && Array.isArray(parsed.seasons) && parsed.seasons.length > 0) {
+          availableSeasons = parsed.seasons;
+          globalInheritedLogo = parsed.globalInheritedLogo || '';
+          loadSeasonByEdition(availableSeasons[0].edition);
+        }
+      }
+    } catch (e) {}
+
+    // 2. 后台并行通道：极速嗅探线上最新数据并平滑校准
+    sniffAllSeasons();
   };
-/* ==========================================================================
+
+  /* ==========================================================================
      🔍 极速双阶嗅探引擎 (首屏最新期秒开 ➔ 后台静默预加载历史数据)
      ========================================================================== */
   async function sniffAllSeasons() {
     const timestamp = Date.now();
     const maxProbe = 30;
 
-    // 单期抓取辅助函数
     const fetchSingleEdition = async (ed) => {
       try {
         const res = await fetch(`data/season-${ed}.json?_t=${timestamp}`, { cache: 'no-store' });
@@ -1961,8 +2075,6 @@
       return null;
     };
 
-    // 阶段 ①：逆向优先探测最新期（采用 4 路并发倒序阶梯扫描，快速捕获最新期）
-    // 大多数情况下最新期在 10~30 之间，分小批次逆向探测，避免瞬间打满并发队列
     let latestFound = null;
     const batchSize = 6;
     const allFoundMap = new Map();
@@ -1978,25 +2090,25 @@
       valid.forEach(item => allFoundMap.set(item.edition, item));
 
       if (valid.length > 0 && !latestFound) {
-        // 锁定当前探测到的绝对最新一期
         valid.sort((a, b) => b.edition - a.edition);
         latestFound = valid[0];
 
-        // 立即点亮首屏！不再等待其余几十个请求
         availableSeasons = Array.from(allFoundMap.values()).sort((a, b) => b.edition - a.edition);
         if (latestFound.data?.customTopLogo) {
           globalInheritedLogo = latestFound.data.customTopLogo;
         }
+
+        // 线上最新数据就绪，刷新当前界面并自动写入本地快照
         loadSeasonByEdition(latestFound.edition);
       }
     }
 
-    if (allFoundMap.size === 0) {
+    if (allFoundMap.size === 0 && availableSeasons.length === 0) {
       alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
       return;
     }
 
-    // 阶段 ②：后台完整静默归档期数合并与总榜全量数据就绪
+    // 后台完整归档期数合并
     availableSeasons = Array.from(allFoundMap.values()).sort((a, b) => b.edition - a.edition);
     for (const item of availableSeasons) {
       if (item.data?.customTopLogo) {
@@ -2005,7 +2117,14 @@
       }
     }
 
-    // 若当前在总榜 Tab，则平滑无缝刷新一次完整天梯
+    // 更新本地极速秒开快照
+    try {
+      localStorage.setItem(SWR_DATA_STORAGE_KEY, JSON.stringify({
+        seasons: availableSeasons,
+        globalInheritedLogo: globalInheritedLogo
+      }));
+    } catch (e) {}
+
     if (currentActiveTab === 'fame') {
       renderHallOfFamePanel();
     }
@@ -2190,9 +2309,8 @@
     if (brandNameEl) brandNameEl.innerHTML = bName;
     if (brandSloganEl) brandSloganEl.innerHTML = bSlogan;
 
-    // Logo 优先使用本期，本期缺失则跨期继承，再缺失则兜底 SVG
-    const finalLogo = data?.customTopLogo || globalInheritedLogo || DEFAULT_FALLBACK_LOGO;
-    if (logoImg) logoImg.src = finalLogo;
+    // Logo 接入军工级持久化与弱网自愈通道
+    mountBrandLogo(logoImg, data?.customTopLogo);
 
     // 自定义横幅背景
     if (data?.customHeaderBg) {
@@ -2485,10 +2603,9 @@
       <div class="fixture-player-slot">
         <img class="fixture-slot-avatar" 
              style="${filterBorder}"
-             src="avatars/${encodeURIComponent(safeName)}.jpg" 
+             src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" 
              alt="${escapeAttr(safeName)}" 
-             data-stage="jpg"
-             onerror="handleAvatarError(this, '${escapeAttr(safeName)}', -1)">
+             onload="mountPlayerAvatar(this, '${escapeAttr(safeName)}')">
         <span class="fixture-slot-name" style="${highlightNameStyle}">${escapeHtml(safeName)}</span>
       </div>
     `;
@@ -3692,51 +3809,15 @@
     renderHallOfFamePanel();
   }
 
-  function handleAvatarError(imgEl, name, rankIdx) {
-    if (!imgEl) return;
-    const stage = imgEl.getAttribute('data-stage') || 'jpg';
-    const safeName = String(name || '').trim();
-
-    if (stage === 'jpg') {
-      imgEl.setAttribute('data-stage', 'png');
-      imgEl.src = `avatars/${encodeURIComponent(safeName)}.png`;
-      return;
-    }
-
-    const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
-    const lastChar = safeName.slice(-1) || '🏸';
-
-    const palettes = [
-      'linear-gradient(135deg, #059669, #064e3b)',
-      'linear-gradient(135deg, #0284c7, #0369a1)',
-      'linear-gradient(135deg, #d97706, #92400e)',
-      'linear-gradient(135deg, #7c3aed, #5b21b6)',
-      'linear-gradient(135deg, #e11d48, #9f1239)'
-    ];
-    let hash = 0;
-    for (let i = 0; i < safeName.length; i++) hash = safeName.charCodeAt(i) + ((hash << 5) - hash);
-    const bgGrad = palettes[Math.abs(hash) % palettes.length];
-
-    const span = document.createElement('span');
-    span.className = `fame-player-avatar ${haloCls}`;
-    span.style.background = bgGrad;
-    span.innerText = lastChar;
-
-    if (imgEl.parentNode) {
-      imgEl.parentNode.replaceChild(span, imgEl);
-    }
-  }
-
   function renderPlayerAvatarTag(name, rankIdx) {
     const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
     const safeName = String(name || '').trim();
 
     return `
       <img class="fame-player-avatar ${haloCls}" 
-           src="avatars/${encodeURIComponent(safeName)}.jpg" 
+           src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" 
            alt="${escapeAttr(safeName)}" 
-           data-stage="jpg"
-           onerror="handleAvatarError(this, '${escapeAttr(safeName)}', ${rankIdx})">
+           onload="mountPlayerAvatar(this, '${escapeAttr(safeName)}')">
     `;
   }
 
