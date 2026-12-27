@@ -2324,7 +2324,7 @@
     if (isPreMatch) {
       if (bNavPosterText) bNavPosterText.innerText = '赛事预告';
       if (bNavScheduleText) bNavScheduleText.innerText = '赛程安排';
-      if (sectionTitleEl) sectionTitleEl.innerText = '📋 今日对阵安排';
+      if (sectionTitleEl) sectionTitleEl.innerText = '📋 对阵安排';
     } else {
       if (bNavPosterText) bNavPosterText.innerText = '完赛战报';
       if (bNavScheduleText) bNavScheduleText.innerText = '赛程复盘';
@@ -2585,7 +2585,14 @@
     else if (rewardCombined.includes('咖啡')) itemLabel = '咖啡';
     else if (rewardCombined.includes('下午茶')) itemLabel = '下午茶';
 
-    const midTierTitles = ['⚡ 战力爆棚 · 稳步上分', '🔥 攻防兼备 · 稳中求进', '🎯 棋逢对手 · 渐入佳境', '🏸 韧性拉满 · 蓄势待发', '💫 关键搭档 · 战力在线', '🚀 潜能觉醒 · 下期黑马'];
+    const midTierTitles = [
+      '🏸 表现稳健 · 攻防兼备',
+      '🔥 渐入佳境 · 节奏流畅',
+      '🎯 棋逢对手 · 见招拆招',
+      '⚡ 拼搏坚韧 · 蓄势待发',
+      '💫 默契配合 · 中坚力量',
+      '🚀 状态回升 · 战术明确'
+    ];
     let midTierCursor = 0;
 
     ranked.forEach((p, idx) => {
@@ -2595,14 +2602,14 @@
 
       if (isVip && idx < rules.rewardCount) {
         p.statusType = 'vip';
-        p.statusLabel = '👑 荣誉领跑 · 特邀榜首';
+        p.statusLabel = '👑 特选种子 · 荣誉优胜';
       } else if (rewardQuota > 0) {
         p.statusType = 'tea';
-        p.statusLabel = `🏆 优胜荣耀 · 尊享${itemLabel}`;
+        p.statusLabel = `🏆 优胜完赛 · 尊享${itemLabel}`;
         rewardQuota--;
       } else if (penaltyCount > 0 && totalCount > penaltyCount && idx >= totalCount - penaltyCount) {
         p.statusType = 'sponsor';
-        p.statusLabel = `🎁 豪气买单 · ${itemLabel}赞助`;
+        p.statusLabel = `🎁 买单支持 · ${itemLabel}赞助`;
       } else {
         p.statusType = 'safe';
         p.statusLabel = midTierTitles[midTierCursor % midTierTitles.length];
@@ -3122,7 +3129,7 @@
 
     let curY = thBoxY + thBoxH + thToCardGap;
     const uniformRadius = 18;
-    const midTierTags = ['⚡ 稳步上分', '🔥 稳中求进', '🎯 蓄势待发', '🏸 渐入佳境', '💫 战力在线', '🚀 势头强劲'];
+    const midTierTags = ['⚡ 表现稳健', '🔥 渐入佳境', '🎯 稳扎稳打', '🏸 攻防兼备', '💫 配合默契', '🚀 状态良好'];
 
     ranked.forEach((p, idx) => {
       ctx.save();
@@ -3287,12 +3294,11 @@
 
       let pillText = '';
       let badgeTextColor = 'rgba(255, 255, 255, 0.75)';
-      if (isVipPerson) { pillText = '⭐ 荣誉榜首'; badgeTextColor = '#e2e8f0'; }
-      else if (isRank1) { pillText = `🏆 登顶${itemLabel}`; badgeTextColor = '#ffffff'; }
-      else if (isTeaWinner) { pillText = `🎁 尊享${itemLabel}`; badgeTextColor = '#ffffff'; }
-      else if (isSponsor) { pillText = `🎁 ${itemLabel}赞助`; badgeTextColor = '#fca5a5'; }
+      if (isVipPerson) { pillText = '⭐ 特选种子'; badgeTextColor = '#e2e8f0'; }
+      else if (isRank1) { pillText = `🏆 冠军尊享${itemLabel}`; badgeTextColor = '#ffffff'; }
+      else if (isTeaWinner) { pillText = `🎁 优胜尊享${itemLabel}`; badgeTextColor = '#ffffff'; }
+      else if (isSponsor) { pillText = `🎁 ${itemLabel}支持`; badgeTextColor = '#fca5a5'; }
       else { pillText = midTierTags[idx % midTierTags.length]; badgeTextColor = 'rgba(203, 213, 225, 0.65)'; }
-
       ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillStyle = badgeTextColor;
       ctx.textAlign = 'center';
@@ -4343,7 +4349,7 @@
       </div>
 
       <div style="padding: 4px 0; display: flex; flex-direction: column; gap: 6px;">
-        <div class="bio-section-title"><span>球场羁绊与对峙</span></div>
+        <div class="bio-section-title"><span>搭档与交手记录</span></div>
         ${partnerHtml}
         ${rivalHtml}
       </div>
@@ -4448,26 +4454,26 @@
     if (isWinStreak) {
       streakText = streakCount >= 2 ? `🔥 ${streakCount}连胜` : (streakCount === 1 ? `⚡ 重回胜轨` : `战况平稳`);
     } else {
-      streakText = streakCount >= 2 ? `${streakCount}连负` : `战绩平稳`;
+      streakText = streakCount >= 2 ? `${streakCount}连负` : `战况平稳`;
     }
 
     // 智能球风特质评定 (去黑话，大方得体)
     const avgPts = totalMatches > 0 ? (totalPoints / totalMatches) : 0;
     const winRateNum = totalMatches > 0 ? (wins / totalMatches) : 0;
-    let trait = { title: '🏸 赛场劲旅', desc: '攻防兼备 · 稳中求进' };
+    let trait = { title: '🏸 赛场劲旅', desc: '攻防兼备 · 稳健发挥' };
 
     if (clutchTotal >= 3 && (clutchWins / clutchTotal) >= 0.6) {
-      trait = { title: '🎯 鏖战大师', desc: '善打关键硬仗' };
+      trait = { title: '🎯 关键球好手', desc: '决胜分抗压稳健' };
     } else if (totalSeasons >= 5 && (totalSeasons / availableSeasons.length) >= 0.75) {
-      trait = { title: '🛡️ 全勤基石', desc: '队伍中流砥柱' };
+      trait = { title: '🛡️ 赛事常青树', desc: '出勤稳定 · 中流砥柱' };
     } else if (totalMatches >= 8 && winRateNum >= 0.65) {
-      trait = { title: '⚡ 战力先锋', desc: '胜率领跑群雄' };
+      trait = { title: '⚡ 核心主力', desc: '胜率名列前茅' };
     } else if (avgPts >= 18.5) {
-      trait = { title: '🔥 进攻先锋', desc: '场均得分火力强劲' };
+      trait = { title: '🔥 进攻先锋', desc: '场均得分火力充沛' };
     } else if (wins >= 15) {
-      trait = { title: '💫 经验老将', desc: '久经沙场 · 沉稳在线' };
+      trait = { title: '💫 经验老将', desc: '久经沙场 · 沉稳老练' };
     } else {
-      trait = { title: '🚀 潜力新锐', desc: '蓄势待发 · 稳步上分' };
+      trait = { title: '🚀 赛场新锐', desc: '节奏流畅 · 渐入佳境' };
     }
 
     let bestPartner = null;
@@ -4497,7 +4503,7 @@
       const topR = rivalList[0];
       topRival = {
         name: topR.name,
-        title: topR.losses > topR.wins ? '主要交手对手' : '交手最多对手',
+        title: topR.losses > topR.wins ? '重点交手对手' : '对阵最多对手',
         played: topR.played,
         wins: topR.wins,
         losses: topR.losses,
