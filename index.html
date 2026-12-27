@@ -1531,11 +1531,18 @@
     /* ==========================================================================
        ✨ IMAX 影院级无界微晶极光开屏 (纯粹无框 · 极光天幕 · 流光掠影)
        ========================================================================== */
+    /* ==========================================================================
+       ✨ 殿堂级商业体育大片开屏海报 (1:1 还原扣杀光轨大片)
+       ========================================================================== */
     .splash-screen-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #021a14;
+      background-color: #032b30;
+      background-image: url('splash-bg.jpg');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1546,31 +1553,9 @@
       overflow: hidden;
     }
 
-    /* 双核流动极光星云天幕 */
-    .splash-screen-overlay::before {
-      content: '';
-      position: absolute;
-      top: -20%;
-      left: -20%;
-      right: -20%;
-      bottom: -20%;
-      background: 
-        radial-gradient(circle at 30% 25%, rgba(16, 185, 129, 0.35) 0%, transparent 50%),
-        radial-gradient(circle at 70% 60%, rgba(245, 158, 11, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 50% 10%, rgba(52, 211, 153, 0.25) 0%, transparent 60%);
-      filter: blur(50px);
-      animation: theaterAuroraOrbit 9s infinite alternate ease-in-out;
-      pointer-events: none;
-    }
-
-    @keyframes theaterAuroraOrbit {
-      0% { transform: rotate(0deg) scale(1); }
-      100% { transform: rotate(8deg) scale(1.12); }
-    }
-
     .splash-screen-overlay.dismissed {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.05);
       pointer-events: none;
     }
 
@@ -1584,11 +1569,11 @@
     }
 
     .splash-skip-btn {
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(253, 224, 71, 0.35);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: #fef08a;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
       font-size: 11px;
       font-weight: 700;
       padding: 5px 14px;
@@ -1596,172 +1581,99 @@
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       transition: all 0.18s ease;
-      letter-spacing: 0.8px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
     .splash-skip-btn:active {
       transform: scale(0.92);
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.6);
     }
 
-    /* 影院级核心舞台 */
-    .splash-stage-theater {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 480px;
-      margin: auto 0;
-      gap: 36px;
-    }
-
-    /* LOGO 专属流光舞台 */
-    .splash-logo-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-
-    /* LOGO 底部微晶星云光垫 */
-    .splash-logo-nebula {
-      position: absolute;
-      width: 180px;
-      height: 90px;
-      background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.45) 0%, rgba(245, 158, 11, 0.15) 50%, transparent 70%);
-      filter: blur(25px);
-      border-radius: 50%;
-      animation: nebulaPulse 4s infinite ease-in-out;
-      pointer-events: none;
-    }
-
-    @keyframes nebulaPulse {
-      0%, 100% { opacity: 0.6; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .splash-logo-wrap {
-      position: relative;
-      max-width: 250px;
-      max-height: 95px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 14px;
-    }
-
-    .splash-logo-img {
-      max-width: 100%;
-      height: auto;
-      max-height: 90px;
-      object-fit: contain;
-      display: block;
-      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
-    }
-
-    /* 45° 奢华微晶流光掠影动效 */
-    .splash-logo-shimmer {
-      position: absolute;
-      top: -100%;
-      left: -100%;
-      width: 300%;
-      height: 300%;
-      background: linear-gradient(
-        135deg,
-        transparent 35%,
-        rgba(255, 255, 255, 0.35) 45%,
-        rgba(254, 240, 138, 0.6) 50%,
-        rgba(255, 255, 255, 0.35) 55%,
-        transparent 65%
-      );
-      transform: rotate(45deg);
-      animation: logoSweepLight 3.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
-      pointer-events: none;
-    }
-
-    @keyframes logoSweepLight {
-      0% { transform: translateY(-100%) rotate(45deg); opacity: 0; }
-      15% { opacity: 1; }
-      35% { transform: translateY(100%) rotate(45deg); opacity: 0; }
-      100% { transform: translateY(100%) rotate(45deg); opacity: 0; }
-    }
-
-    /* 纯粹高奢典雅题字 (零框、零胶囊、大片级排版) */
-    .splash-typography-box {
+    /* 天空留白区黄金落位（精确锚定在海报上方天空，绝不挡住击球运动员） */
+    .splash-sky-content {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       width: 100%;
+      max-width: 480px;
+      margin-top: 10vh;
+      position: relative;
+      z-index: 10;
     }
 
-    .splash-edition-code {
-      font-family: var(--font-mono-sport), "DIN Alternate", -apple-system, sans-serif;
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: 4px;
-      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+    .splash-logo-wrap {
+      max-width: 220px;
+      max-height: 85px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.3));
+    }
+    .splash-logo-img {
+      max-width: 100%;
+      height: auto;
+      max-height: 80px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* 1:1 双色艺术大字 (曜石白 + 薄荷青绿微晶) */
+    .splash-brand-hero-title {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 5px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    .title-part-white {
+      color: #ffffff;
+    }
+    .title-part-mint {
+      background: linear-gradient(180deg, #ffffff 0%, #bbf7d0 45%, #4ade80 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
     }
 
-    .splash-brand-hero-title {
-      font-size: 33px;
-      font-weight: 900;
-      letter-spacing: 6px;
-      color: #ffffff;
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 30px rgba(52, 211, 153, 0.45);
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-
+    /* 经典亮黄微晶标语 */
     .splash-slogan-line {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
     }
-
     .splash-slogan-line .s-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #fde047;
-      opacity: 0.65;
+      color: #fef08a;
+      font-size: 14px;
+      line-height: 1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     }
-
     .splash-slogan-line .s-text {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       letter-spacing: 3.5px;
-      color: rgba(254, 240, 138, 0.9);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      color: #fef08a;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
 
-    /* 下层：底蕴落款 */
+    /* 球场底线纤细版权 */
     .splash-footer-copy {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 10px;
-      font-weight: 400;
-      color: #94a3b8;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.75);
       letter-spacing: 1.8px;
       position: relative;
       z-index: 10;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
     .splash-footer-dot {
-      color: #cbd5e1;
-      font-size: 8px;
-      opacity: 0.4;
+      opacity: 0.5;
+      font-size: 8.5px;
     }
     /* ==========================================================================
        13. 📸 总榜专属 FAB 灵动微晶悬浮球与长图预览 Modal
@@ -2034,39 +1946,35 @@
 <body>
 <div class="container">
 
-  <!-- 📱 IMAX 影院级无界微晶极光开屏海报 (Splash Screen) -->
+  <!-- 📱 殿堂级商业体育大片开屏海报 (Splash Screen) -->
 <div class="splash-screen-overlay" id="splashScreenOverlay">
-  <!-- 顶部状态栏：右上角极致磨砂跳过胶囊 -->
+  <!-- 右上角极简微晶跳过胶囊 -->
   <div class="splash-top-bar">
     <button type="button" class="splash-skip-btn" id="splashSkipBtn" onclick="dismissSplashScreen()">
       跳过 <span id="splashCountdownNum">5</span>s
     </button>
   </div>
 
-  <!-- 影院级核心品牌舞台 (无框 · 流光 · 纯粹排版) -->
-  <div class="splash-stage-theater">
-    <!-- LOGO 专属流光舞台 -->
-    <div class="splash-logo-stage">
-      <div class="splash-logo-nebula"></div>
-      <div class="splash-logo-wrap">
-        <img id="splashLogoImg" class="splash-logo-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>" alt="品牌Logo">
-        <div class="splash-logo-shimmer"></div>
-      </div>
+  <!-- 天空留白区：1:1 动态图层排版 -->
+  <div class="splash-sky-content">
+    <div class="splash-logo-wrap">
+      <img id="splashLogoImg" class="splash-logo-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>" alt="品牌Logo">
     </div>
 
-    <!-- 典雅纯粹题字排版 (彻底切除方框与胶囊) -->
-    <div class="splash-typography-box">
-      <div class="splash-edition-code" id="splashEditionTag">SEASON 12 · 羽毛球排位赛</div>
-      <div class="splash-brand-hero-title" id="splashBrandTitle">球个乐羽毛球</div>
-      <div class="splash-slogan-line">
-        <span class="s-dot"></span>
-        <span class="s-text" id="splashBrandSlogan">挥拍充气 · 上班发力</span>
-        <span class="s-dot"></span>
-      </div>
+    <!-- 1:1 双色艺术大标题（球个乐 + 羽毛球微青绿衔接） -->
+    <div class="splash-brand-hero-title">
+      <span class="title-part-white">球个乐</span><span class="title-part-mint">羽毛球</span>
+    </div>
+
+    <!-- 经典金色微晶标语 -->
+    <div class="splash-slogan-line">
+      <span class="s-dot">•</span>
+      <span class="s-text">挥拍充气 · 上班发力</span>
+      <span class="s-dot">•</span>
     </div>
   </div>
 
-  <!-- 下层：底蕴落款 -->
+  <!-- 底部：球场底线纤细版权 -->
   <div class="splash-footer-copy">
     <span>思之所向 · 行之必达</span>
     <span class="splash-footer-dot">/</span>
@@ -2382,15 +2290,10 @@
   let splashTimer = null;
   let splashCountdownVal = 5;
 
-  function initSplashScreen(cachedEditionNum) {
+  function initSplashScreen() {
     const cdNum = document.getElementById('splashCountdownNum');
-    const edTag = document.getElementById('splashEditionTag');
     const splashLogo = document.getElementById('splashLogoImg');
 
-    if (cachedEditionNum && edTag) {
-      // 电影级高奢题字格式，彻底砸碎胶囊
-      edTag.innerText = `SEASON ${cachedEditionNum} · 羽毛球排位赛`;
-    }
     if (splashLogo) {
       mountBrandLogo(splashLogo, globalInheritedLogo);
     }
@@ -2436,8 +2339,8 @@
       }
     } catch (e) {}
 
-    // 2. 启动原生 App 级极光开屏海报仪式
-    initSplashScreen(cachedLatestEd);
+    // 2. 启动商业体育大片开屏海报仪式
+    initSplashScreen();
 
     // 3. 后台并行通道：极速嗅探线上最新数据并平滑校准
     sniffAllSeasons();
