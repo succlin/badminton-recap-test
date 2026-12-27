@@ -1528,41 +1528,44 @@
     /* ==========================================================================
        ✨ 极光影院级开屏海报 (流体天幕 · 磨砂微晶 · 舒展纵深)
        ========================================================================== */
+    /* ==========================================================================
+       ✨ IMAX 影院级无界微晶极光开屏 (纯粹无框 · 极光天幕 · 流光掠影)
+       ========================================================================== */
     .splash-screen-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(140% 120% at 50% 10%, #065f46 0%, #042f2e 45%, #01150f 100%);
+      background: #021a14;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       padding: calc(14px + env(safe-area-inset-top, 14px)) 20px calc(24px + env(safe-area-inset-bottom, 20px));
-      transition: opacity 0.42s cubic-bezier(0.33, 1, 0.68, 1), transform 0.42s cubic-bezier(0.33, 1, 0.68, 1);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
       user-select: none;
       overflow: hidden;
     }
 
-    /* 极光流动微晕天幕 */
+    /* 双核流动极光星云天幕 */
     .splash-screen-overlay::before {
       content: '';
       position: absolute;
-      top: -15%;
-      left: -15%;
-      right: -15%;
-      bottom: -15%;
+      top: -20%;
+      left: -20%;
+      right: -20%;
+      bottom: -20%;
       background: 
-        radial-gradient(circle at 25% 30%, rgba(16, 185, 129, 0.25) 0%, transparent 55%),
-        radial-gradient(circle at 75% 65%, rgba(245, 158, 11, 0.16) 0%, transparent 50%),
-        radial-gradient(circle at 50% 5%, rgba(52, 211, 153, 0.2) 0%, transparent 60%);
-      filter: blur(40px);
-      animation: auroraFlow 8s infinite alternate ease-in-out;
+        radial-gradient(circle at 30% 25%, rgba(16, 185, 129, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(245, 158, 11, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 50% 10%, rgba(52, 211, 153, 0.25) 0%, transparent 60%);
+      filter: blur(50px);
+      animation: theaterAuroraOrbit 9s infinite alternate ease-in-out;
       pointer-events: none;
     }
 
-    @keyframes auroraFlow {
-      0% { transform: scale(1) translateY(0); }
-      100% { transform: scale(1.08) translateY(-18px); }
+    @keyframes theaterAuroraOrbit {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(8deg) scale(1.12); }
     }
 
     .splash-screen-overlay.dismissed {
@@ -1577,116 +1580,171 @@
       display: flex;
       justify-content: flex-end;
       position: relative;
-      z-index: 10;
+      z-index: 20;
     }
 
     .splash-skip-btn {
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #ffffff;
-      font-size: 11.5px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #fef08a;
+      font-size: 11px;
       font-weight: 700;
       padding: 5px 14px;
       border-radius: 99px;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: all 0.15s ease;
-      letter-spacing: 0.5px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      transition: all 0.18s ease;
+      letter-spacing: 0.8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
     .splash-skip-btn:active {
       transform: scale(0.92);
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.65);
     }
 
-    /* 上层：品牌加冕 */
-    .splash-crown-section {
+    /* 影院级核心舞台 */
+    .splash-stage-theater {
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       position: relative;
-      z-index: 5;
-      margin-top: 10px;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      margin: auto 0;
+      gap: 36px;
+    }
+
+    /* LOGO 专属流光舞台 */
+    .splash-logo-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    /* LOGO 底部微晶星云光垫 */
+    .splash-logo-nebula {
+      position: absolute;
+      width: 180px;
+      height: 90px;
+      background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.45) 0%, rgba(245, 158, 11, 0.15) 50%, transparent 70%);
+      filter: blur(25px);
+      border-radius: 50%;
+      animation: nebulaPulse 4s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes nebulaPulse {
+      0%, 100% { opacity: 0.6; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.15); }
     }
 
     .splash-logo-wrap {
-      max-width: 240px;
-      max-height: 90px;
-      filter: drop-shadow(0 10px 28px rgba(16, 185, 129, 0.45));
-      animation: logoBreathingGlow 3.6s infinite ease-in-out;
+      position: relative;
+      max-width: 250px;
+      max-height: 95px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
     }
+
     .splash-logo-img {
       max-width: 100%;
       height: auto;
-      max-height: 85px;
+      max-height: 90px;
       object-fit: contain;
       display: block;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
     }
 
-    /* 中层：磨砂微晶英雄卡 (舒展且极具视觉冲击) */
-    .splash-hero-card {
-      width: 100%;
-      max-width: 380px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(253, 224, 71, 0.28);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 20px;
-      padding: 24px 16px 20px;
+    /* 45° 奢华微晶流光掠影动效 */
+    .splash-logo-shimmer {
+      position: absolute;
+      top: -100%;
+      left: -100%;
+      width: 300%;
+      height: 300%;
+      background: linear-gradient(
+        135deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.35) 45%,
+        rgba(254, 240, 138, 0.6) 50%,
+        rgba(255, 255, 255, 0.35) 55%,
+        transparent 65%
+      );
+      transform: rotate(45deg);
+      animation: logoSweepLight 3.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    @keyframes logoSweepLight {
+      0% { transform: translateY(-100%) rotate(45deg); opacity: 0; }
+      15% { opacity: 1; }
+      35% { transform: translateY(100%) rotate(45deg); opacity: 0; }
+      100% { transform: translateY(100%) rotate(45deg); opacity: 0; }
+    }
+
+    /* 纯粹高奢典雅题字 (零框、零胶囊、大片级排版) */
+    .splash-typography-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      position: relative;
-      z-index: 5;
+      text-align: center;
+      width: 100%;
     }
 
-    .splash-brand-title {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 3.5px;
-      color: #ffffff;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 25px rgba(52, 211, 153, 0.45);
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-
-    .splash-edition-tag {
-      font-size: 12.5px;
+    .splash-edition-code {
+      font-family: var(--font-mono-sport), "DIN Alternate", -apple-system, sans-serif;
+      font-size: 13.5px;
       font-weight: 800;
-      color: #042f2e;
-      background: linear-gradient(135deg, #fef08a 0%, #fde047 40%, #f59e0b 100%);
-      padding: 4px 14px;
-      border-radius: 99px;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      letter-spacing: 4px;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
     }
 
-    .splash-brand-slogan {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      color: #fef08a;
-      opacity: 0.95;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    .splash-brand-hero-title {
+      font-size: 33px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #ffffff;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 30px rgba(52, 211, 153, 0.45);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .splash-slogan-line {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
-    .splash-brand-slogan::before,
-    .splash-brand-slogan::after {
-      content: '';
-      display: inline-block;
-      width: 14px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #fde047);
-      vertical-align: middle;
-      opacity: 0.7;
+
+    .splash-slogan-line .s-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fde047;
+      opacity: 0.65;
     }
-    .splash-brand-slogan::before { margin-right: 8px; }
-    .splash-brand-slogan::after { margin-left: 8px; background: linear-gradient(90deg, #fde047, transparent); }
+
+    .splash-slogan-line .s-text {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      color: rgba(254, 240, 138, 0.9);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
 
     /* 下层：底蕴落款 */
     .splash-footer-copy {
@@ -1696,14 +1754,14 @@
       font-size: 10px;
       font-weight: 400;
       color: #94a3b8;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.8px;
       position: relative;
-      z-index: 5;
+      z-index: 10;
     }
     .splash-footer-dot {
       color: #cbd5e1;
       font-size: 8px;
-      opacity: 0.5;
+      opacity: 0.4;
     }
     /* ==========================================================================
        13. 📸 总榜专属 FAB 灵动微晶悬浮球与长图预览 Modal
@@ -1976,33 +2034,42 @@
 <body>
 <div class="container">
 
-  <!-- 📱 原生 App 级极光微晶影院开屏海报 (Splash Screen) -->
+  <!-- 📱 IMAX 影院级无界微晶极光开屏海报 (Splash Screen) -->
 <div class="splash-screen-overlay" id="splashScreenOverlay">
-  <!-- 顶部状态栏：右上角 5 秒微晶跳过胶囊 -->
+  <!-- 顶部状态栏：右上角极致磨砂跳过胶囊 -->
   <div class="splash-top-bar">
     <button type="button" class="splash-skip-btn" id="splashSkipBtn" onclick="dismissSplashScreen()">
       跳过 <span id="splashCountdownNum">5</span>s
     </button>
   </div>
 
-  <!-- 上层：品牌加冕区 -->
-  <div class="splash-crown-section">
-    <div class="splash-logo-wrap">
-      <img id="splashLogoImg" class="splash-logo-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>" alt="品牌Logo">
+  <!-- 影院级核心品牌舞台 (无框 · 流光 · 纯粹排版) -->
+  <div class="splash-stage-theater">
+    <!-- LOGO 专属流光舞台 -->
+    <div class="splash-logo-stage">
+      <div class="splash-logo-nebula"></div>
+      <div class="splash-logo-wrap">
+        <img id="splashLogoImg" class="splash-logo-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>" alt="品牌Logo">
+        <div class="splash-logo-shimmer"></div>
+      </div>
+    </div>
+
+    <!-- 典雅纯粹题字排版 (彻底切除方框与胶囊) -->
+    <div class="splash-typography-box">
+      <div class="splash-edition-code" id="splashEditionTag">SEASON 12 · 羽毛球排位赛</div>
+      <div class="splash-brand-hero-title" id="splashBrandTitle">球个乐羽毛球</div>
+      <div class="splash-slogan-line">
+        <span class="s-dot"></span>
+        <span class="s-text" id="splashBrandSlogan">挥拍充气 · 上班发力</span>
+        <span class="s-dot"></span>
+      </div>
     </div>
   </div>
 
-  <!-- 中层：微晶磨砂立体英雄卡 -->
-  <div class="splash-hero-card">
-    <div class="splash-brand-title" id="splashBrandTitle">球个乐羽毛球</div>
-    <div class="splash-edition-tag" id="splashEditionTag">第 12 期 · 积分排位赛</div>
-    <div class="splash-brand-slogan" id="splashBrandSlogan">挥拍充气 · 上班发力</div>
-  </div>
-
-  <!-- 下层：底蕴与版权底纹 -->
+  <!-- 下层：底蕴落款 -->
   <div class="splash-footer-copy">
     <span>思之所向 · 行之必达</span>
-    <span class="splash-footer-dot">|</span>
+    <span class="splash-footer-dot">/</span>
     <span>© 2026 SODA—达！</span>
   </div>
 </div>
@@ -2321,8 +2388,8 @@
     const splashLogo = document.getElementById('splashLogoImg');
 
     if (cachedEditionNum && edTag) {
-      // 官方大方得体体育文案，彻底去黑话
-      edTag.innerText = `第 ${cachedEditionNum} 期 · 积分排位赛`;
+      // 电影级高奢题字格式，彻底砸碎胶囊
+      edTag.innerText = `SEASON ${cachedEditionNum} · 羽毛球排位赛`;
     }
     if (splashLogo) {
       mountBrandLogo(splashLogo, globalInheritedLogo);
