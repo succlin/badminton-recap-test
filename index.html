@@ -397,10 +397,150 @@
     }
 
     /* ==========================================================================
+       4.1 🎁 赛事奖品专区高定微晶展陈设计规范 (Prize Showcase Styling)
+       ========================================================================== */
+    .prizes-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 8px;
+    }
+
+    .prize-podium-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .prize-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .prize-card:active {
+      transform: scale(0.985);
+    }
+
+    /* 👑 冠军金属尊荣卡 */
+    .prize-card.gold-tier {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 55%, #fef3c7 100%);
+      border: 1.5px solid #fde047;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.15);
+    }
+
+    /* 🥈 亚军冷月银辉卡 */
+    .prize-card.silver-tier {
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 55%, #e2e8f0 100%);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(148, 163, 184, 0.12);
+    }
+
+    /* 🥉 季军炽烈铜光卡 */
+    .prize-card.bronze-tier {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffffff 55%, #ffedd5 100%);
+      border: 1.5px solid #fdba74;
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.12);
+    }
+
+    /* 🎁 全员完赛礼遇卡 */
+    .prize-card.participation-tier {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #ecfdf5 100%);
+      border: 1.5px solid #a7f3d0;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.1);
+    }
+
+    .prize-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      padding: 3px 12px;
+      border-radius: 0 14px 0 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .gold-tier .prize-badge { background: #f59e0b; color: #ffffff; }
+    .silver-tier .prize-badge { background: #64748b; color: #ffffff; }
+    .bronze-tier .prize-badge { background: #ea580c; color: #ffffff; }
+    .participation-tier .prize-badge { background: #059669; color: #ffffff; }
+
+    .prize-img-wrap {
+      width: 88px;
+      height: 88px;
+      min-width: 88px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .prize-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prize-info-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .prize-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prize-desc {
+      font-size: 11.5px;
+      color: #64748b;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .prize-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .gold-tier .prize-tagline { color: #d97706; }
+    .silver-tier .prize-tagline { color: #475569; }
+    .bronze-tier .prize-tagline { color: #c2410c; }
+    .participation-tier .prize-tagline { color: #047857; }
+
+    /* ==========================================================================
        5. 赛程复盘与筛选滑轨 (微晶轻量通铺)
        ========================================================================== */
     .section-card {
-      background: transparent;
       border-radius: 0;
       padding: 4px 2px 14px;
       border: none;
@@ -2028,6 +2168,70 @@
     </div>
   </div>
 
+  <!-- 面板 2.5：赛事奖品专区 (纯粹展陈 · 仓库图片动态直驱) -->
+  <div class="recap-tab-panel" id="tabPanelPrizes">
+    <div class="section-card" style="margin-bottom: 6px;">
+      <div class="section-title">
+        <span>🎁 赛事重磅大奖 & 参赛礼遇</span>
+        <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">大奖赛专属 · 挥拍即享</span>
+      </div>
+    </div>
+
+    <div class="prizes-container">
+      <!-- 👑 冠军大奖 -->
+      <div class="prize-card gold-tier">
+        <span class="prize-badge">🥇 冠军专属</span>
+        <div class="prize-img-wrap">
+          <img class="prize-img" id="prizeImgGold" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="冠军奖品" onload="loadReliableImage(this, 'prizes/champion.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23fef3c7\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🏸</text></svg>'">
+        </div>
+        <div class="prize-info-wrap">
+          <div class="prize-title">巅峰王者专属大奖</div>
+          <div class="prize-desc">登顶全场最高荣誉，尊享精选职业级羽毛球装备与冠军专属定制好礼！</div>
+          <div class="prize-tagline">✨ 冠军荣耀加冕 · 傲视群雄</div>
+        </div>
+      </div>
+
+      <!-- 🥈 亚军大奖 -->
+      <div class="prize-card silver-tier">
+        <span class="prize-badge">🥈 亚军优胜</span>
+        <div class="prize-img-wrap">
+          <img class="prize-img" id="prizeImgSilver" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="亚军奖品" onload="loadReliableImage(this, 'prizes/runner-up.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23f1f5f9\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🎒</text></svg>'">
+        </div>
+        <div class="prize-info-wrap">
+          <div class="prize-title">亚军优胜荣誉奖</div>
+          <div class="prize-desc">实力硬核见证，获赠专业羽毛球赛事包或高级运动护具组合！</div>
+          <div class="prize-tagline">⚡ 虽憾犹荣 · 决战巅峰</div>
+        </div>
+      </div>
+
+      <!-- 🥉 季军大奖 -->
+      <div class="prize-card bronze-tier">
+        <span class="prize-badge">🥉 季军争鸣</span>
+        <div class="prize-img-wrap">
+          <img class="prize-img" id="prizeImgBronze" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="季军奖品" onload="loadReliableImage(this, 'prizes/third.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23ffedd5\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🛡️</text></svg>'">
+        </div>
+        <div class="prize-info-wrap">
+          <div class="prize-title">季军英勇决胜奖</div>
+          <div class="prize-desc">鏖战赛场勇夺三甲，专享高品质运动吸汗毛巾套装与专业耗材！</div>
+          <div class="prize-tagline">🔥 披荆斩棘 · 载誉而归</div>
+        </div>
+      </div>
+
+      <!-- 🎁 全员完赛伴手礼 -->
+      <div class="prize-card participation-tier">
+        <span class="prize-badge">🎁 参赛均享</span>
+        <div class="prize-img-wrap">
+          <img class="prize-img" id="prizeImgPart" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="参赛奖品" onload="loadReliableImage(this, 'prizes/participation.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23ecfdf5\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🥤</text></svg>'">
+        </div>
+        <div class="prize-info-wrap">
+          <div class="prize-title">全员完赛能量礼遇</div>
+          <div class="prize-desc">只要报名参赛、尽兴挥拍，全员均可获赠次日美味能量奶茶或运动补给！</div>
+          <div class="prize-tagline">🥤 挥拍充气 · 上班发力</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 面板 ③：历史总战绩榜专区 -->
   <div class="recap-tab-panel" id="tabPanelFame">
     <div class="fame-nba-wrap">
@@ -2137,7 +2341,7 @@
   </div>
 </div>
 
-<!-- 📱 原生 App 级底部四核灵动导航栏 (Bottom Navigation Bar) -->
+<!-- 📱 原生 App 级底部五核灵动导航栏 (Bottom Navigation Bar) -->
 <nav class="bottom-nav-bar">
   <button type="button" class="bottom-nav-item active" id="bNavPoster" onclick="switchRecapTab('poster')">
     <span class="bottom-nav-icon">📸</span>
@@ -2146,6 +2350,10 @@
   <button type="button" class="bottom-nav-item" id="bNavSchedule" onclick="switchRecapTab('schedule')">
     <span class="bottom-nav-icon">⏱️</span>
     <span class="bottom-nav-label" id="bNavScheduleText">赛程安排</span>
+  </button>
+  <button type="button" class="bottom-nav-item" id="bNavPrizes" onclick="switchRecapTab('prizes')">
+    <span class="bottom-nav-icon">🎁</span>
+    <span class="bottom-nav-label">赛事奖品</span>
   </button>
   <button type="button" class="bottom-nav-item" id="bNavSeason" onclick="openSeasonDrawer()">
     <span class="bottom-nav-icon">📅</span>
@@ -2496,7 +2704,7 @@
   /* ==========================================================================
      📱 原生底部 TAB 切换控制器 (状态记忆 · 触感反馈)
      ========================================================================== */
-  let currentActiveTab = 'poster'; // 'poster' | 'schedule' | 'fame'
+  let currentActiveTab = 'poster'; // 'poster' | 'schedule' | 'prizes' | 'fame'
 
   let isFameRendered = false; // 总榜 DOM 驻留热活标记
 
@@ -2504,22 +2712,27 @@
     currentActiveTab = tabKey;
     const isPoster = (tabKey === 'poster');
     const isSchedule = (tabKey === 'schedule');
+    const isPrizes = (tabKey === 'prizes');
     const isFame = (tabKey === 'fame');
 
     const bNavPoster = document.getElementById('bNavPoster');
     const bNavSchedule = document.getElementById('bNavSchedule');
+    const bNavPrizes = document.getElementById('bNavPrizes');
     const bNavFame = document.getElementById('bNavFame');
 
     const panelPoster = document.getElementById('tabPanelPoster');
     const panelSchedule = document.getElementById('tabPanelSchedule');
+    const panelPrizes = document.getElementById('tabPanelPrizes');
     const panelFame = document.getElementById('tabPanelFame');
 
     if (bNavPoster) bNavPoster.classList.toggle('active', isPoster);
     if (bNavSchedule) bNavSchedule.classList.toggle('active', isSchedule);
+    if (bNavPrizes) bNavPrizes.classList.toggle('active', isPrizes);
     if (bNavFame) bNavFame.classList.toggle('active', isFame);
 
     if (panelPoster) panelPoster.classList.toggle('active', isPoster);
     if (panelSchedule) panelSchedule.classList.toggle('active', isSchedule);
+    if (panelPrizes) panelPrizes.classList.toggle('active', isPrizes);
     if (panelFame) panelFame.classList.toggle('active', isFame);
 
     // 📸 灵动控制微晶悬浮球：仅在总榜 Tab 激活浮现
@@ -2656,13 +2869,16 @@
       const seedNames = Object.keys(hMap);
       const isMultiTier = seedNames.length > 0;
       const maxCap = Number(rules.handicapMaxCap) || 16;
+      // 🛡️ 强防御数字萃取：彻底消灭 Number(undefined) 产生的 NaN
+      const rawBase = Number(rules.maleBaseHandicap);
+      const maleBase = (!isNaN(rawBase) && rawBase > 0) ? rawBase : 4;
 
       let handicapTextHtml = '';
       if (isMultiTier) {
         const descList = seedNames.map(name => `${name}让${hMap[name]}分`);
-        handicapTextHtml = `<span class="mq-highlight">${escapeHtml(descList.join('、'))}</span><span class="mq-desc">（最高${maxCap}分封顶·差额计分）</span>`;
+        handicapTextHtml = `<span class="mq-highlight">${escapeHtml(descList.join('、'))}</span><span class="mq-desc">（全额独立核算·最高${maxCap}分封顶）</span>`;
       } else {
-        handicapTextHtml = `<span class="mq-desc">单场最高让 ${maxCap} 分封顶 · 隔网差额计分</span>`;
+        handicapTextHtml = `<span class="mq-desc">单场最高让 ${maxCap} 分封顶 · 差额计分</span>`;
       }
 
       const rCount = rules.rewardCount ?? 3;
@@ -2676,7 +2892,7 @@
           <span class="mq-tag mq-tag-silver">荣誉顺延</span>
           <span class="mq-desc">若</span>
           <span class="mq-highlight gold">【${escapeHtml(vipRawStr)}】</span>
-          <span class="mq-desc">进前${rCount}名仅锁定荣誉榜首 · 奖励名额顺延给后续队友</span>
+          <span class="mq-desc">进前${rCount}名仅锁定荣誉榜首 · 奖励名额顺延给后续球友</span>
         </div>
         <span class="marquee-bar-divider">/</span>
       ` : '';
@@ -2689,8 +2905,16 @@
         </div>
         <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="mq-tag mq-tag-gold">让分标准</span>
+          <span class="mq-tag mq-tag-gold">特邀种子</span>
           ${handicapTextHtml}
+        </div>
+        <span class="marquee-bar-divider">/</span>
+        <div class="marquee-item">
+          <span class="mq-tag mq-tag-silver">性别基准</span>
+          <span class="mq-desc">常规男双让女双</span>
+          <span class="mq-highlight">${maleBase * 2}分</span>
+          <span class="mq-desc">· 常规混双让女双</span>
+          <span class="mq-highlight">${maleBase}分</span>
         </div>
         <span class="marquee-bar-divider">/</span>
         ${deferHtml}
@@ -2921,14 +3145,19 @@
     const t2Players = extractPlayers(match.t2);
     const matchPlayers = [...t1Players, ...t2Players].join('||');
 
-    // 1. 让分负荷与单场最高让分上限熔断计算
+    // 1. 同步管理端最新让分精算模型：特选独立全额硬让，常规男选手不抵消，双常规走性别底噪差额，16分封顶
     const rules = currentSeasonData?.rulesConfig || {};
     const maxCap = Number(rules.handicapMaxCap) || 16;
+    const femaleList = String(rules.femalePlayers || '芳舒, 晓欣, 刘艳').split(/[,，、\s]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+    // 🛡️ 强防御数字萃取：彻底消灭 Number(undefined) 产生的 NaN
+    const rawBase = Number(rules.maleBaseHandicap);
+    const maleBase = (!isNaN(rawBase) && rawBase > 0) ? rawBase : 4;
+
     const hMap = {};
     if (typeof rules.handicapPlayers === 'object' && rules.handicapPlayers !== null) {
       Object.entries(rules.handicapPlayers).forEach(([k, v]) => {
         const s = parseInt(v, 10);
-        if (k.trim() && !isNaN(s)) hMap[k.trim()] = s;
+        if (k.trim() && !isNaN(s)) hMap[k.trim().toLowerCase()] = s;
       });
     } else {
       const rawStr = String(rules.handicapPlayer || currentSeasonData?.vipNames || '').trim();
@@ -2939,28 +3168,61 @@
           if (trimmed.includes(':') || trimmed.includes('：')) {
             const [pName, pScore] = trimmed.split(/[:：]/);
             const score = parseInt(pScore, 10);
-            if (pName.trim()) hMap[pName.trim()] = isNaN(score) ? (rules.handicapMen ?? 12) : score;
+            if (pName.trim()) hMap[pName.trim().toLowerCase()] = isNaN(score) ? (rules.handicapMen ?? 12) : score;
           } else {
-            hMap[trimmed] = rules.handicapMen ?? 12;
+            hMap[trimmed.toLowerCase()] = rules.handicapMen ?? 12;
           }
         });
       }
     }
 
-    let rawLoad1 = 0, rawLoad2 = 0;
-    t1Players.forEach(p => { if (hMap[p]) rawLoad1 += hMap[p]; });
-    t2Players.forEach(p => { if (hMap[p]) rawLoad2 += hMap[p]; });
+    const getSeedScore = (pName) => {
+      const pLow = pName.toLowerCase();
+      return (hMap[pLow] !== undefined) ? Number(hMap[pLow]) : 0;
+    };
+    const isFemale = (pName) => femaleList.includes(pName.toLowerCase());
 
-    const load1 = Math.min(rawLoad1, maxCap);
-    const load2 = Math.min(rawLoad2, maxCap);
+    const seedSum1 = t1Players.reduce((sum, p) => sum + getSeedScore(p), 0);
+    const seedSum2 = t2Players.reduce((sum, p) => sum + getSeedScore(p), 0);
+    const femaleCount1 = t1Players.filter(isFemale).length;
+    const femaleCount2 = t2Players.filter(isFemale).length;
+
+    let diff = 0;
+    let leftGivesRight = true;
+    let isCapped = false;
+
+    if (seedSum1 > 0 || seedSum2 > 0) {
+      if (seedSum1 > 0 && seedSum2 > 0) {
+        diff = Math.abs(seedSum1 - seedSum2);
+        leftGivesRight = (seedSum1 >= seedSum2);
+      } else {
+        leftGivesRight = (seedSum1 > 0);
+        let baseSeed = leftGivesRight ? seedSum1 : seedSum2;
+        const advFemales = leftGivesRight ? femaleCount1 : femaleCount2;
+        const oppFemales = leftGivesRight ? femaleCount2 : femaleCount1;
+        if (advFemales === 0 && oppFemales === 2) {
+          baseSeed += maleBase;
+        }
+        diff = baseSeed;
+      }
+    } else {
+      const genderLoad1 = (2 - femaleCount1) * maleBase;
+      const genderLoad2 = (2 - femaleCount2) * maleBase;
+      if (genderLoad1 !== genderLoad2) {
+        diff = Math.abs(genderLoad1 - genderLoad2);
+        leftGivesRight = (genderLoad1 > genderLoad2);
+      }
+    }
+
+    if (diff >= maxCap) {
+      diff = maxCap;
+      isCapped = true;
+    }
 
     let handicapBadgeHtml = '';
-    if (load1 !== load2 && !hasScore) {
-      let diff = Math.abs(load1 - load2);
-      const isCapped = (rawLoad1 > maxCap || rawLoad2 > maxCap || diff >= maxCap);
-      if (diff > maxCap) diff = maxCap;
+    if (diff > 0 && !hasScore) {
       const capNotice = isCapped ? '(封顶)' : '';
-      handicapBadgeHtml = load1 > load2 
+      handicapBadgeHtml = leftGivesRight 
         ? `<span class="fixture-handicap-tag">左让${diff}分${capNotice}</span>` 
         : `<span class="fixture-handicap-tag">右让${diff}分${capNotice}</span>`;
     }
