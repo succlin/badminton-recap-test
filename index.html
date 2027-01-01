@@ -399,29 +399,31 @@
     /* ==========================================================================
        4.1 🎁 赛事奖品专区高定微晶展陈设计规范 (Prize Showcase Styling)
        ========================================================================== */
-    /* 页面处于奖品专区时，平滑隐藏顶部大 Banner */
+    /* 页面处于奖品专区时，隐藏 Header 并给页面留出舒展的顶部呼吸留白 */
     body.tab-prizes-active .header {
       display: none !important;
+    }
+    body.tab-prizes-active {
+      padding-top: calc(16px + env(safe-area-inset-top, 10px)) !important;
     }
 
     .prizes-container {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding-top: 4px;
-      padding-bottom: 12px;
+      gap: 16px;
+      padding-bottom: 16px;
     }
 
     /* 🏆 殿堂级双核领奖台大卡 (Podium Grand Card) */
     .prize-card {
       position: relative;
       background: #ffffff;
-      border-radius: 18px;
-      padding: 16px 14px 14px;
+      border-radius: 20px;
+      padding: 16px 14px 15px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
       border: 1px solid #e2e8f0;
       overflow: hidden;
       cursor: pointer;
@@ -434,7 +436,7 @@
 
     /* 金/银/铜至尊流光微晶质感 */
     .prize-card.gold-tier {
-      background: linear-gradient(145deg, #fffbeb 0%, #ffffff 50%, #fef3c7 100%);
+      background: linear-gradient(145deg, #fffcf0 0%, #ffffff 50%, #fef3c7 100%);
       border: 1.5px solid #fde047;
       box-shadow: 0 8px 24px rgba(245, 158, 11, 0.16);
     }
@@ -458,11 +460,11 @@
       position: absolute;
       top: 0;
       right: 0;
-      padding: 3.5px 12px;
-      border-radius: 0 17px 0 11px;
+      padding: 4px 14px;
+      border-radius: 0 19px 0 12px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       line-height: 1.2;
     }
     .gold-tier .prize-badge { background: #f59e0b; color: #ffffff; }
@@ -470,20 +472,19 @@
     .bronze-tier .prize-badge { background: #ea580c; color: #ffffff; }
     .participation-tier .prize-badge { background: #059669; color: #ffffff; }
 
-    /* 🖼️ 双图并列视觉核 (大奖牌 + 实体奖品) */
+    /* 🖼️ 双图并列视觉核 (左右绝对居中对齐 · 告别拉伸变形) */
     .prize-dual-visual {
       display: flex;
       align-items: center;
-      justify-content: space-around;
+      justify-content: space-between;
       gap: 12px;
-      padding: 6px 0 4px;
+      padding: 8px 4px 4px;
     }
 
-    /* 通透大奖牌位 (支持透明 PNG 丝带自然垂落 · 转播级立体光影) */
+    /* 通透大奖牌位 (高度锁死 145px · 立体悬浮) */
     .prize-medal-col {
       flex: 1;
-      max-width: 135px;
-      height: 135px;
+      height: 145px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -493,25 +494,27 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
       transition: transform 0.25s ease;
     }
     .gold-tier .prize-medal-large {
-      filter: drop-shadow(0 10px 22px rgba(245, 158, 11, 0.5)) drop-shadow(0 4px 10px rgba(0,0,0,0.35));
+      filter: drop-shadow(0 10px 22px rgba(245, 158, 11, 0.45)) drop-shadow(0 4px 10px rgba(0,0,0,0.3));
     }
 
-    /* 实物大奖图片位 */
+    /* 实物大奖图片位 (严格锁死 1:1 正方形 · 绝对不拉伸变形！) */
     .prize-item-col {
-      flex: 1.1;
-      height: 135px;
+      width: 145px;
+      height: 145px;
+      min-width: 145px;
       border-radius: 14px;
       overflow: hidden;
-      background: #f1f5f9;
+      background: #f8fafc;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      flex-shrink: 0;
     }
     .prize-item-img {
       width: 100%;
@@ -520,16 +523,17 @@
       display: block;
     }
 
-    /* 单图布局模式 (参赛均享礼) */
+    /* 单图布局模式 (参赛均享礼：左边 1:1 正方形实物 + 右边舒展文字) */
     .prize-single-visual {
       display: flex;
       align-items: center;
       gap: 14px;
+      padding: 4px 2px;
     }
     .prize-single-visual .prize-item-col {
-      width: 105px;
-      height: 105px;
-      min-width: 105px;
+      width: 110px;
+      height: 110px;
+      min-width: 110px;
       flex: none;
     }
 
@@ -537,18 +541,18 @@
     .prize-info-wrap {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      margin-top: 2px;
+      gap: 5px;
+      margin-top: 4px;
     }
     .prize-title {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 900;
       color: #0f172a;
       line-height: 1.3;
       letter-spacing: -0.2px;
     }
     .prize-desc {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #64748b;
       line-height: 1.45;
     }
@@ -556,9 +560,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .gold-tier .prize-tagline { color: #d97706; }
     .silver-tier .prize-tagline { color: #475569; }
