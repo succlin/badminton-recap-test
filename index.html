@@ -399,86 +399,161 @@
     /* ==========================================================================
        4.1 🎁 赛事奖品专区高定微晶展陈设计规范 (Prize Showcase Styling)
        ========================================================================== */
+    /* 🏅 赛事奖牌神殿展柜 (三联微晶陈列舱) */
+    .medal-showcase-card {
+      background: linear-gradient(135deg, #064e3b 0%, #042f2e 100%);
+      border-radius: 16px;
+      padding: 16px 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow: 0 8px 24px -4px rgba(2, 44, 34, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .medal-showcase-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 15%; right: 15%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.8), transparent);
+    }
+    .medal-header-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .medal-header-sub {
+      font-size: 11px;
+      color: rgba(226, 232, 240, 0.75);
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .medal-tri-grid {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 12px;
+      width: 100%;
+      max-width: 440px;
+    }
+    .medal-slot-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.18s ease;
+    }
+    .medal-slot-box:active {
+      transform: scale(0.95);
+    }
+    .medal-img-frame {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #064e3b 0%, #02261d 100%);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .medal-slot-box.gold .medal-img-frame {
+      width: 90px;
+      height: 90px;
+      border-color: #fde047;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.5), 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .medal-slot-box.silver .medal-img-frame { border-color: #cbd5e1; }
+    .medal-slot-box.bronze .medal-img-frame { border-color: #fdba74; }
+    .medal-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .medal-caption-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 6px;
+      white-space: nowrap;
+    }
+    .medal-slot-box.gold .medal-caption-lbl { color: #fef08a; font-size: 12px; font-weight: 800; }
+
+    /* 🎁 赛事奖品专区卡片流 */
     .prizes-container {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       padding-bottom: 8px;
     }
-
-    .prize-podium-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
     .prize-card {
       position: relative;
       background: #ffffff;
       border-radius: 16px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      gap: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
       border: 1px solid #e2e8f0;
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.18s ease;
     }
-
     .prize-card:active {
-      transform: scale(0.985);
+      transform: scale(0.98);
     }
-
-    /* 👑 冠军金属尊荣卡 */
     .prize-card.gold-tier {
       background: linear-gradient(135deg, #fffbeb 0%, #ffffff 55%, #fef3c7 100%);
       border: 1.5px solid #fde047;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.15);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.12);
     }
-
-    /* 🥈 亚军冷月银辉卡 */
     .prize-card.silver-tier {
       background: linear-gradient(135deg, #f8fafc 0%, #ffffff 55%, #e2e8f0 100%);
       border: 1.5px solid #cbd5e1;
-      box-shadow: 0 4px 16px rgba(148, 163, 184, 0.12);
+      box-shadow: 0 4px 14px rgba(148, 163, 184, 0.1);
     }
-
-    /* 🥉 季军炽烈铜光卡 */
     .prize-card.bronze-tier {
       background: linear-gradient(135deg, #fff7ed 0%, #ffffff 55%, #ffedd5 100%);
       border: 1.5px solid #fdba74;
-      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.12);
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.1);
     }
-
-    /* 🎁 全员完赛礼遇卡 */
     .prize-card.participation-tier {
       background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #ecfdf5 100%);
       border: 1.5px solid #a7f3d0;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.1);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);
     }
-
     .prize-badge {
       position: absolute;
       top: 0;
       right: 0;
-      padding: 3px 12px;
-      border-radius: 0 14px 0 10px;
-      font-size: 10.5px;
+      padding: 2.5px 10px;
+      border-radius: 0 14px 0 9px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
       line-height: 1.2;
     }
-
     .gold-tier .prize-badge { background: #f59e0b; color: #ffffff; }
     .silver-tier .prize-badge { background: #64748b; color: #ffffff; }
     .bronze-tier .prize-badge { background: #ea580c; color: #ffffff; }
     .participation-tier .prize-badge { background: #059669; color: #ffffff; }
 
     .prize-img-wrap {
-      width: 88px;
-      height: 88px;
-      min-width: 88px;
+      width: 86px;
+      height: 86px;
+      min-width: 86px;
       border-radius: 12px;
       overflow: hidden;
       background: #f1f5f9;
@@ -488,24 +563,21 @@
       position: relative;
       border: 1px solid rgba(0, 0, 0, 0.06);
     }
-
     .prize-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
     .prize-info-wrap {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3.5px;
     }
-
     .prize-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #0f172a;
       line-height: 1.25;
@@ -513,7 +585,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .prize-desc {
       font-size: 11.5px;
       color: #64748b;
@@ -523,19 +594,88 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
     .prize-tagline {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 10.5px;
+      gap: 3px;
+      font-size: 10px;
       font-weight: 700;
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .gold-tier .prize-tagline { color: #d97706; }
     .silver-tier .prize-tagline { color: #475569; }
     .bronze-tier .prize-tagline { color: #c2410c; }
     .participation-tier .prize-tagline { color: #047857; }
+
+    /* 🔍 奖品/奖牌全屏高保真预览 Lightbox */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 30, 24, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lightbox-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-close-btn {
+      position: absolute;
+      top: calc(16px + env(safe-area-inset-top, 10px));
+      right: 18px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lightbox-content-box {
+      max-width: 460px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: tabFadeIn 0.24s ease-out;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 65vh;
+      border-radius: 14px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6);
+      border: 1.5px solid rgba(253, 224, 71, 0.4);
+      object-fit: contain;
+    }
+    .lightbox-title {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .lightbox-desc {
+      color: rgba(226, 232, 240, 0.85);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.45;
+      max-width: 85%;
+    }
 
     /* ==========================================================================
        5. 赛程复盘与筛选滑轨 (微晶轻量通铺)
@@ -2170,65 +2310,55 @@
 
   <!-- 面板 2.5：赛事奖品专区 (纯粹展陈 · 仓库图片动态直驱) -->
   <div class="recap-tab-panel" id="tabPanelPrizes">
-    <div class="section-card" style="margin-bottom: 6px;">
-      <div class="section-title">
-        <span>🎁 赛事重磅大奖 & 参赛礼遇</span>
-        <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">大奖赛专属 · 挥拍即享</span>
+    <!-- 🏅 顶部定制奖牌神殿展柜 (三联微晶陈列位) -->
+    <div class="medal-showcase-card">
+      <div class="medal-header-title" id="medalShowcaseTitle">🏅 官方定制金属赛事奖牌</div>
+      <div class="medal-header-sub" id="medalShowcaseSub">重金属压铸 · 极光微晶绶带 · 荣耀见证</div>
+      <div class="medal-tri-grid">
+        <!-- 🥈 亚军银牌 -->
+        <div class="medal-slot-box silver" onclick="openPrizeLightbox('🥈 亚军专属奖牌', 'prizes/medal-silver.jpg', '官方定制重金属压铸银牌 · 披荆斩棘荣耀见证')">
+          <div class="medal-img-frame">
+            <img class="medal-thumb-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="亚军奖牌" onload="loadReliableImage(this, 'prizes/medal-silver.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23cbd5e1\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🥈</text></svg>'">
+          </div>
+          <span class="medal-caption-lbl">亚军银牌</span>
+        </div>
+        <!-- 🥇 冠军金牌 (居中凸显) -->
+        <div class="medal-slot-box gold" onclick="openPrizeLightbox('🥇 冠军专属金牌', 'prizes/medal-gold.jpg', '官方定制重金属压铸镀金金牌 · 登顶巅峰王者加冕')">
+          <div class="medal-img-frame">
+            <img class="medal-thumb-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="冠军奖牌" onload="loadReliableImage(this, 'prizes/medal-gold.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23fde047\'><text x=\'50\' y=\'62\' font-size=\'50\' text-anchor=\'middle\'>🥇</text></svg>'">
+          </div>
+          <span class="medal-caption-lbl">冠军金牌</span>
+        </div>
+        <!-- 🥉 季军铜牌 -->
+        <div class="medal-slot-box bronze" onclick="openPrizeLightbox('🥉 季军专属铜牌', 'prizes/medal-bronze.jpg', '官方定制重金属压铸铜牌 · 英勇鏖战决胜三甲')">
+          <div class="medal-img-frame">
+            <img class="medal-thumb-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="季军奖牌" onload="loadReliableImage(this, 'prizes/medal-bronze.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23fdba74\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🥉</text></svg>'">
+          </div>
+          <span class="medal-caption-lbl">季军铜牌</span>
+        </div>
       </div>
     </div>
 
-    <div class="prizes-container">
-      <!-- 👑 冠军大奖 -->
-      <div class="prize-card gold-tier">
-        <span class="prize-badge">🥇 冠军专属</span>
-        <div class="prize-img-wrap">
-          <img class="prize-img" id="prizeImgGold" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="冠军奖品" onload="loadReliableImage(this, 'prizes/champion.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23fef3c7\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🏸</text></svg>'">
-        </div>
-        <div class="prize-info-wrap">
-          <div class="prize-title">巅峰王者专属大奖</div>
-          <div class="prize-desc">登顶全场最高荣誉，尊享精选职业级羽毛球装备与冠军专属定制好礼！</div>
-          <div class="prize-tagline">✨ 冠军荣耀加冕 · 傲视群雄</div>
-        </div>
+    <!-- 🎁 奖品动态陈列列表 -->
+    <div class="section-card" style="margin-bottom: 6px;">
+      <div class="section-title">
+        <span id="prizeSectionTitle">🎁 赛事重磅大奖 & 参赛礼遇</span>
+        <span id="prizeUpdateBadge" style="font-size: 11px; font-weight: normal; color: var(--text-muted);">大奖赛专属 · 挥拍即享</span>
       </div>
+    </div>
 
-      <!-- 🥈 亚军大奖 -->
-      <div class="prize-card silver-tier">
-        <span class="prize-badge">🥈 亚军优胜</span>
-        <div class="prize-img-wrap">
-          <img class="prize-img" id="prizeImgSilver" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="亚军奖品" onload="loadReliableImage(this, 'prizes/runner-up.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23f1f5f9\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🎒</text></svg>'">
-        </div>
-        <div class="prize-info-wrap">
-          <div class="prize-title">亚军优胜荣誉奖</div>
-          <div class="prize-desc">实力硬核见证，获赠专业羽毛球赛事包或高级运动护具组合！</div>
-          <div class="prize-tagline">⚡ 虽憾犹荣 · 决战巅峰</div>
-        </div>
-      </div>
+    <div class="prizes-container" id="prizesListContainer">
+      <!-- 动态注入奖品卡片 -->
+    </div>
+  </div>
 
-      <!-- 🥉 季军大奖 -->
-      <div class="prize-card bronze-tier">
-        <span class="prize-badge">🥉 季军争鸣</span>
-        <div class="prize-img-wrap">
-          <img class="prize-img" id="prizeImgBronze" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="季军奖品" onload="loadReliableImage(this, 'prizes/third.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23ffedd5\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🛡️</text></svg>'">
-        </div>
-        <div class="prize-info-wrap">
-          <div class="prize-title">季军英勇决胜奖</div>
-          <div class="prize-desc">鏖战赛场勇夺三甲，专享高品质运动吸汗毛巾套装与专业耗材！</div>
-          <div class="prize-tagline">🔥 披荆斩棘 · 载誉而归</div>
-        </div>
-      </div>
-
-      <!-- 🎁 全员完赛伴手礼 -->
-      <div class="prize-card participation-tier">
-        <span class="prize-badge">🎁 参赛均享</span>
-        <div class="prize-img-wrap">
-          <img class="prize-img" id="prizeImgPart" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" alt="参赛奖品" onload="loadReliableImage(this, 'prizes/participation.jpg')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23ecfdf5\'><text x=\'50\' y=\'62\' font-size=\'45\' text-anchor=\'middle\'>🥤</text></svg>'">
-        </div>
-        <div class="prize-info-wrap">
-          <div class="prize-title">全员完赛能量礼遇</div>
-          <div class="prize-desc">只要报名参赛、尽兴挥拍，全员均可获赠次日美味能量奶茶或运动补给！</div>
-          <div class="prize-tagline">🥤 挥拍充气 · 上班发力</div>
-        </div>
-      </div>
+  <!-- 🔍 奖品/奖牌微晶高保真大图画廊 (Lightbox Modal) -->
+  <div class="lightbox-overlay" id="prizeLightboxModal" onclick="closePrizeLightbox(event)">
+    <button type="button" class="lightbox-close-btn" onclick="closePrizeLightbox()">×</button>
+    <div class="lightbox-content-box" onclick="event.stopPropagation()">
+      <img class="lightbox-img" id="lightboxImgEl" src="" alt="奖品大图">
+      <div class="lightbox-title" id="lightboxTitleEl">奖品名称</div>
+      <div class="lightbox-desc" id="lightboxDescEl">奖品说明</div>
     </div>
   </div>
 
@@ -2743,6 +2873,12 @@
     if (isFame && !isFameRendered) {
       renderHallOfFamePanel();
       isFameRendered = true;
+    }
+
+    // 首次切到奖品专区时加载渲染
+    if (isPrizes && !isPrizesRendered) {
+      fetchAndRenderPrizes();
+      isPrizesRendered = true;
     }
   }
 
@@ -5870,6 +6006,130 @@
     } catch (err) {
       alert('生成球星卡失败：' + err.message);
     }
+  }
+/* ==========================================================================
+     🎁 赛事奖品专区：data/prizes.json 动态驱动与 Lightbox 手势大图引擎
+     ========================================================================== */
+  let isPrizesRendered = false;
+
+  // 默认高保真兜底配置 (当 data/prizes.json 尚未创建时秒级自愈生效)
+  const DEFAULT_PRIZES_FALLBACK = {
+    updatedAt: "赛事官方出品",
+    medals: {
+      title: "🏅 官方定制金属赛事奖牌",
+      desc: "重金属压铸 · 极光微晶绶带 · 荣耀见证"
+    },
+    items: [
+      {
+        tier: "gold",
+        badge: "🥇 冠军专属",
+        name: "VICTOR 威克多专业双肩羽毛球包",
+        desc: "专业干湿分离大容量隔层，职业级防磨涂装，登顶全场最高荣誉专属大奖！",
+        tag: "✨ 冠军荣耀加冕 · 傲视群雄",
+        img: "prizes/champion.jpg"
+      },
+      {
+        tier: "silver",
+        badge: "🥈 亚军优胜",
+        name: "米家负离子速干大功率吹风机",
+        desc: "2000W 强劲澎湃大风量，羽毛球激战下场后极速舒爽干发，品质实力见证！",
+        tag: "⚡ 实力硬核 · 虽憾犹荣",
+        img: "prizes/runner-up.jpg"
+      },
+      {
+        tier: "bronze",
+        badge: "🥉 季军争鸣",
+        name: "专业高弹吸汗透气手胶套装 (6条装)",
+        desc: "高密微孔排汗防滑，长效手感保障，鏖战赛场勇夺三甲尊享好礼！",
+        tag: "🔥 激战三甲 · 载誉而归",
+        img: "prizes/third.jpg"
+      },
+      {
+        tier: "participation",
+        badge: "🎁 参赛均享",
+        name: "定制微型羽球包金属钥匙扣挂件",
+        desc: "精致立体金属微缩球包，凡登场挥拍者人手一份，随身携带赛场热爱！",
+        tag: "🥤 挥拍充气 · 上班发力",
+        img: "prizes/participation.jpg"
+      }
+    ]
+  };
+
+  async function fetchAndRenderPrizes() {
+    const container = document.getElementById('prizesListContainer');
+    if (!container) return;
+
+    let config = DEFAULT_PRIZES_FALLBACK;
+
+    try {
+      const resp = await fetch(`data/prizes.json?_t=${Date.now()}`, { cache: 'no-store' });
+      if (resp.ok) {
+        const remoteData = await resp.json();
+        if (remoteData && Array.isArray(remoteData.items)) {
+          config = remoteData;
+        }
+      }
+    } catch (e) {
+      console.log('[球个乐] 使用奖品默认预设文案自愈渲染');
+    }
+
+    // 1. 同步顶部奖牌文案
+    const medalTitle = document.getElementById('medalShowcaseTitle');
+    const medalSub = document.getElementById('medalShowcaseSub');
+    const updateBadge = document.getElementById('prizeUpdateBadge');
+
+    if (medalTitle && config.medals?.title) medalTitle.innerText = config.medals.title;
+    if (medalSub && config.medals?.desc) medalSub.innerText = config.medals.desc;
+    if (updateBadge && config.updatedAt) updateBadge.innerText = `${config.updatedAt} · 挥拍即享`;
+
+    // 2. 动态渲染各级奖品卡片
+    container.innerHTML = config.items.map(item => {
+      const tierClass = `${item.tier}-tier`;
+      const fallbackIcon = item.tier === 'gold' ? '🏸' : (item.tier === 'silver' ? '🎒' : (item.tier === 'bronze' ? '🛡️' : '🥤'));
+      const fallbackBg = item.tier === 'gold' ? '%23fef3c7' : (item.tier === 'silver' ? '%23f1f5f9' : (item.tier === 'bronze' ? '%23ffedd5' : '%23ecfdf5'));
+
+      return `
+        <div class="prize-card ${tierClass}" onclick="openPrizeLightbox('${escapeAttr(item.name)}', '${escapeAttr(item.img)}', '${escapeAttr(item.desc)}')">
+          <span class="prize-badge">${escapeHtml(item.badge)}</span>
+          <div class="prize-img-wrap">
+            <img class="prize-img" 
+                 src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" 
+                 alt="${escapeAttr(item.name)}" 
+                 onload="loadReliableImage(this, '${escapeAttr(item.img)}')" 
+                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' viewBox=\\'0 0 100 100\\' fill=\\'${fallbackBg}\\'><text x=\\'50\\' y=\\'62\\' font-size=\\'45\\' text-anchor=\\'middle\\'>${fallbackIcon}</text></svg>'">
+          </div>
+          <div class="prize-info-wrap">
+            <div class="prize-title">${escapeHtml(item.name)}</div>
+            <div class="prize-desc">${escapeHtml(item.desc)}</div>
+            <div class="prize-tagline">${escapeHtml(item.tag)}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* 🔍 奖品/奖牌微晶全屏画廊 Lightbox 控制器 */
+  function openPrizeLightbox(title, imgSrc, desc) {
+    const modal = document.getElementById('prizeLightboxModal');
+    const imgEl = document.getElementById('lightboxImgEl');
+    const titleEl = document.getElementById('lightboxTitleEl');
+    const descEl = document.getElementById('lightboxDescEl');
+
+    if (!modal || !imgEl) return;
+
+    if (titleEl) titleEl.innerText = title || '赛事奖品详情';
+    if (descEl) descEl.innerText = desc || '';
+    imgEl.src = imgSrc || '';
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePrizeLightbox(e) {
+    if (e && e.target && e.target !== e.currentTarget && !e.target.classList.contains('lightbox-close-btn')) return;
+    const modal = document.getElementById('prizeLightboxModal');
+    if (modal) modal.classList.remove('active');
+    document.body.style.overflow = '';
   }
 </script>
 </body>
