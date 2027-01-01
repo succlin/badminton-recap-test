@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026 季中大奖赛",
+  "medals": {
+    "title": "官方定制金属赛事奖牌",
+    "desc": "重金属压铸 · 极光微晶绶带"
+  },
+  "items": [
+    {
+      "tier": "gold",
+      "badge": "🥇 冠军专属",
+      "name": "VICTOR 威克多专业双肩羽毛球包",
+      "desc": "专业干湿分离仓，兼顾颜值与实战便携性能。",
+      "tag": "✨ 荣耀登顶 · 傲视群雄",
+      "img": "prizes/champion.jpg"
+    },
+    {
+      "tier": "silver",
+      "badge": "🥈 亚军优胜",
+      "name": "米家负离子速干吹风机",
+      "desc": "2000W 大功率强劲风量，赛后快速清爽速干。",
+      "tag": "⚡ 实力硬核 · 虽憾犹荣",
+      "img": "prizes/runner-up.jpg"
+    },
+    {
+      "tier": "bronze",
+      "badge": "🥉 季军争鸣",
+      "name": "高弹吸汗手胶握把带套装 (6条装)",
+      "desc": "高密透气打孔，吸汗防滑，长效保障挥拍手感。",
+      "tag": "🔥 激战三甲 · 载誉而归",
+      "img": "prizes/third.jpg"
+    },
+    {
+      "tier": "participation",
+      "badge": "🎁 参赛均享",
+      "name": "定制微型羽球包金属钥匙扣",
+      "desc": "纯手工金属微缩球包，凡登场挥拍者人手一份！",
+      "tag": "🥤 挥拍充气 · 上班发力",
+      "img": "prizes/participation.jpg"
+    }
+  ]
+}
