@@ -5996,7 +5996,24 @@
 
     container.innerHTML = config.items.map(item => {
       const tierClass = `${item.tier}-tier`;
-      const hasMedal = Boolean(item.medalImg);
+      
+      // 🛡️ 智能自动匹配对应专属奖牌图片（即便 JSON 没配 medalImg 也会全自动挂载）
+      let autoMedalPath = item.medalImg || '';
+      let medalDesc = '';
+      if (!autoMedalPath) {
+        if (item.tier === 'gold') {
+          autoMedalPath = 'prizes/medal-gold.png';
+          medalDesc = '官方定制重金属压铸镀金金牌 · 登顶巅峰荣耀加冕';
+        } else if (item.tier === 'silver') {
+          autoMedalPath = 'prizes/medal-silver.png';
+          medalDesc = '官方定制重金属压铸银牌 · 披荆斩棘虽憾犹荣';
+        } else if (item.tier === 'bronze') {
+          autoMedalPath = 'prizes/medal-bronze.png';
+          medalDesc = '官方定制重金属压铸铜牌 · 英勇鏖战决胜三甲';
+        }
+      }
+
+      const hasMedal = Boolean(autoMedalPath);
 
       if (hasMedal) {
         // 双核大卡：大奖牌 (左) + 实物大图 (右)
@@ -6004,14 +6021,14 @@
           <div class="prize-card ${tierClass}">
             <span class="prize-badge">${escapeHtml(item.badge)}</span>
             <div class="prize-dual-visual">
-              <div class="prize-medal-col" onclick="openPrizeLightbox('${escapeAttr(item.badge)}', '${escapeAttr(item.medalImg)}', '${escapeAttr(item.tag)}')">
+              <div class="prize-medal-col" title="点击查看大奖牌" onclick="openPrizeLightbox('${escapeAttr(item.badge)} 奖牌', '${escapeAttr(autoMedalPath)}', '${escapeAttr(medalDesc)}')">
                 <img class="prize-medal-large" 
                      src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" 
                      alt="奖牌" 
-                     onload="loadReliableImage(this, '${escapeAttr(item.medalImg)}')" 
-                     onerror="loadReliableImage(this, '${escapeAttr(item.medalImg.replace('.png', '.jpg'))}')">
+                     onload="loadReliableImage(this, '${escapeAttr(autoMedalPath)}')" 
+                     onerror="loadReliableImage(this, '${escapeAttr(autoMedalPath.replace('.png', '.jpg'))}')">
               </div>
-              <div class="prize-item-col" onclick="openPrizeLightbox('${escapeAttr(item.name)}', '${escapeAttr(item.img)}', '${escapeAttr(item.desc)}')">
+              <div class="prize-item-col" title="点击查看实物大奖" onclick="openPrizeLightbox('${escapeAttr(item.name)}', '${escapeAttr(item.img)}', '${escapeAttr(item.desc)}')">
                 <img class="prize-item-img" 
                      src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" 
                      alt="${escapeAttr(item.name)}" 
