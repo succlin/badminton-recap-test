@@ -2896,28 +2896,34 @@
   /* ==========================================================================
      ✨ 开屏海报生命周期控制器 (3s 倒计时 · 随时跳过 · 穿透退场)
      ========================================================================== */
-  /* ==========================================================================
-     ✨ 极光影院开屏控制器 (5s 倒计时 · 官方去黑话 · 穿透退场)
-     ========================================================================== */
   let splashTimer = null;
   let splashCountdownVal = 5;
 
   function initSplashScreen() {
-    const cdNum = document.getElementById('splashCountdownNum');
-    const splashLogo = document.getElementById('splashLogoImg');
+    try {
+      const cdNum = document.getElementById('splashCountdownNum');
+      const splashLogo = document.getElementById('splashLogoImg');
 
-    if (splashLogo) {
-      mountBrandLogo(splashLogo, globalInheritedLogo);
-    }
-
-    // 启动 5 秒沉浸倒计时
-    splashTimer = setInterval(() => {
-      splashCountdownVal--;
-      if (cdNum) cdNum.innerText = String(Math.max(0, splashCountdownVal));
-      if (splashCountdownVal <= 0) {
-        dismissSplashScreen();
+      if (splashLogo) {
+        mountBrandLogo(splashLogo, globalInheritedLogo);
       }
-    }, 1000);
+
+      // 启动 5 秒沉浸倒计时
+      splashTimer = setInterval(() => {
+        splashCountdownVal--;
+        if (cdNum) cdNum.innerText = String(Math.max(0, splashCountdownVal));
+        if (splashCountdownVal <= 0) {
+          dismissSplashScreen();
+        }
+      }, 1000);
+
+      // 🛡️ 工业级绝对安全熔断器：无论发生任何偶发异常，5.5秒后强制穿透退场，永不卡死！
+      setTimeout(() => {
+        dismissSplashScreen();
+      }, 5500);
+    } catch (e) {
+      dismissSplashScreen();
+    }
   }
 
   function dismissSplashScreen() {
@@ -3158,14 +3164,18 @@
       }
       // 保证 Canvas 元素可见后准确执行初次扇区绘制与奖品滑轨挂载
       setTimeout(() => {
-        renderLotteryPrizeTrack();
-        if (wheelCandidates.length === 0) {
-          resetWheelToCurrentRoster();
-        } else {
-          renderWheelChips();
-          drawLuckyWheel();
-        }
-      }, 50);
+        try {
+          if (typeof renderLotteryPrizeTrack === 'function') renderLotteryPrizeTrack();
+          if (typeof resetWheelToCurrentRoster === 'function') {
+            if (!wheelCandidates || wheelCandidates.length === 0) {
+              resetWheelToCurrentRoster(false);
+            } else {
+              if (typeof renderWheelChips === 'function') renderWheelChips();
+              if (typeof drawLuckyWheel === 'function') drawLuckyWheel();
+            }
+          }
+        } catch (err) {}
+      }, 60);
     }
   }
 
