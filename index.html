@@ -456,29 +456,13 @@
       box-shadow: 0 4px 16px rgba(16, 185, 129, 0.1);
     }
 
-    .prize-badge {
-      position: absolute;
-      top: 0;
-      right: 0;
-      padding: 4px 14px;
-      border-radius: 0 19px 0 12px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      line-height: 1.2;
-    }
-    .gold-tier .prize-badge { background: #f59e0b; color: #ffffff; }
-    .silver-tier .prize-badge { background: #64748b; color: #ffffff; }
-    .bronze-tier .prize-badge { background: #ea580c; color: #ffffff; }
-    .participation-tier .prize-badge { background: #059669; color: #ffffff; }
-
-    /* 🖼️ 双图并列视觉核 (左右绝对居中对齐 · 告别拉伸变形) */
+    /* 🖼️ 双图并列视觉核 (左右绝对居中对齐) */
     .prize-dual-visual {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 4px 4px;
+      padding: 4px 2px 2px;
     }
 
     /* 通透大奖牌位 (高度锁死 145px · 立体悬浮) */
@@ -494,14 +478,14 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35));
       transition: transform 0.25s ease;
     }
     .gold-tier .prize-medal-large {
-      filter: drop-shadow(0 10px 22px rgba(245, 158, 11, 0.45)) drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+      filter: drop-shadow(0 10px 20px rgba(245, 158, 11, 0.45)) drop-shadow(0 4px 8px rgba(0,0,0,0.3));
     }
 
-    /* 实物大奖图片位 (严格锁死 1:1 正方形 · 绝对不拉伸变形！) */
+    /* 实物大奖图片位 (严格锁死 1:1 正方形 · 智能融入底色) */
     .prize-item-col {
       width: 145px;
       height: 145px;
@@ -513,7 +497,7 @@
       align-items: center;
       justify-content: center;
       border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
       flex-shrink: 0;
     }
     .prize-item-img {
@@ -521,9 +505,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      /* 消除纯白商品图贴片感，智能正片叠底微融合 */
+      mix-blend-mode: multiply;
     }
 
-    /* 单图布局模式 (参赛均享礼：左边 1:1 正方形实物 + 右边舒展文字) */
+    /* 单图布局模式 (参赛均享礼) */
     .prize-single-visual {
       display: flex;
       align-items: center;
@@ -537,13 +523,28 @@
       flex: none;
     }
 
-    /* 文案排版 */
+    /* 文案排版：高奢艺术展陈层级 */
     .prize-info-wrap {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      margin-top: 4px;
+      gap: 3px;
+      margin-top: 6px;
     }
+
+    /* 高雅荣誉引言 (替代粗暴的斜角标) */
+    .prize-honor-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+    .gold-tier .prize-honor-label { color: #d97706; }
+    .silver-tier .prize-honor-label { color: #64748b; }
+    .bronze-tier .prize-honor-label { color: #c2410c; }
+    .participation-tier .prize-honor-label { color: #047857; }
+
     .prize-title {
       font-size: 16px;
       font-weight: 900;
@@ -555,19 +556,8 @@
       font-size: 12.5px;
       color: #64748b;
       line-height: 1.45;
+      margin-top: 1px;
     }
-    .prize-tagline {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-    .gold-tier .prize-tagline { color: #d97706; }
-    .silver-tier .prize-tagline { color: #475569; }
-    .bronze-tier .prize-tagline { color: #c2410c; }
-    .participation-tier .prize-tagline { color: #047857; }
 
     /* 🔍 奖品/奖牌全屏高保真预览 Lightbox */
     .lightbox-overlay {
@@ -6019,13 +6009,18 @@
 
       const hasMedal = Boolean(autoMedalPath);
 
+      // 高雅荣誉标签定义 (无角标 · 极简铭文)
+      let honorLabel = 'PARTICIPATION · 参赛礼遇';
+      if (item.tier === 'gold') honorLabel = 'CHAMPION · 冠军奖励';
+      else if (item.tier === 'silver') honorLabel = 'RUNNER-UP · 亚军奖励';
+      else if (item.tier === 'bronze') honorLabel = 'THIRD PLACE · 季军奖励';
+
       if (hasMedal) {
-        // 双核大卡：大奖牌 (左) + 实物大图 (右)
+        // 双核大卡：大奖牌 (左) + 1:1 实物大图 (右)
         return `
           <div class="prize-card ${tierClass}">
-            <span class="prize-badge">${escapeHtml(item.badge)}</span>
             <div class="prize-dual-visual">
-              <div class="prize-medal-col" title="点击查看大奖牌" onclick="openPrizeLightbox('${escapeAttr(item.badge)} 奖牌', '${escapeAttr(autoMedalPath)}', '${escapeAttr(medalDesc)}')">
+              <div class="prize-medal-col" title="点击查看大奖牌" onclick="openPrizeLightbox('${escapeAttr(item.badge || '定制奖牌')}', '${escapeAttr(autoMedalPath)}', '${escapeAttr(medalDesc)}')">
                 <img class="prize-medal-large" 
                      src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/>" 
                      alt="奖牌" 
@@ -6040,17 +6035,16 @@
               </div>
             </div>
             <div class="prize-info-wrap" onclick="openPrizeLightbox('${escapeAttr(item.name)}', '${escapeAttr(item.img)}', '${escapeAttr(item.desc)}')">
+              <div class="prize-honor-label">${escapeHtml(honorLabel)}</div>
               <div class="prize-title">${escapeHtml(item.name)}</div>
               <div class="prize-desc">${escapeHtml(item.desc)}</div>
-              <div class="prize-tagline">${escapeHtml(item.tag)}</div>
             </div>
           </div>
         `;
       } else {
-        // 单图大卡：全员完赛伴手礼
+        // 单图大卡：全员完赛礼
         return `
           <div class="prize-card ${tierClass}" onclick="openPrizeLightbox('${escapeAttr(item.name)}', '${escapeAttr(item.img)}', '${escapeAttr(item.desc)}')">
-            <span class="prize-badge">${escapeHtml(item.badge)}</span>
             <div class="prize-single-visual">
               <div class="prize-item-col">
                 <img class="prize-item-img" 
@@ -6059,9 +6053,9 @@
                      onload="loadReliableImage(this, '${escapeAttr(item.img)}')">
               </div>
               <div class="prize-info-wrap">
+                <div class="prize-honor-label">${escapeHtml(honorLabel)}</div>
                 <div class="prize-title">${escapeHtml(item.name)}</div>
                 <div class="prize-desc">${escapeHtml(item.desc)}</div>
-                <div class="prize-tagline">${escapeHtml(item.tag)}</div>
               </div>
             </div>
           </div>
