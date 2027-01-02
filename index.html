@@ -625,46 +625,39 @@
     }
     .lottery-prize-track::-webkit-scrollbar { display: none; }
 
+    /* 1:1 纯图微晶方块 (无文字 · 纯粹高端硬件感) */
     .lottery-prize-item {
       flex: 0 0 auto;
-      width: 100px;
+      width: 66px;
+      height: 66px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
-      padding: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 4px;
       display: flex;
-      flex-direction: column;
       align-items: center;
+      justify-content: center;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
+      box-sizing: border-box;
     }
-    .lottery-prize-item:active { transform: scale(0.95); }
+    .lottery-prize-item:active { transform: scale(0.92); }
     .lottery-prize-item.active {
-      background: linear-gradient(135deg, rgba(253, 224, 71, 0.25) 0%, rgba(245, 158, 11, 0.15) 100%);
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.3) 0%, rgba(245, 158, 11, 0.2) 100%);
       border-color: #fde047;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+      transform: translateY(-2px);
     }
     .lottery-prize-thumb {
-      width: 58px;
-      height: 58px;
-      border-radius: 8px;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
       object-fit: cover;
       background: #ffffff;
-      margin-bottom: 4px;
+      display: block;
     }
-    .lottery-prize-name {
-      font-size: 11px;
-      font-weight: 800;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      width: 100%;
-      text-align: center;
-    }
-    .lottery-prize-item.active .lottery-prize-name { color: #fef08a; }
 
     /* 转盘舞台容器 */
     .wheel-stage {
@@ -2617,12 +2610,10 @@
       <div class="winner-head-title">LUCKY WINNER · 幸运降临</div>
       <div class="winner-name-highlight" id="winnerNameDisplay">中奖选手</div>
       
-      <!-- 中奖礼品专属微晶展示位 -->
-      <div style="display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(245, 158, 11, 0.12); padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.3); margin-bottom: 16px; width: 100%;">
-        <img id="winnerPrizeThumb" src="" style="width: 38px; height: 38px; border-radius: 6px; object-fit: cover;" alt="奖品">
-        <div style="text-align: left;">
-          <div style="font-size: 10px; color: #b45309; font-weight: 700;">获得幸运礼遇</div>
-          <div id="winnerPrizeName" style="font-size: 13px; font-weight: 800; color: #78350f;">专属幸运好礼</div>
+      <!-- 纯粹正方形实物礼品大图展示 (无任何硬编码文字) -->
+      <div style="display: flex; align-items: center; justify-content: center; margin: 4px 0 18px; width: 100%;">
+        <div style="width: 90px; height: 90px; border-radius: 14px; overflow: hidden; background: #ffffff; border: 2px solid #fde047; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35); padding: 3px;">
+          <img id="winnerPrizeThumb" src="" style="width: 100%; height: 100%; border-radius: 10px; object-fit: cover; display: block;" alt="中奖奖品">
         </div>
       </div>
 
@@ -6476,14 +6467,14 @@
 
   // 🎁 转盘专属抽奖奖品池数据状态 (默认读取 prizes/lottery/ 目录)
   let lotteryPrizes = [
-    { id: 1, name: "能量奶茶兑换券", img: "prizes/lottery/prize-1.jpg", fallbackIcon: "🥤" },
-    { id: 2, name: "威克多专业手胶", img: "prizes/lottery/prize-2.jpg", fallbackIcon: "🏸" },
-    { id: 3, name: "高密吸汗运动毛巾", img: "prizes/lottery/prize-3.jpg", fallbackIcon: "🧣" },
-    { id: 4, name: "羽球定制徽章钥匙扣", img: "prizes/lottery/prize-4.jpg", fallbackIcon: "🎒" }
+    { id: 1, img: "prizes/lottery/prize-1.jpg", fallbackIcon: "🥤" },
+    { id: 2, img: "prizes/lottery/prize-2.jpg", fallbackIcon: "🏸" },
+    { id: 3, img: "prizes/lottery/prize-3.jpg", fallbackIcon: "🧣" },
+    { id: 4, img: "prizes/lottery/prize-4.jpg", fallbackIcon: "🎒" }
   ];
   let currentSelectedLotteryPrize = lotteryPrizes[0];
 
-  // 渲染转盘专属奖品选择滑轨
+  // 渲染转盘专属礼品 1:1 纯图微晶方块
   function renderLotteryPrizeTrack() {
     const track = document.getElementById('lotteryPrizeTrack');
     if (!track) return;
@@ -6496,10 +6487,9 @@
         <div class="lottery-prize-item ${isActive ? 'active' : ''}" onclick="selectLotteryPrize(${p.id})">
           <img class="lottery-prize-thumb" 
                src="${fallbackSvg}" 
-               alt="${escapeAttr(p.name)}" 
+               alt="奖品" 
                onload="loadReliableImage(this, '${escapeAttr(p.img)}')" 
                onerror="this.src='${fallbackSvg}'">
-          <span class="lottery-prize-name">${escapeHtml(p.name)}</span>
         </div>
       `;
     }).join('');
@@ -6598,81 +6588,17 @@
     ctx.restore();
   }
 
-  // 🚀 启动大转盘物理惯性抽奖 (60FPS Cubic-Bezier 减速)
-  function startLuckySpin() {
-    if (isWheelSpinning) return;
-    if (!wheelCandidates || wheelCandidates.length === 0) {
-      alert('转盘中暂无候选人，请先点击【重置本期】导入选手！');
-      return;
-    }
-
-    isWheelSpinning = true;
-    const N = wheelCandidates.length;
-
-    // 随机选定中奖索引
-    const winIndex = Math.floor(Math.random() * N);
-    lastWinnerName = wheelCandidates[winIndex];
-
-    const arcStep = (Math.PI * 2) / N;
-    // 物理锁针固定在右侧 0 弧度位置 (即 3 点钟方向)
-    // 中奖扇区中心落在 0 弧度所对应的目标终点角度
-    const targetOffset = (Math.PI * 2) - (winIndex * arcStep + arcStep / 2);
-
-    // 基础旋转圈数 (6 ~ 9 圈) + 目标落点 + 轻微随机扰动
-    const extraRounds = (7 + Math.floor(Math.random() * 3)) * (Math.PI * 2);
-    const startAngle = currentWheelAngle % (Math.PI * 2);
-    const totalDelta = extraRounds + (targetOffset - startAngle);
-
-    const startTime = performance.now();
-    const duration = 4600; // 4.6 秒极致悬念减速
-
-    // 顶级缓动曲线：Cubic-Bezier(0.15, 0.9, 0.25, 1) 爆发启动 ➔ 悬念长减速
-    function easeOutQuint(t) {
-      return 1 - Math.pow(1 - t, 4.2);
-    }
-
-    function animate(currentTime) {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      const easedProgress = easeOutQuint(progress);
-
-      currentWheelAngle = startAngle + totalDelta * easedProgress;
-      drawLuckyWheel();
-
-      // 锁针轻微物理抖动反馈
-      const pointer = document.getElementById('wheelPointer');
-      if (pointer && progress < 0.92) {
-        const jitter = Math.sin(currentTime * 0.05) * (1 - progress) * 4;
-        pointer.style.transform = `translateY(calc(-50% + ${jitter}px))`;
-      }
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        isWheelSpinning = false;
-        if (pointer) pointer.style.transform = 'translateY(-50%)';
-        setTimeout(() => {
-          showWinnerModal(lastWinnerName);
-        }, 180);
-      }
-    }
-
-    requestAnimationFrame(animate);
-  }
-
-  // 🎉 弹出中奖祝贺仪式 (同步展示本轮抽中的实物礼品图文)
+  // 🎉 弹出中奖祝贺仪式 (纯图呈现 · 零硬编码文本)
   function showWinnerModal(name) {
     const modal = document.getElementById('winnerModalOverlay');
     const nameEl = document.getElementById('winnerNameDisplay');
     const prizeThumb = document.getElementById('winnerPrizeThumb');
-    const prizeName = document.getElementById('winnerPrizeName');
 
     if (!modal || !nameEl) return;
 
     nameEl.innerText = name || '幸运球友';
 
     const p = currentSelectedLotteryPrize || lotteryPrizes[0];
-    if (prizeName) prizeName.innerText = p ? p.name : '专属幸运好礼';
     if (prizeThumb) {
       const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23fef3c7'><text x='50' y='64' font-size='48' text-anchor='middle'>${p?.fallbackIcon || '🎁'}</text></svg>`;
       prizeThumb.src = fallbackSvg;
@@ -6697,8 +6623,25 @@
     if (modal) modal.classList.remove('active');
   }
 
-  // 名单抽屉展开/收起
+  /* 🔒 名单管理授权安全门禁 (默认密码 660080 · 会话记忆) */
+  const WHEEL_ADMIN_PIN = '660080';
+  let isWheelAdminUnlocked = false;
+
+  function verifyWheelAdminAuth() {
+    if (isWheelAdminUnlocked) return true;
+    const input = prompt('🔒 请输入名单管理授权密码：');
+    if (input === WHEEL_ADMIN_PIN) {
+      isWheelAdminUnlocked = true;
+      return true;
+    } else if (input !== null) {
+      alert('⚠️ 授权密码错误，仅限赛务执裁人员操作！');
+    }
+    return false;
+  }
+
+  // 名单抽屉展开/收起 (带门禁验证)
   function toggleWheelChipsDrawer() {
+    if (!verifyWheelAdminAuth()) return;
     const drawer = document.getElementById('wheelChipsDrawer');
     if (!drawer) return;
     const isHidden = (drawer.style.display === 'none');
@@ -6746,10 +6689,12 @@
   }
 
   // 🔄 一键重置为当前赛期的大名单
-  function resetWheelToCurrentRoster() {
+  function resetWheelToCurrentRoster(isManual = false) {
     if (isWheelSpinning) return;
+    // 如果是用户点击界面按钮手动触发，必须校验密码
+    if (isManual && !verifyWheelAdminAuth()) return;
+
     const roster = currentSeasonData?.roster || [];
-    if (Array.isArray(roster) && roster.length > 0) {
       wheelCandidates = [...roster];
     } else {
       wheelCandidates = ['阿达', '进杰', '芳舒', '晓欣', '刘艳', '建军'];
