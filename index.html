@@ -718,13 +718,20 @@
       transform: scale(0.92);
       filter: brightness(0.95);
     }
-    .hub-icon { font-size: 16px; line-height: 1; }
+    .hub-icon { 
+      font-size: 16px; 
+      line-height: 1; 
+      pointer-events: none; 
+      user-select: none;
+    }
     .hub-text {
       font-size: 10.5px;
       font-weight: 900;
       color: #78350f;
       letter-spacing: -0.2px;
       margin-top: 1px;
+      pointer-events: none;
+      user-select: none;
     }
 
     /* 名单微调工具栏 */
@@ -2579,13 +2586,12 @@
 
       <!-- 转盘舞台：Canvas 2D 物理转盘 + 右侧锁针 + 中心触控轴心 -->
       <div class="wheel-stage">
-        <canvas id="luckyWheelCanvas" width="580" height="580"></canvas>
+        <canvas id="luckyWheelCanvas" width="580" height="580" onclick="startLuckySpin()"></canvas>
         <div class="wheel-pointer" id="wheelPointer"></div>
-        <div class="wheel-center-hub" id="wheelCenterHub" onclick="startLuckySpin()">
+        <div class="wheel-center-hub" id="wheelCenterHub" role="button" tabindex="0" onclick="startLuckySpin()" style="cursor: pointer; -webkit-tap-highlight-color: transparent;">
           <span class="hub-icon">🏸</span>
           <span class="hub-text">抽奖</span>
         </div>
-      </div>
 
       <!-- 名单微晶工具栏 -->
       <div class="wheel-tools-row">
