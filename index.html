@@ -559,6 +559,241 @@
       margin-top: 1px;
     }
 
+    /* ==========================================================================
+       4.2 🎲 现场幸运大转盘高定微晶样式 (Wheel of Names Pro)
+       ========================================================================== */
+    .wheel-section-card {
+      background: linear-gradient(145deg, #064e3b 0%, #042f2e 55%, #02261d 100%);
+      border-radius: 20px;
+      padding: 18px 14px 16px;
+      margin-top: 4px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow: 0 10px 30px rgba(2, 44, 34, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .wheel-section-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 15%; right: 15%; height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.85), transparent);
+    }
+
+    .wheel-head-wrap {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .wheel-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .wheel-sub {
+      font-size: 11.5px;
+      color: rgba(226, 232, 240, 0.75);
+      margin-top: 2px;
+    }
+
+    /* 转盘舞台容器 */
+    .wheel-stage {
+      position: relative;
+      width: 290px;
+      height: 290px;
+      margin: 4px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    #luckyWheelCanvas {
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(253, 224, 71, 0.4);
+      display: block;
+    }
+
+    /* 右侧物理锁针 (Pointer) */
+    .wheel-pointer {
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      border-right: 28px solid #fde047;
+      filter: drop-shadow(-3px 2px 6px rgba(0, 0, 0, 0.45));
+      z-index: 10;
+      pointer-events: none;
+      transition: transform 0.08s ease;
+    }
+
+    /* 中心点击触控轴心 (Hub) */
+    .wheel-center-hub {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fef08a 40%, #eab308 100%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+      border: 3px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 12;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .wheel-center-hub:active {
+      transform: scale(0.92);
+      filter: brightness(0.95);
+    }
+    .hub-icon { font-size: 16px; line-height: 1; }
+    .hub-text {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #78350f;
+      letter-spacing: -0.2px;
+      margin-top: 1px;
+    }
+
+    /* 名单微调工具栏 */
+    .wheel-tools-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+      margin-top: 2px;
+    }
+    .wheel-count-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+    .wheel-tool-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.15s ease;
+    }
+    .wheel-tool-btn:active {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(0.96);
+    }
+
+    /* 名单折叠标签区 */
+    .wheel-chips-drawer {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+      max-height: 130px;
+      overflow-y: auto;
+    }
+    .wheel-name-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .wheel-tag-del {
+      cursor: pointer;
+      opacity: 0.6;
+      font-size: 12px;
+    }
+    .wheel-tag-del:active { opacity: 1; }
+
+    /* 🎉 中奖祝贺仪式 Modal */
+    .winner-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .winner-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .winner-box {
+      background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 340px;
+      padding: 24px 18px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 2px #fde047;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: tabFadeIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .winner-trophy-badge { font-size: 38px; line-height: 1; margin-bottom: 6px; }
+    .winner-head-title { font-size: 13px; font-weight: 800; color: #b45309; letter-spacing: 1px; }
+    .winner-name-highlight {
+      font-size: 28px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 1px;
+      margin: 10px 0 14px;
+      text-shadow: 0 2px 10px rgba(245, 158, 11, 0.25);
+    }
+    .winner-actions-col {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .winner-btn {
+      width: 100%;
+      padding: 11px 0;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease;
+    }
+    .winner-btn:active { transform: scale(0.97); }
+    .winner-btn.primary { background: #059669; color: #ffffff; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3); }
+    .winner-btn.secondary { background: #f1f5f9; color: #475569; }
+
     /* 🔍 奖品/奖牌全屏高保真预览 Lightbox */
     .lightbox-overlay {
       position: fixed;
@@ -2267,6 +2502,52 @@
     </div>
   </div>
 
+  <!-- 🎲 现场幸运大转盘专区 (紧随奖品流下方) -->
+  <div class="wheel-section-card" id="wheelSectionWrap">
+    <div class="wheel-head-wrap">
+      <div class="wheel-title">🎲 现场幸运大转盘</div>
+      <div class="wheel-sub">全员登场 · 随机抽取幸运球友</div>
+    </div>
+
+    <!-- 转盘舞台：Canvas 2D 物理转盘 + 右侧锁针 + 中心触控轴心 -->
+    <div class="wheel-stage">
+      <canvas id="luckyWheelCanvas" width="580" height="580"></canvas>
+      <div class="wheel-pointer" id="wheelPointer"></div>
+      <div class="wheel-center-hub" id="wheelCenterHub" onclick="startLuckySpin()">
+        <span class="hub-icon">🏸</span>
+        <span class="hub-text">抽奖</span>
+      </div>
+    </div>
+
+    <!-- 名单微晶工具栏 -->
+    <div class="wheel-tools-row">
+      <span class="wheel-count-badge" id="wheelCandidateCount">当前候选中：0 人</span>
+      <div style="display: flex; gap: 6px;">
+        <button type="button" class="wheel-tool-btn" onclick="toggleWheelChipsDrawer()">👥 名单管理</button>
+        <button type="button" class="wheel-tool-btn" onclick="resetWheelToCurrentRoster()">🔄 重置本期</button>
+      </div>
+    </div>
+
+    <!-- 可折叠名单标签抽屉 (支持快速删人与加人) -->
+    <div class="wheel-chips-drawer" id="wheelChipsDrawer" style="display: none;">
+      <!-- 动态注入选手小标签 -->
+    </div>
+  </div>
+
+  <!-- 🎉 中奖祝贺仪式 Modal (支持移出名单) -->
+  <div class="winner-overlay" id="winnerModalOverlay">
+    <div class="winner-box">
+      <div class="winner-trophy-badge">🎉</div>
+      <div class="winner-head-title">LUCKY WINNER · 幸运降临</div>
+      <div class="winner-name-highlight" id="winnerNameDisplay">中奖选手</div>
+      <div style="font-size: 12px; color: #64748b; margin-bottom: 16px;">恭喜获得赛事专属幸运礼遇！</div>
+      <div class="winner-actions-col">
+        <button type="button" class="winner-btn primary" onclick="confirmWinnerAndRemove()">🎁 领奖并移出转盘</button>
+        <button type="button" class="winner-btn secondary" onclick="closeWinnerModal(false)">🔄 保留并继续抽奖</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 🔍 奖品/奖牌微晶高保真大图画廊 (Lightbox Modal) -->
   <div class="lightbox-overlay" id="prizeLightboxModal" onclick="closePrizeLightbox(event)">
     <button type="button" class="lightbox-close-btn" onclick="closePrizeLightbox()">×</button>
@@ -2793,10 +3074,21 @@
       isFameRendered = true;
     }
 
-    // 首次切到奖品专区时加载渲染
-    if (isPrizes && !isPrizesRendered) {
-      fetchAndRenderPrizes();
-      isPrizesRendered = true;
+    // 首次切到奖品专区时加载渲染奖品与大转盘
+    if (isPrizes) {
+      if (!isPrizesRendered) {
+        fetchAndRenderPrizes();
+        isPrizesRendered = true;
+      }
+      // 保证 Canvas 元素可见后准确执行初次扇区绘制
+      setTimeout(() => {
+        if (wheelCandidates.length === 0) {
+          resetWheelToCurrentRoster();
+        } else {
+          renderWheelChips();
+          drawLuckyWheel();
+        }
+      }, 50);
     }
   }
 
@@ -6086,6 +6378,248 @@
     const modal = document.getElementById('prizeLightboxModal');
     if (modal) modal.classList.remove('active');
     document.body.style.overflow = '';
+  }
+
+  /* ==========================================================================
+     🎲 现场幸运大转盘物理引擎 (Canvas 2D · 60FPS 惯性减速 · 自愈名单管理)
+     ========================================================================== */
+  let wheelCandidates = [];
+  let currentWheelAngle = 0; // 当前旋转角度 (弧度)
+  let isWheelSpinning = false;
+  let lastWinnerName = '';
+
+  // 极光微晶高端配色盘 (相间排布，视觉冲击力极强)
+  const WHEEL_PALETTES = [
+    { bg: '#059669', text: '#ffffff' }, // 翡翠深绿
+    { bg: '#f59e0b', text: '#78350f' }, // 曜金琥珀
+    { bg: '#0284c7', text: '#ffffff' }, // 动感微晶蓝
+    { bg: '#10b981', text: '#064e3b' }, // 薄荷极光绿
+    { bg: '#ea580c', text: '#ffffff' }, // 烈焰珊瑚橙
+    { bg: '#64748b', text: '#ffffff' }, // 冷月石墨银
+    { bg: '#7c3aed', text: '#ffffff' }  // 典藏曜紫
+  ];
+
+  // 初始化或绘制转盘 (Canvas 2D)
+  function drawLuckyWheel() {
+    const canvas = document.getElementById('luckyWheelCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 2;
+    const size = 580; // 高清基准分辨率
+    const center = size / 2;
+    const radius = center - 8;
+
+    ctx.clearRect(0, 0, size, size);
+
+    const N = wheelCandidates.length;
+    if (N === 0) {
+      // 空名单兜底占位盘
+      ctx.save();
+      ctx.fillStyle = '#042f2e';
+      ctx.beginPath();
+      ctx.arc(center, center, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 24px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('暂无候选选手', center, center);
+      ctx.restore();
+      return;
+    }
+
+    const arcStep = (Math.PI * 2) / N;
+
+    ctx.save();
+    ctx.translate(center, center);
+    ctx.rotate(currentWheelAngle);
+
+    for (let i = 0; i < N; i++) {
+      const startAngle = i * arcStep;
+      const endAngle = startAngle + arcStep;
+      const palette = WHEEL_PALETTES[i % WHEEL_PALETTES.length];
+
+      // 1. 扇区填充
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, startAngle, endAngle);
+      ctx.closePath();
+      ctx.fillStyle = palette.bg;
+      ctx.fill();
+
+      // 2. 扇区微晶分割线
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // 3. 姓名沿径向放射文字投影
+      ctx.save();
+      const midAngle = startAngle + arcStep / 2;
+      ctx.rotate(midAngle);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = palette.text;
+      
+      // 智能动态字阶：人数越多字号自动缩微，绝不重叠
+      const fontSize = N > 18 ? 20 : (N > 12 ? 24 : 28);
+      ctx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", sans-serif`;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+      ctx.shadowBlur = 4;
+      
+      const pName = wheelCandidates[i];
+      ctx.fillText(pName, radius - 28, 0);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  // 🚀 启动大转盘物理惯性抽奖 (60FPS Cubic-Bezier 减速)
+  function startLuckySpin() {
+    if (isWheelSpinning) return;
+    if (!wheelCandidates || wheelCandidates.length === 0) {
+      alert('转盘中暂无候选人，请先点击【重置本期】导入选手！');
+      return;
+    }
+
+    isWheelSpinning = true;
+    const N = wheelCandidates.length;
+
+    // 随机选定中奖索引
+    const winIndex = Math.floor(Math.random() * N);
+    lastWinnerName = wheelCandidates[winIndex];
+
+    const arcStep = (Math.PI * 2) / N;
+    // 物理锁针固定在右侧 0 弧度位置 (即 3 点钟方向)
+    // 中奖扇区中心落在 0 弧度所对应的目标终点角度
+    const targetOffset = (Math.PI * 2) - (winIndex * arcStep + arcStep / 2);
+
+    // 基础旋转圈数 (6 ~ 9 圈) + 目标落点 + 轻微随机扰动
+    const extraRounds = (7 + Math.floor(Math.random() * 3)) * (Math.PI * 2);
+    const startAngle = currentWheelAngle % (Math.PI * 2);
+    const totalDelta = extraRounds + (targetOffset - startAngle);
+
+    const startTime = performance.now();
+    const duration = 4600; // 4.6 秒极致悬念减速
+
+    // 顶级缓动曲线：Cubic-Bezier(0.15, 0.9, 0.25, 1) 爆发启动 ➔ 悬念长减速
+    function easeOutQuint(t) {
+      return 1 - Math.pow(1 - t, 4.2);
+    }
+
+    function animate(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const easedProgress = easeOutQuint(progress);
+
+      currentWheelAngle = startAngle + totalDelta * easedProgress;
+      drawLuckyWheel();
+
+      // 锁针轻微物理抖动反馈
+      const pointer = document.getElementById('wheelPointer');
+      if (pointer && progress < 0.92) {
+        const jitter = Math.sin(currentTime * 0.05) * (1 - progress) * 4;
+        pointer.style.transform = `translateY(calc(-50% + ${jitter}px))`;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        isWheelSpinning = false;
+        if (pointer) pointer.style.transform = 'translateY(-50%)';
+        setTimeout(() => {
+          showWinnerModal(lastWinnerName);
+        }, 180);
+      }
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  // 🎉 弹出中奖祝贺仪式
+  function showWinnerModal(name) {
+    const modal = document.getElementById('winnerModalOverlay');
+    const nameEl = document.getElementById('winnerNameDisplay');
+    if (!modal || !nameEl) return;
+
+    nameEl.innerText = name || '幸运球友';
+    modal.classList.add('active');
+  }
+
+  // 领奖并从转盘名单中扣除该选手 (防重复中奖)
+  function confirmWinnerAndRemove() {
+    if (lastWinnerName) {
+      wheelCandidates = wheelCandidates.filter(n => n !== lastWinnerName);
+      renderWheelChips();
+      drawLuckyWheel();
+    }
+    closeWinnerModal();
+  }
+
+  function closeWinnerModal(e) {
+    const modal = document.getElementById('winnerModalOverlay');
+    if (modal) modal.classList.remove('active');
+  }
+
+  // 名单抽屉展开/收起
+  function toggleWheelChipsDrawer() {
+    const drawer = document.getElementById('wheelChipsDrawer');
+    if (!drawer) return;
+    const isHidden = (drawer.style.display === 'none');
+    drawer.style.display = isHidden ? 'flex' : 'none';
+  }
+
+  // 渲染名单小标签
+  function renderWheelChips() {
+    const drawer = document.getElementById('wheelChipsDrawer');
+    const countBadge = document.getElementById('wheelCandidateCount');
+
+    if (countBadge) {
+      countBadge.innerText = `当前候选中：${wheelCandidates.length} 人`;
+    }
+
+    if (!drawer) return;
+    drawer.innerHTML = wheelCandidates.map((name, idx) => `
+      <span class="wheel-name-tag">
+        <span>${escapeHtml(name)}</span>
+        <span class="wheel-tag-del" onclick="removeWheelCandidate(${idx})">×</span>
+      </span>
+    `).join('') + `
+      <button type="button" class="wheel-tool-btn" style="padding: 2px 8px; font-size: 10px;" onclick="promptAddWheelCandidate()">+ 加人</button>
+    `;
+  }
+
+  function removeWheelCandidate(idx) {
+    if (isWheelSpinning) return;
+    wheelCandidates.splice(idx, 1);
+    renderWheelChips();
+    drawLuckyWheel();
+  }
+
+  function promptAddWheelCandidate() {
+    if (isWheelSpinning) return;
+    const input = prompt('请输入新加的球友姓名：');
+    if (input && input.trim()) {
+      const safe = input.trim();
+      if (!wheelCandidates.includes(safe)) {
+        wheelCandidates.push(safe);
+        renderWheelChips();
+        drawLuckyWheel();
+      }
+    }
+  }
+
+  // 🔄 一键重置为当前赛期的大名单
+  function resetWheelToCurrentRoster() {
+    if (isWheelSpinning) return;
+    const roster = currentSeasonData?.roster || [];
+    if (Array.isArray(roster) && roster.length > 0) {
+      wheelCandidates = [...roster];
+    } else {
+      wheelCandidates = ['阿达', '进杰', '芳舒', '晓欣', '刘艳', '建军'];
+    }
+    renderWheelChips();
+    drawLuckyWheel();
   }
 </script>
 </body>
