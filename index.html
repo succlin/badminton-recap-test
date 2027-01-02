@@ -2602,9 +2602,9 @@
       <div class="winner-name-highlight" id="winnerNameDisplay">中奖选手</div>
       
       <!-- 🟢 替换为以下新代码： -->
-      <!-- 中奖礼品专属微晶展示位 (纯图展台) -->
-      <div style="display: flex; align-items: center; justify-content: center; background: rgba(245, 158, 11, 0.12); padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(245, 158, 11, 0.3); margin-bottom: 16px;">
-        <img id="winnerPrizeThumb" src="" style="width: 54px; height: 54px; border-radius: 10px; object-fit: cover; background: #ffffff; box-shadow: 0 4px 10px rgba(0,0,0,0.15);" alt="奖品">
+      <!-- 中奖礼品专属展示位 (极简通透 · 移除底色与底框) -->
+      <div style="display: flex; align-items: center; justify-content: center; margin: 2px 0 16px;">
+        <img id="winnerPrizeThumb" src="" style="width: 62px; height: 62px; border-radius: 12px; object-fit: cover; background: transparent; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12));" alt="奖品">
       </div>
 
       <div class="winner-actions-col">
@@ -6496,6 +6496,37 @@
   ];
 
   // 初始化或绘制转盘 (Canvas 2D)
+  // 🟢 替换为以下新代码：
+  // 缓存转盘已就绪的 HTMLImageElement 实例，确保 60FPS 丝滑不卡顿
+  const wheelAvatarImageCache = new Map();
+
+  function preheatWheelCandidateAvatars() {
+    wheelCandidates.forEach(name => {
+      const safeName = String(name || '').trim();
+      if (!safeName || wheelAvatarImageCache.has(safeName)) return;
+
+      const targetUrl = `avatars/${encodeURIComponent(safeName)}.jpg`;
+      const img = new Image();
+      img.onload = () => {
+        wheelAvatarImageCache.set(safeName, img);
+        if (!isWheelSpinning) drawLuckyWheel();
+      };
+      img.onerror = () => {
+        const imgPng = new Image();
+        imgPng.onload = () => {
+          wheelAvatarImageCache.set(safeName, imgPng);
+          if (!isWheelSpinning) drawLuckyWheel();
+        };
+        imgPng.onerror = () => {
+          wheelAvatarImageCache.set(safeName, null);
+        };
+        imgPng.src = `avatars/${encodeURIComponent(safeName)}.png`;
+      };
+      img.src = targetUrl;
+    });
+  }
+
+  // 初始化或绘制转盘 (Canvas 2D · 扇区头像+人名双核同轴渲染)
   function drawLuckyWheel() {
     const canvas = document.getElementById('luckyWheelCanvas');
     if (!canvas) return;
@@ -6532,8 +6563,9 @@
       const startAngle = i * arcStep;
       const endAngle = startAngle + arcStep;
       const palette = WHEEL_PALETTES[i % WHEEL_PALETTES.length];
+      const pName = wheelCandidates[i];
 
-      // 1. 扇区填充
+      // 1. 扇区背景填充
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, radius, startAngle, endAngle);
@@ -6542,25 +6574,62 @@
       ctx.fill();
 
       // 2. 扇区微晶分割线
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
       ctx.lineWidth = 2.5;
       ctx.stroke();
 
-      // 3. 姓名沿径向放射文字投影
+      // 3. 沿径向同轴排版：外圈头像徽章 + 内圈选手姓名
       ctx.save();
       const midAngle = startAngle + arcStep / 2;
       ctx.rotate(midAngle);
+
+      // 动态计算头像尺寸（根据候选人数黄金自适应）
+      const avRadius = N > 16 ? 16 : (N > 10 ? 19 : 22);
+      const avCenterX = radius - avRadius - 10;
+      const avCenterY = 0;
+
+      // 绘制圆形头像徽章
+      const loadedAvatar = wheelAvatarImageCache.get(pName);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(avCenterX, avCenterY, avRadius, 0, Math.PI * 2);
+      ctx.clip();
+
+      if (loadedAvatar && loadedAvatar.naturalWidth > 0) {
+        ctx.drawImage(loadedAvatar, avCenterX - avRadius, avCenterY - avRadius, avRadius * 2, avRadius * 2);
+      } else {
+        // 优雅降级：首字渐变徽章
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.fillRect(avCenterX - avRadius, avCenterY - avRadius, avRadius * 2, avRadius * 2);
+        ctx.fillStyle = palette.text;
+        ctx.font = `800 ${Math.floor(avRadius * 1.05)}px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pName.slice(-1) || '🏸', avCenterX, avCenterY + 1);
+      }
+      ctx.restore();
+
+      // 头像外层微晶白边与光晕
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(avCenterX, avCenterY, avRadius, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.lineWidth = 2;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+      ctx.shadowBlur = 4;
+      ctx.stroke();
+      ctx.restore();
+
+      // 绘制选手姓名 (紧随头像内侧)
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = palette.text;
-      
-      const fontSize = N > 18 ? 20 : (N > 12 ? 24 : 28);
+      const fontSize = N > 18 ? 17 : (N > 12 ? 20 : 23);
       ctx.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", sans-serif`;
       ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
       ctx.shadowBlur = 4;
-      
-      const pName = wheelCandidates[i];
-      ctx.fillText(pName, radius - 28, 0);
+      ctx.fillText(pName, avCenterX - avRadius - 8, 0);
+
       ctx.restore();
     }
 
@@ -6725,6 +6794,8 @@
     }
     renderWheelChips();
     drawLuckyWheel();
+  // 🟢 替换为以下新代码：
+    preheatWheelCandidateAvatars();
   }
 </script>
 </body>
