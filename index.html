@@ -2592,7 +2592,7 @@
         <span class="wheel-count-badge" id="wheelCandidateCount">当前候选中：0 人</span>
         <div style="display: flex; gap: 6px;">
           <button type="button" class="wheel-tool-btn" onclick="toggleWheelChipsDrawer()">👥 名单管理</button>
-          <button type="button" class="wheel-tool-btn" onclick="resetWheelToCurrentRoster()">🔄 重置本期</button>
+         <button type="button" class="wheel-tool-btn" onclick="resetWheelToCurrentRoster(true)">🔄 重置本期</button>
         </div>
       </div>
 
@@ -6701,10 +6701,10 @@
   // 🔄 一键重置为当前赛期的大名单
   function resetWheelToCurrentRoster(isManual = false) {
     if (isWheelSpinning) return;
-    // 如果是用户点击界面按钮手动触发，必须校验密码
     if (isManual && !verifyWheelAdminAuth()) return;
 
     const roster = currentSeasonData?.roster || [];
+    if (Array.isArray(roster) && roster.length > 0) {
       wheelCandidates = [...roster];
     } else {
       wheelCandidates = ['阿达', '进杰', '芳舒', '晓欣', '刘艳', '建军'];
