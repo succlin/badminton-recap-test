@@ -804,7 +804,7 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 100000;
-      display: flex;
+      display: none !important; /* 平时彻底不占位、不拦截任何点击！ */
       align-items: center;
       justify-content: center;
       padding: 20px;
@@ -813,8 +813,9 @@
       transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .winner-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
+      display: flex !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
     }
     .winner-box {
       background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
@@ -6596,6 +6597,69 @@
     }
 
     ctx.restore();
+  }
+
+  // 🚀 启动大转盘物理惯性抽奖 (60FPS Cubic-Bezier 减速)
+  function startLuckySpin() {
+    if (isWheelSpinning) return;
+    
+    if (!wheelCandidates || wheelCandidates.length === 0) {
+      resetWheelToCurrentRoster(false);
+    }
+    if (!wheelCandidates || wheelCandidates.length === 0) {
+      alert('转盘中暂无候选人，请先点击【名单管理】添加选手！');
+      return;
+    }
+
+    isWheelSpinning = true;
+    const N = wheelCandidates.length;
+
+    // 随机选定中奖索引
+    const winIndex = Math.floor(Math.random() * N);
+    lastWinnerName = wheelCandidates[winIndex];
+
+    const arcStep = (Math.PI * 2) / N;
+    // 物理锁针固定在右侧 0 弧度位置 (即 3 点钟方向)
+    const targetOffset = (Math.PI * 2) - (winIndex * arcStep + arcStep / 2);
+
+    // 基础旋转圈数 (7 ~ 10 圈) + 目标落点
+    const extraRounds = (7 + Math.floor(Math.random() * 3)) * (Math.PI * 2);
+    const startAngle = currentWheelAngle % (Math.PI * 2);
+    const totalDelta = extraRounds + (targetOffset - startAngle);
+
+    const startTime = performance.now();
+    const duration = 4500; // 4.5 秒极速悬念减速
+
+    function easeOutQuint(t) {
+      return 1 - Math.pow(1 - t, 4.2);
+    }
+
+    function animate(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const easedProgress = easeOutQuint(progress);
+
+      currentWheelAngle = startAngle + totalDelta * easedProgress;
+      drawLuckyWheel();
+
+      const pointer = document.getElementById('wheelPointer');
+      if (pointer && progress < 0.92) {
+        const jitter = Math.sin(currentTime * 0.05) * (1 - progress) * 4;
+        pointer.style.transform = `translateY(calc(-50% + ${jitter}px))`;
+      }
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        isWheelSpinning = false;
+        if (pointer) pointer.style.transform = 'translateY(-50%)';
+        setTimeout(() => {
+          showWinnerModal(lastWinnerName);
+        }, 200);
+      }
+    }
+
+    requestAnimationFrame(animate);
   }
 
   // 🎉 弹出中奖祝贺仪式 (纯图呈现 · 零硬编码文本)
