@@ -627,6 +627,7 @@
 
     // 🟢 替换为以下新代码：
     .lottery-prize-item {
+      // 🟢 替换为以下新代码：
       flex: 0 0 auto;
       width: 66px;
       height: 66px;
@@ -637,18 +638,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
       box-sizing: border-box;
-    }
-    .lottery-prize-item:active { transform: scale(0.92); }
-    .lottery-prize-item.active {
-      background: linear-gradient(135deg, rgba(253, 224, 71, 0.25) 0%, rgba(245, 158, 11, 0.15) 100%);
-      border-color: #fde047;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
-      transform: scale(1.05);
     }
     .lottery-prize-thumb {
       width: 100%;
@@ -2564,14 +2555,14 @@
 
     <!-- 2. 🎲 现场幸运大转盘专区 (严格收纳在奖品面板内部，杜绝跨页穿透) -->
     <div class="wheel-section-card" id="wheelSectionWrap">
-      <div class="wheel-head-wrap">
-        <div class="wheel-title">🎲 现场幸运大转盘</div>
-        <div class="wheel-sub">全员登场 · 现场随机抽取幸运球友</div>
+      <!-- 🟢 替换为以下新代码： -->
+      <div class="wheel-head-wrap" style="margin-bottom: 10px;">
+        <div class="wheel-title">现场幸运大转盘</div>
       </div>
 
-      <!-- 🎁 转盘抽奖目标礼品交互滑轨 (数据源自 prizes/lottery/ 目录) -->
+      <!-- 🎁 抽奖礼品陈列滑轨 (全员同享抽奖奖池) -->
       <div class="lottery-prize-selector-wrap">
-        <div class="lottery-selector-lbl">🎁 选择本轮抽奖目标礼品：</div>
+        <div class="lottery-selector-lbl">🎁 现场抽奖礼遇：</div>
         <div class="lottery-prize-track" id="lotteryPrizeTrack">
           <!-- 动态注入转盘奖品微晶卡片 -->
         </div>
@@ -6472,19 +6463,17 @@
     { id: 3, img: "prizes/lottery/prize-3.jpg", fallbackIcon: "🧣" },
     { id: 4, img: "prizes/lottery/prize-4.jpg", fallbackIcon: "🎒" }
   ];
-  let currentSelectedLotteryPrize = lotteryPrizes[0];
-
-  // 渲染转盘专属奖品选择滑轨 (纯图微晶相框)
+  // 🟢 替换为以下新代码：
+  // 渲染抽奖礼品陈列滑轨 (纯图微晶相框展陈)
   function renderLotteryPrizeTrack() {
     const track = document.getElementById('lotteryPrizeTrack');
     if (!track) return;
 
-    track.innerHTML = lotteryPrizes.map((p, idx) => {
-      const isActive = (currentSelectedLotteryPrize && currentSelectedLotteryPrize.id === p.id) || (!currentSelectedLotteryPrize && idx === 0);
+    track.innerHTML = lotteryPrizes.map((p) => {
       const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23fef3c7'><text x='50' y='64' font-size='48' text-anchor='middle'>${p.fallbackIcon || '🎁'}</text></svg>`;
 
       return `
-        <div class="lottery-prize-item ${isActive ? 'active' : ''}" onclick="selectLotteryPrize(${p.id})">
+        <div class="lottery-prize-item">
           <img class="lottery-prize-thumb" 
                src="${fallbackSvg}" 
                alt="奖品" 
@@ -6493,16 +6482,6 @@
         </div>
       `;
     }).join('');
-  }
-
-  // 交互选择本轮抽奖目标
-  function selectLotteryPrize(id) {
-    if (isWheelSpinning) return;
-    const hit = lotteryPrizes.find(p => p.id === id);
-    if (hit) {
-      currentSelectedLotteryPrize = hit;
-      renderLotteryPrizeTrack();
-    }
   }
 
   // 极光微晶高端配色盘 (相间排布，视觉冲击力极强)
@@ -6661,7 +6640,8 @@
 
     nameEl.innerText = name || '幸运球友';
 
-    const p = currentSelectedLotteryPrize || lotteryPrizes[0];
+    // 🟢 替换为以下新代码：
+    const p = (lotteryPrizes && lotteryPrizes.length > 0) ? lotteryPrizes[0] : null;
     if (prizeThumb) {
       const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23fef3c7'><text x='50' y='64' font-size='48' text-anchor='middle'>${p?.fallbackIcon || '🎁'}</text></svg>`;
       prizeThumb.src = fallbackSvg;
