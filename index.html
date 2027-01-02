@@ -644,11 +644,11 @@
       box-sizing: border-box;
     }
     .lottery-prize-item:active { transform: scale(0.92); }
+    // 🟢 替换为以下新代码：
     .lottery-prize-item.active {
-      background: linear-gradient(135deg, rgba(253, 224, 71, 0.25) 0%, rgba(245, 158, 11, 0.15) 100%);
-      border-color: #fde047;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
-      transform: scale(1.05);
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.35) 0%, rgba(245, 158, 11, 0.2) 100%);
+      border: 2px solid #fde047;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55), inset 0 0 6px rgba(253, 224, 71, 0.3);
     }
     .lottery-prize-thumb {
       width: 100%;
@@ -6475,6 +6475,7 @@
   let currentSelectedLotteryPrize = lotteryPrizes[0];
 
   // 渲染转盘专属奖品选择滑轨 (纯图微晶相框)
+  // 🟢 替换为以下新代码：
   function renderLotteryPrizeTrack() {
     const track = document.getElementById('lotteryPrizeTrack');
     if (!track) return;
@@ -6484,7 +6485,7 @@
       const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23fef3c7'><text x='50' y='64' font-size='48' text-anchor='middle'>${p.fallbackIcon || '🎁'}</text></svg>`;
 
       return `
-        <div class="lottery-prize-item ${isActive ? 'active' : ''}" onclick="selectLotteryPrize(${p.id})">
+        <div class="lottery-prize-item ${isActive ? 'active' : ''}" data-prize-id="${p.id}" onclick="selectLotteryPrize(${p.id}, this)">
           <img class="lottery-prize-thumb" 
                src="${fallbackSvg}" 
                alt="奖品" 
@@ -6495,13 +6496,22 @@
     }).join('');
   }
 
-  // 交互选择本轮抽奖目标
-  function selectLotteryPrize(id) {
+  // 交互选择本轮抽奖目标 (原生轻量类名切换，0ms 纯静止，彻底消灭闪动)
+  function selectLotteryPrize(id, clickedEl) {
     if (isWheelSpinning) return;
     const hit = lotteryPrizes.find(p => p.id === id);
-    if (hit) {
-      currentSelectedLotteryPrize = hit;
-      renderLotteryPrizeTrack();
+    if (!hit) return;
+
+    currentSelectedLotteryPrize = hit;
+
+    const allItems = document.querySelectorAll('#lotteryPrizeTrack .lottery-prize-item');
+    allItems.forEach(el => el.classList.remove('active'));
+
+    if (clickedEl) {
+      clickedEl.classList.add('active');
+    } else {
+      const targetEl = document.querySelector(`#lotteryPrizeTrack .lottery-prize-item[data-prize-id="${id}"]`);
+      if (targetEl) targetEl.classList.add('active');
     }
   }
 
